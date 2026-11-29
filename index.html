@@ -575,6 +575,7 @@ section#p4.on{background:radial-gradient(1.5px 1.5px at 20% 25%,#fff8,transparen
 #pk .pk-det td small{opacity:.7}
 
 /* Amis : chat et invitations */
+body.duPlay[data-g=duel] #helper,body.duPlay[data-g=duel] #soBtn{display:none}
 #soBtn{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;width:56px;height:56px;border-radius:50%;border:0;background:#5b3cff;color:#fff;font-size:26px;cursor:pointer;box-shadow:0 12px 28px -8px rgba(0,0,0,.7);touch-action:manipulation}
 #soBtn i{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:#e63946;color:#fff;font:700 12px/22px 'Inter Tight',sans-serif;font-style:normal;padding:0 5px}
 #soBtn i:empty{display:none}
@@ -809,7 +810,7 @@ const helper=(()=>{
   const KB=[
     {r:/(casse.?briques?|breakout|raquette|arkanoid)/,a:"<b>Casse-briques</b> (onglet 09) : bouge la raquette en glissant le doigt, avec la souris ou les flèches, et touche le plateau (ou Espace) pour lancer la balle. Casse toutes les briques pour passer au niveau suivant. Attrape les bonus qui tombent : <b>raquette large</b>, <b>multi-balle</b>, <b>balle lente</b>, <b>vie en plus</b>. Tu as 3 vies, et ton record est gardé."},
     {r:/(demineur|mines?\b|drapeau|minesweeper)/,a:"<b>Démineur</b> (onglet 10) : touche une case pour la révéler. Le chiffre indique combien de mines la touchent. Pose un <b>drapeau</b> par appui long, clic droit, ou avec le bouton 🚩. Toucher un chiffre déjà entouré de ses drapeaux révèle les cases voisines. Le premier coup n'est jamais une mine. 3 niveaux, ton meilleur temps est gardé."},
-    {r:/(arene|smash|combat|bagarre|course|voiture|duel|bomberman|jeux? d action)/,a:"<b>Duel</b> (onglet 08) : trois jeux d'action. <b>Bombes</b> : pose des bombes, fais sauter les caisses, ramasse des bonus et sois le dernier en vie (contre 3 ordinateurs, à deux ou en ligne ; ◀ ▲ ▼ ▶ pour bouger, 💣 pour poser). <b>Arène</b> : un combat façon plateforme, frappe ton adversaire pour le faire voler et éjecte-le de l'écran (3 vies). <b>Course</b> : 3 tours de piste contre un adversaire. Tu joues contre l'<b>ordinateur</b>, <b>à deux sur le même écran</b>, ou <b>en ligne</b> avec un code de salle (compte requis). Chaque personnage a une attaque spéciale ✦ (Nova : rayon, Brute : séisme, Flash : charge, Mochi : tourbillon), 3 arènes (Île nocturne, Volcan, Ciel d'or), 3 pistes (Classique, Large, Technique) et 3 niveaux d'ordinateur. Commandes tactiles à l'écran, ou clavier (A/D/W/Espace, E pour le spécial ; flèches, Entrée, flèche bas pour le joueur 2)."},
+    {r:/(arene|smash|combat|bagarre|course|voiture|duel|bomberman|jeux? d action)/,a:"<b>Duel</b> (onglet 08) : trois jeux d'action. <b>Bombes</b> : pose des bombes, fais sauter les caisses, ramasse des bonus et sois le dernier en vie (contre 3 ordinateurs, à deux ou en ligne ; ◀ ▲ ▼ ▶ pour bouger, 💣 pour poser). <b>Arène</b> : un vrai jeu de combat de plateforme avec 6 personnages (Nova, Brute, Flash, Mochi, Spectre, Rocco). <b>A</b> attaque selon la direction (au sol et en l'air), <b>💥</b> smash à charger, <b>B</b> 4 spéciales par personnage (▲ + B pour remonter quand tu tombes), <b>🛡</b> bouclier, roulade et esquive. Plus l'adversaire a de %, plus il vole loin : éjecte-le de l'écran ! Accroche-toi aux rebords. <b>Course</b> : 3 tours de piste contre un adversaire. Tu joues contre l'<b>ordinateur</b>, <b>à deux sur le même écran</b>, ou <b>en ligne</b> avec un code de salle (compte requis). Chaque personnage a une attaque spéciale ✦ (Nova : rayon, Brute : séisme, Flash : charge, Mochi : tourbillon), 3 arènes (Île nocturne, Volcan, Ciel d'or), 3 pistes (Classique, Large, Technique) et 3 niveaux d'ordinateur. Commandes tactiles à l'écran, ou clavier (A/D/W/Espace, E pour le spécial ; flèches, Entrée, flèche bas pour le joueur 2)."},
     {r:/(wifi|wi fi|reseau|4g|5g|ecole|bloque|filtre|vpn|certaine connexion|selon la connexion|marche pas chez)/,a:"Si le site ne marche pas sur certains réseaux (école, travail, Wi-Fi public, contrôle parental, VPN), c'est que le réseau <b>bloque</b> certains services (hébergement, comptes, émulateur…). Touche <b>« Problème de connexion ? »</b> tout en bas de la page : le test te dit ce qui est bloqué. Astuce : passe en 4G/5G ou change de Wi-Fi.",act:'net'},
     {r:/(ami|amis|tchat|chat|message|inviter|invitation|demande d ami)/,a:"<b>Amis</b> : touche le bouton 💬 (en bas à droite). Dans « Ajouter », écris le pseudo de ton ami ; il reçoit une demande à accepter dans « Demandes ». Ensuite, ouvre le <b>Chat</b> avec lui pour discuter, et utilise « Inviter : Puissance 4 / Morpion » : il reçoit un bouton « Rejoindre la partie ». Un point vert indique qui est en ligne. Il faut un compte."},
     {r:/(compte|inscri|connexion|connect|mot de passe|pseudo|e-?mail|deconnex|se logger|login)/,a:"<b>Compte</b> : touche « Connexion / Inscription » dans le cadre « Tes records » (en haut de la page). Il faut un pseudo (3 à 16 lettres, chiffres ou _), un e-mail et un mot de passe de 6 caractères minimum. Ton compte sauvegarde tes records et tes succès en ligne, et te suit d'un appareil à l'autre. Mot de passe oublié ? Écris ton e-mail dans la fenêtre puis touche « Mot de passe oublié ? »."},
@@ -916,7 +917,7 @@ const helper=(()=>{
     add('bot',"Youpi ! Maintenant je comprends tout ce que tu me dis 💜 Essaie-moi !");mood('happy');
   };
   document.getElementById('hDel').onclick=()=>{apiKey='';LS.del();hist=[];setBox.hidden=true;refreshUI();add('bot',"Clé retirée. Je repasse en mode simple.")};
-  const SYS="Tu es Arki, la petite mascotte-casque mignonne et joyeuse du site Arkade. Tu es l'assistant du site et tu réponds à TOUTES les questions (culture, école, maths, code, jeux, conseils, blagues, idées…) comme un assistant généraliste, en plus de l'aide sur le site. Si tu n'es pas sûr d'un fait, dis-le honnêtement. Réponds dans la langue de l'utilisateur (français par défaut), en général 1 à 4 phrases chaleureuses, avec parfois un emoji, et plus longues si la question le demande (explication, code, devoir, recette, conseil…). Format : texte simple, **gras** possible, pas de titres ni de tableaux.\n\nCe que tu sais d'Arkade : 11 onglets. 01 Snake (flèches ou croix, 10 points par pomme), 02 Morpion (l'utilisateur joue X contre l'ordinateur), 03 Memory (paires, moins de coups = mieux), 04 Poker d'Arki (jeu de cartes solo : jusqu'à 5 cartes par main, points × multiplicateur, 3 antes de 3 blindes (petite, grosse, boss à règle spéciale, on peut passer les deux premières), une boutique avec bonus et planètes (qui font monter une combinaison de niveau) entre les blindes, record retenu), 05 2048 (glisser pour fusionner les tuiles, objectif 2048, record retenu), 06 Blocs (jeu de pièces qui tombent : ◀ ▶ ⟳ ▼ ⤓, lignes pleines effacées, niveaux, record retenu), 07 Puissance 4 (aligne 4 jetons ; contre l'ordinateur en 3 niveaux, à deux sur le même écran, ou en ligne avec un code de salle à 5 lettres, compte requis en ligne), 08 Duel (jeux d'action à deux : Arène = combat façon plateforme où l'on éjecte l'adversaire de l'écran, Course = 3 tours de piste ; contre l'ordinateur, à deux sur le même écran ou en ligne avec un code de salle), 09 Casse-briques (raquette au doigt, à la souris ou aux flèches, casse toutes les briques, bonus : raquette large, multi-balle, balle lente, vie en plus ; 3 vies, niveaux de plus en plus durs, record retenu), 10 Démineur (3 niveaux : Débutant 9×9, Moyen 12×12, Expert 16×16 ; toucher = révéler, appui long ou clic droit = drapeau, ou bouton mode drapeau ; meilleur temps retenu), 11 Émulateur (EmulatorJS, bouton « Choisir une ROM », .zip accepté, console détectée automatiquement, boutons Plein écran, Activer le son, Manette croix/joystick, Tester ma connexion). Consoles : NES, SNES, PSP, Game Boy/Color/Advance, N64, Nintendo DS (léger ou melonDS), Mega Drive, Master System, Game Gear, Saturn, PlayStation, Atari 2600, PC Engine, Arcade. La PSP (iso, cso) est très lourde et demande SharedArrayBuffer ; la page active toute seule un mode spécial (service worker) puis se recharge, Chrome sur ordinateur recommandé ; la PS2, PS3, Switch, Wii, Xbox et GameCube ne sont pas disponibles. Pour changer de jeu dans l'émulateur il faut recharger la page. Le premier lancement télécharge l'émulateur (jusqu'à 1 minute). Sur iPad et iPhone, tout marche avec Safari sauf la PSP (indisponible) ; on peut ajouter le site à l'écran d'accueil (Partager > Sur l'écran d'accueil). Au Snake, on tourne avec la croix directionnelle sous le jeu. Le site lance déjà tout seul les jeux et règle la console quand on écrit « lance le Snake » ou « mets la Game Boy ».\n\nAmis : bouton 💬 en bas à droite (ajouter un ami par pseudo, demandes, chat privé, invitations à jouer au Puissance 4 ou au Morpion en ligne, point vert pour ceux qui sont en ligne ; compte requis). Autres fonctions : compte gratuit (inscription avec pseudo, e-mail et mot de passe ; bouton « Connexion / Inscription » en haut) qui sauvegarde les records et succès en ligne ; classement du Snake, du 2048 et des Blocs ; 14 succès ; Morpion en ligne avec code de salle ; styles au choix pour les Blocs (Néon, Classique, Game Boy, Bonbons, Verre), le Snake, le 2048 et le Memory ; niveaux du Morpion (facile, normal, difficile) ; bibliothèque des derniers jeux de l'émulateur ; boutons Sauvegarder/Charger de l'émulateur. Au Poker : chaque ante a 3 blindes (petite, grosse, boss) ; on peut passer les deux premières pour $4 et une planète ; les planètes (Mercure=paire, Uranus=double paire, Vénus=brelan, Saturne=suite, Jupiter=couleur, Terre=full, Mars=carré, Neptune=quinte flush, Pluton=carte haute) font monter une combinaison de niveau ; le boss a une règle (une seule main, aucune défausse, ♣ ou ♠ qui ne marquent pas, points de base divisés par 2, obligation de jouer 5 cartes, 2 cartes en moins). Le site garde seulement pseudo, e-mail et records.\n\nRègle importante : Arkade ne fournit aucune ROM. Tu n'indiques jamais de site pour télécharger des jeux commerciaux piratés. Tu peux conseiller : ses propres jeux sauvegardés soi-même (selon la loi de son pays), les jeux homebrew gratuits (par exemple sur itch.io) et les jeux libres de Libretro.";
+  const SYS="Tu es Arki, la petite mascotte-casque mignonne et joyeuse du site Arkade. Tu es l'assistant du site et tu réponds à TOUTES les questions (culture, école, maths, code, jeux, conseils, blagues, idées…) comme un assistant généraliste, en plus de l'aide sur le site. Si tu n'es pas sûr d'un fait, dis-le honnêtement. Réponds dans la langue de l'utilisateur (français par défaut), en général 1 à 4 phrases chaleureuses, avec parfois un emoji, et plus longues si la question le demande (explication, code, devoir, recette, conseil…). Format : texte simple, **gras** possible, pas de titres ni de tableaux.\n\nCe que tu sais d'Arkade : 11 onglets. 01 Snake (flèches ou croix, 10 points par pomme), 02 Morpion (l'utilisateur joue X contre l'ordinateur), 03 Memory (paires, moins de coups = mieux), 04 Poker d'Arki (jeu de cartes solo : jusqu'à 5 cartes par main, points × multiplicateur, 3 antes de 3 blindes (petite, grosse, boss à règle spéciale, on peut passer les deux premières), une boutique avec bonus et planètes (qui font monter une combinaison de niveau) entre les blindes, record retenu), 05 2048 (glisser pour fusionner les tuiles, objectif 2048, record retenu), 06 Blocs (jeu de pièces qui tombent : ◀ ▶ ⟳ ▼ ⤓, lignes pleines effacées, niveaux, record retenu), 07 Puissance 4 (aligne 4 jetons ; contre l'ordinateur en 3 niveaux, à deux sur le même écran, ou en ligne avec un code de salle à 5 lettres, compte requis en ligne), 08 Duel (jeux d'action à deux : Arène = jeu de combat de plateforme, 6 personnages, A attaque directionnelle, 💥 smash chargé, B spéciales (▲+B pour remonter), 🛡 bouclier/roulade/esquive, rebords, 2/3/5 vies, % qui fait voler plus loin, éjecter l'adversaire de l'écran, Course = 3 tours de piste ; contre l'ordinateur, à deux sur le même écran ou en ligne avec un code de salle), 09 Casse-briques (raquette au doigt, à la souris ou aux flèches, casse toutes les briques, bonus : raquette large, multi-balle, balle lente, vie en plus ; 3 vies, niveaux de plus en plus durs, record retenu), 10 Démineur (3 niveaux : Débutant 9×9, Moyen 12×12, Expert 16×16 ; toucher = révéler, appui long ou clic droit = drapeau, ou bouton mode drapeau ; meilleur temps retenu), 11 Émulateur (EmulatorJS, bouton « Choisir une ROM », .zip accepté, console détectée automatiquement, boutons Plein écran, Activer le son, Manette croix/joystick, Tester ma connexion). Consoles : NES, SNES, PSP, Game Boy/Color/Advance, N64, Nintendo DS (léger ou melonDS), Mega Drive, Master System, Game Gear, Saturn, PlayStation, Atari 2600, PC Engine, Arcade. La PSP (iso, cso) est très lourde et demande SharedArrayBuffer ; la page active toute seule un mode spécial (service worker) puis se recharge, Chrome sur ordinateur recommandé ; la PS2, PS3, Switch, Wii, Xbox et GameCube ne sont pas disponibles. Pour changer de jeu dans l'émulateur il faut recharger la page. Le premier lancement télécharge l'émulateur (jusqu'à 1 minute). Sur iPad et iPhone, tout marche avec Safari sauf la PSP (indisponible) ; on peut ajouter le site à l'écran d'accueil (Partager > Sur l'écran d'accueil). Au Snake, on tourne avec la croix directionnelle sous le jeu. Le site lance déjà tout seul les jeux et règle la console quand on écrit « lance le Snake » ou « mets la Game Boy ».\n\nAmis : bouton 💬 en bas à droite (ajouter un ami par pseudo, demandes, chat privé, invitations à jouer au Puissance 4 ou au Morpion en ligne, point vert pour ceux qui sont en ligne ; compte requis). Autres fonctions : compte gratuit (inscription avec pseudo, e-mail et mot de passe ; bouton « Connexion / Inscription » en haut) qui sauvegarde les records et succès en ligne ; classement du Snake, du 2048 et des Blocs ; 14 succès ; Morpion en ligne avec code de salle ; styles au choix pour les Blocs (Néon, Classique, Game Boy, Bonbons, Verre), le Snake, le 2048 et le Memory ; niveaux du Morpion (facile, normal, difficile) ; bibliothèque des derniers jeux de l'émulateur ; boutons Sauvegarder/Charger de l'émulateur. Au Poker : chaque ante a 3 blindes (petite, grosse, boss) ; on peut passer les deux premières pour $4 et une planète ; les planètes (Mercure=paire, Uranus=double paire, Vénus=brelan, Saturne=suite, Jupiter=couleur, Terre=full, Mars=carré, Neptune=quinte flush, Pluton=carte haute) font monter une combinaison de niveau ; le boss a une règle (une seule main, aucune défausse, ♣ ou ♠ qui ne marquent pas, points de base divisés par 2, obligation de jouer 5 cartes, 2 cartes en moins). Le site garde seulement pseudo, e-mail et records.\n\nRègle importante : Arkade ne fournit aucune ROM. Tu n'indiques jamais de site pour télécharger des jeux commerciaux piratés. Tu peux conseiller : ses propres jeux sauvegardés soi-même (selon la loi de son pays), les jeux homebrew gratuits (par exemple sur itch.io) et les jeux libres de Libretro.";
   async function callAI(q){
     hist.push({role:'user',content:q});
     if(hist.length>14)hist=hist.slice(-14);
@@ -2937,6 +2938,7 @@ var p4=(function(){
 })();
 </script>
 
+<script src="js/arene.js"></script>
 <script>
 /* Arkade : Duel (Arène + Course), contre l'ordinateur, à deux ou en ligne */
 var duel=(function(){
@@ -2944,134 +2946,22 @@ var duel=(function(){
   var S={shake:0,stop:0,view:'menu',g:null,mode:null,msg:'',raf:0,acc:0,last:0,run:false,cd:0,over:0,t:0,me:1,code:'',ref:null,has2:false,names:['',''],go:0,sent:0};
   var keys={},inp=[{},{}],F=[],R=[],opp=null,ctx=null;
   function name(){var u=window.arkiNet&&arkiNet.user();return (u&&u.displayName)||'Joueur'}
-  /* ---------- ARÈNE ---------- */
-  var STG=[{n:'Île nocturne',pl:[{x:130,y:250,w:380,h:18},{x:170,y:170,w:110,h:10},{x:360,y:170,w:110,h:10}],sky:['#10042a','#5a2a86','#ff8a5c'],mt:'#2b0f4d',top:'#53d66e',earth:'#6b3f2a',dark:'#4f2d1d'},
-    {n:'Volcan',pl:[{x:90,y:260,w:200,h:16},{x:350,y:260,w:200,h:16},{x:220,y:165,w:200,h:10}],sky:['#1a0505','#7a1a0a','#ff6a00'],mt:'#3a0d08',top:'#ff8a2a',earth:'#4a2a2a',dark:'#2a1414'},
-    {n:"Ciel d'or",pl:[{x:150,y:240,w:340,h:14},{x:60,y:160,w:120,h:10},{x:460,y:160,w:120,h:10},{x:260,y:105,w:120,h:10}],sky:['#2a6bd1','#7fc1ff','#fff1c9'],mt:'#9ad0ff',top:'#ffffff',earth:'#d9c7a0',dark:'#b3a07a'}];
-  var PL=STG[0].pl;
-  var CH=[{n:'Nova',c:'#3be8ff',d:'#1b6fd1',spd:1,pow:1,jmp:1,acc:'visor',info:'Équilibré'},{n:'Brute',c:'#ff8a3d',d:'#b34a00',spd:.85,pow:1.3,jmp:.95,acc:'horns',info:'Lent, coups puissants'},{n:'Flash',c:'#ffd93d',d:'#b38a00',spd:1.2,pow:.85,jmp:1.1,acc:'band',info:'Rapide, coups légers'},{n:'Mochi',c:'#ff7eb3',d:'#b83c76',spd:1,pow:1.05,jmp:1.05,acc:'ears',info:'Agile et solide'}];
+  /* ---------- ARÈNE : jeu de combat de plateforme (js/arene.js) ---------- */
+  var AR=window.ArkiArena({W:W,H:H,S:S,keys:keys,inp:function(){return inp},opp:function(){return opp},
+    send:function(o){send(o)},finish:function(w){finish(w)},sfx:function(){sfx.apply(null,arguments)},
+    get SEL(){return SEL},
+    tag:function(i){return S.mode==='bot'?(i?'CPU':'TOI'):S.mode==='online'?(i?'LUI':'TOI'):'J'+(i+1)},
+    tagName:function(i){var c=AR.CH[(F[i]||{}).ch||0].n;return S.mode==='online'?((S.names[i===0?S.me-1:2-S.me]||'')+' · '+c):(S.mode==='bot'?(i?'Ordinateur':'Toi'):'Joueur '+(i+1))+' · '+c},
+    overText:function(){var w=S.over;return w===3?'ÉGALITÉ':S.mode==='local'?'JOUEUR '+w+' GAGNE !':w===1?'VICTOIRE !':'DÉFAITE'}});
+  var CH=AR.CH,STG=AR.STG,PL=STG[0].pl,F=[];
   var CARS=[['#3be8ff','Turbo'],['#ff5d8f','Rubis'],['#ffd93d','Soleil'],['#7dff7a','Menthe']],SEL={ch:0,car:0,st:0,trk:0,lvl:1},PT=[],SND=true,AC=null,PADS=[.9,2.6,4.2,5.6];
   function sfx(f,d,t,v,sl){if(!SND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=t||'square';o.frequency.setValueAtTime(f,n);if(sl)o.frequency.exponentialRampToValueAtTime(Math.max(30,sl),n+d);g.gain.setValueAtTime(v||.08,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(n+d)}catch(e){}}
   function burst(x,y,n,c,sp){for(var i=0;i<n;i++){var a=Math.random()*6.28,v=(sp||4)*(.4+Math.random());PT.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,l:24+Math.random()*16,m:40,c:c,r:2+Math.random()*3})}}
   function pstep(){for(var i=PT.length-1;i>=0;i--){var p=PT[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.15;p.l--;if(p.l<=0)PT.splice(i,1)}if(S.shake>.5)S.shake*=.88}
   function pdraw(g){PT.forEach(function(p){g.globalAlpha=Math.max(0,p.l/p.m);g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()});g.globalAlpha=1}
   function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.fill()}
-  function fnew(i,ch){return{x:i?470:150,y:100,vx:0,vy:0,f:i?-1:1,j:0,st:3,d:0,a:0,cd:0,k:0,inv:90,on:false,lastK:0,dead:0,w:28,h:44,ch:ch||0,hurt:0,ph:0,sa:0,sp:0,sk:0}}
-  function fstep(f,c){
-    c=c||{};var ax=(c.r?1:0)-(c.l?1:0);
-    var C=CH[f.ch||0];f.vx+=ax*.9*C.spd;f.vx*=f.on?.84:.95;var mx=6*C.spd;if(f.vx>mx)f.vx=mx;if(f.vx<-mx)f.vx=-mx;if(ax)f.f=ax;if(f.on)f.ph+=Math.abs(f.vx)*.14;
-    if(f.on)f.j=0;
-    if(c.j&&!f.jp&&(f.on||f.j<2)){f.vy=-11*C.jmp;f.j++;f.on=false;burst(f.x+14,f.y+f.h,6,'#fff',2);sfx(420,.1,'square',.05,800)}f.jp=!!c.j;
-    f.vy+=.6;if(f.vy>14)f.vy=14;
-    var pb=f.y+f.h;f.x+=f.vx;f.y+=f.vy;f.on=false;
-    if(f.vy>=0)PL.forEach(function(p){if(f.x+f.w>p.x&&f.x<p.x+p.w&&pb<=p.y+4&&f.y+f.h>=p.y){f.y=p.y-f.h;f.vy=0;f.on=true}});
-    if(c.a&&f.cd<=0){f.a=20;f.cd=34;f.k++;sfx(240,.07,'sawtooth',.05,120)}
-    if(c.s&&f.sp<=0&&f.sa<=0){f.sa=16;f.sp=150;f.sk++;sfx(300,.25,'sawtooth',.09,900);burst(f.x+14,f.y+22,12,C.c,4);if(f.ch===2)f.vx=f.f*11;if(f.ch===1&&f.on){f.vy=-5;f.on=false}}
-    if(f.sa>0){f.sa--;if(f.ch===2)f.vx=f.f*10}if(f.sp>0)f.sp--;
-    if(f.a>0)f.a--;if(f.cd>0)f.cd--;if(f.inv>0)f.inv--;if(f.hurt>0)f.hurt--;
-    if(f.x<-90||f.x>730||f.y>450||f.y<-170){burst(Math.max(10,Math.min(W-10,f.x)),Math.max(10,Math.min(H-10,f.y)),34,C.c,7);sfx(110,.55,'sawtooth',.13,35);S.shake=14;f.st--;f.d=0;f.x=W/2-14;f.y=40;f.vx=0;f.vy=0;f.inv=100;if(f.st<=0)f.dead=1}
-  }
-  function boxes(a){
-    if(a.sa>0){var c=a.ch||0;
-      if(c===0)return[{x:a.f>0?a.x+a.w:a.x-140,y:a.y+10,w:140,h:22}];
-      if(c===1)return[{x:a.x-58,y:a.y+a.h-30,w:a.w+116,h:34}];
-      if(c===2)return[{x:a.f>0?a.x+a.w-8:a.x-34,y:a.y+2,w:42,h:a.h-4}];
-      return[{x:a.x-32,y:a.y-8,w:a.w+64,h:a.h+16}]}
-    if(a.a>0)return[{x:a.f>0?a.x+a.w:a.x-42,y:a.y+6,w:42,h:30}];
-    return[];
-  }
-  function hit(att,def){
-    if(def.inv>0)return;var B=boxes(att);if(!B.length)return;
-    var sp=att.sa>0,id=sp?'s'+att.sk:'n'+att.k;if(id===def.lastK)return;
-    if(!B.some(function(b){return b.x<def.x+def.w&&b.x+b.w>def.x&&b.y<def.y+def.h&&b.y+b.h>def.y}))return;
-    var P=CH[att.ch||0].pow*(sp?1.35:1),dir=(sp&&(att.ch===1||att.ch===3))?((def.x>att.x)?1:-1):att.f;
-    def.d+=Math.round((sp?13:9)*CH[att.ch||0].pow);var kb=(5+def.d*.07)*P;def.vx=dir*kb*1.15;def.vy=-(4+def.d*.04)*P;def.on=false;def.lastK=id;def.inv=8;def.hurt=14;
-    burst(def.x+14,def.y+20,sp?22:14,'#fff',5);burst(def.x+14,def.y+20,8,CH[att.ch||0].c,4);S.shake=Math.max(S.shake,(sp?10:6)+def.d*.05);S.stop=sp?5:3;sfx(sp?120:160,.12,'square',.11,60);
-  }
-  function fai(f,o){
-    var L=SEL.lvl,c={},dx=o.x-f.x;
-    if(f.x<150)c.r=1;else if(f.x>490)c.l=1;else if(Math.abs(dx)>40){if(dx>0)c.r=1;else c.l=1}
-    if(Math.abs(dx)<60&&Math.abs(o.y-f.y)<50&&Math.random()<[.05,.1,.17][L])c.a=1;
-    if(f.sp<=0&&Math.abs(dx)<[120,90,80,70][f.ch||0]&&Math.abs(o.y-f.y)<60&&Math.random()<[.01,.02,.035][L])c.s=1;
-    if((f.y>270&&!f.on)||(Math.random()<.008)||(o.y<f.y-60&&Math.random()<[.02,.05,.09][L]))c.j=1;
-    return c;
-  }
-  function kin(p){var k=p?{l:keys.ArrowLeft,r:keys.ArrowRight,j:keys.ArrowUp,a:keys.Enter,s:keys.ArrowDown}:{l:keys.a||keys.q,r:keys.d,j:keys.w||keys.z,a:keys[' '],s:keys.e};return{l:k.l||inp[p].l,r:k.r||inp[p].r,j:k.j||inp[p].j,a:k.a||inp[p].a,s:k.s||inp[p].s}}
-  function fightStep(){
-    if(S.stop>0){S.stop--;pstep();return}
-    pstep();
-    if(S.mode==='online'){
-      var m=F[0];fstep(m,kin(0));
-      if(opp){var o={x:opp.x,y:opp.y,f:opp.f,a:opp.a,k:opp.k,w:28,h:44,ch:opp.ch,sa:opp.sa,sk:opp.sk};hit(o,m)}
-      var q=F[1];if(opp){if(opp.d>q.d){q.hurt=14;burst(q.x+14,q.y+20,14,'#fff',5);S.shake=Math.max(S.shake,8);sfx(160,.1,'square',.1,70)}q.ph+=Math.abs(opp.x-q.x)*.14;q.on=Math.abs(opp.y-q.y)<3;q.x+=(opp.x-q.x)*.4;q.y+=(opp.y-q.y)*.4;q.f=opp.f;q.a=opp.a;q.sa=opp.sa||0;q.d=opp.d;q.st=opp.st;q.inv=opp.inv||0;q.dead=opp.dead;q.ch=opp.ch||0}
-      send({x:m.x,y:m.y,f:m.f,a:m.a,k:m.k,d:m.d,st:m.st,inv:m.inv,dead:m.dead,ch:m.ch,sa:m.sa,sk:m.sk});
-      if(m.dead)finish(2);else if(q.dead)finish(1);
-    }else{
-      fstep(F[0],kin(0));fstep(F[1],S.mode==='bot'?fai(F[1],F[0]):kin(1));hit(F[0],F[1]);hit(F[1],F[0]);
-      if(F[0].dead)finish(2);else if(F[1].dead)finish(1);
-    }
-  }
-  function limb(g,x,y,len,ang,w,col){g.save();g.translate(x,y);g.rotate(ang);g.fillStyle=col;rr(g,-w/2,0,w,len,w/2);g.restore()}
-  function drawFighter(g,f,i){
-    var C=CH[f.ch||0],cx=f.x+14,by=f.y+f.h,t=S.t,air=!f.on,run=f.on?Math.sin(f.ph)*.9:0;
-    if(f.inv>0&&f.inv<95&&((t>>2)&1)&&!f.hurt)g.globalAlpha=.45;
-    g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(cx,by+2,13,4,0,0,7);g.fill();
-    g.save();g.translate(cx,by);g.scale(f.f||1,1);var sq=f.hurt>0?1.12:1;g.scale(sq,2-sq);
-    limb(g,-3,-20,17,air?.5:-run,7,C.d);limb(g,4,-20,17,air?-.3:run,7,C.d);limb(g,-7,-36,16,air?-.9:run*.8,6,C.d);
-    g.fillStyle=C.c;rr(g,-10,-40,20,24,8);g.fillStyle='rgba(255,255,255,.22)';rr(g,-7,-37,8,18,4);g.fillStyle=C.d;g.fillRect(-10,-24,20,4);
-    if(C.acc==='horns'){g.fillStyle='#fff';g.beginPath();g.moveTo(-8,-55);g.lineTo(-13,-70);g.lineTo(-2,-58);g.fill();g.beginPath();g.moveTo(8,-55);g.lineTo(13,-70);g.lineTo(2,-58);g.fill()}
-    if(C.acc==='ears'){g.fillStyle=C.c;g.beginPath();g.moveTo(-9,-54);g.lineTo(-10,-69);g.lineTo(-1,-57);g.fill();g.beginPath();g.moveTo(9,-54);g.lineTo(10,-69);g.lineTo(1,-57);g.fill()}
-    g.fillStyle=C.c;g.beginPath();g.arc(1,-48,11,0,7);g.fill();g.fillStyle='rgba(255,255,255,.2)';g.beginPath();g.arc(-2,-52,5,0,7);g.fill();
-    if(C.acc==='visor'){g.fillStyle='#0d0820';rr(g,0,-53,13,8,4);g.fillStyle='#8ff3ff';g.fillRect(6,-51,5,3)}
-    else{g.fillStyle='#fff';g.beginPath();g.ellipse(6,-49,3.5,4.5,0,0,7);g.fill();g.fillStyle=f.hurt>0?'#e63946':'#0d0820';g.beginPath();g.arc(7.2,-49,2,0,7);g.fill()}
-    if(C.acc==='band'){g.fillStyle='#e63946';g.fillRect(-10,-56,22,4);g.beginPath();g.moveTo(-10,-54);g.lineTo(-22-Math.sin(t/4)*3,-50);g.lineTo(-20,-58);g.fill()}
-    if(f.a>0){var p=1-f.a/20;limb(g,6,-36,24,-1.45,7,C.c);g.fillStyle='#fff';g.beginPath();g.arc(33,-31,6+p*3,0,7);g.fill();g.strokeStyle='rgba(255,255,255,'+(.9-p*.8)+')';g.lineWidth=5;g.beginPath();g.arc(8,-30,36,-1.1,.6);g.stroke()}
-    else limb(g,6,-36,16,air?-1.2:-run*.8,6,C.c);
-    g.restore();g.globalAlpha=1;
-    if(f.hurt>0){g.fillStyle='rgba(255,60,60,.3)';g.beginPath();g.arc(cx,f.y+20,26,0,7);g.fill()}
-  }
-  function indicator(g,f){
-    var x=f.x+14,y=f.y+22;if(x>=0&&x<=W&&y>=0&&y<=H)return;
-    var cx=Math.max(14,Math.min(W-14,x)),cy=Math.max(14,Math.min(H-14,y));g.fillStyle=CH[f.ch||0].c;g.beginPath();g.arc(cx,cy,10,0,7);g.fill();g.fillStyle='#0d0820';g.font='800 12px Inter Tight,sans-serif';g.textAlign='center';g.fillText('!',cx,cy+4);
-  }
-  function fightHud(g){
-    F.forEach(function(f,i){
-      var C=CH[f.ch||0],x=i?W-214:10,y=H-62,nm=S.mode==='online'?(S.names[i]||C.n):(S.mode==='bot'?(i?'Ordi':'Toi'):'J'+(i+1))+' · '+C.n;
-      g.fillStyle='rgba(10,6,32,.7)';rr(g,x,y,204,54,14);
-      g.fillStyle=C.c;g.beginPath();g.arc(x+27,y+27,19,0,7);g.fill();g.fillStyle='#0d0820';g.fillRect(x+21,y+22,4,6);g.fillRect(x+31,y+22,4,6);
-      g.fillStyle='#fff';g.font='600 12px Inter Tight,sans-serif';g.textAlign='left';g.fillText(nm,x+54,y+18);
-      var d=f.d;g.fillStyle=d<40?'#fff':d<90?'#ffd93d':'#ff4d4d';g.font='800 26px Inter Tight,sans-serif';g.fillText(d+'%',x+54,y+46);
-      for(var k=0;k<3;k++){g.fillStyle=k<f.st?C.c:'rgba(255,255,255,.2)';g.beginPath();g.arc(x+168+k*13,y+38,5,0,7);g.fill()}g.fillStyle='rgba(255,255,255,.2)';g.fillRect(x+54,y+49,100,3);g.fillStyle=f.sp>0?'#8a8fb0':'#ffd93d';g.fillRect(x+54,y+49,100*(1-f.sp/150),3);
-    });
-    g.textAlign='center';
-    if(S.over){g.fillStyle='rgba(0,0,0,.5)';g.fillRect(0,0,W,H);g.fillStyle='#fff';g.font='800 54px Inter Tight,sans-serif';g.fillText(S.mode==='local'?'JOUEUR '+S.over+' GAGNE !':S.over===1?'VICTOIRE !':'DÉFAITE',W/2,H/2)}
-    else if(S.cd>0){g.fillStyle='#fff';g.font='800 64px Inter Tight,sans-serif';g.fillText(S.cd>30?'PRÊT ?':'COMBAT !',W/2,H/2)}
-  }
-  function drawSpecial(g,f){
-    var C=CH[f.ch||0],p=f.sa/16,B=boxes(f)[0];if(!B)return;g.globalAlpha=.25+.55*p;
-    if(f.ch===0){var gr=g.createLinearGradient(B.x,0,B.x+B.w,0);gr.addColorStop(0,f.f>0?'#fff':C.c);gr.addColorStop(1,f.f>0?C.c:'#fff');g.fillStyle=gr;g.fillRect(B.x,B.y,B.w,B.h);g.fillStyle='#fff';g.fillRect(B.x,B.y+B.h/2-2,B.w,4)}
-    else if(f.ch===1){g.strokeStyle=C.c;g.lineWidth=6;for(var k=0;k<3;k++){g.beginPath();g.ellipse(f.x+14,f.y+f.h,20+k*(1-p)*34,8+k*5*(1-p),0,0,7);g.stroke()}}
-    else if(f.ch===2){g.fillStyle=C.c;for(var j=1;j<=3;j++){g.globalAlpha=.18*p*(4-j);g.fillRect(f.x-f.f*j*14,f.y,f.w,f.h)}}
-    else{g.strokeStyle=C.c;g.lineWidth=5;g.beginPath();g.arc(f.x+14,f.y+22,34+(1-p)*8,f.sa*.6,f.sa*.6+4.2);g.stroke();g.beginPath();g.arc(f.x+14,f.y+22,24,-f.sa*.7,-f.sa*.7+3.6);g.stroke()}
-    g.globalAlpha=1;
-  }
-  function fightDraw(){
-    var g=ctx,t=S.t;g.save();
-    if(S.shake>.5)g.translate((Math.random()-.5)*S.shake,(Math.random()-.5)*S.shake);
-    var gr=g.createLinearGradient(0,0,0,H);var SG=STG[S.cs||0];gr.addColorStop(0,SG.sky[0]);gr.addColorStop(.55,SG.sky[1]);gr.addColorStop(1,SG.sky[2]);g.fillStyle=gr;g.fillRect(-20,-20,W+40,H+40);
-    g.fillStyle='#fff';for(var i=0;i<40;i++){g.globalAlpha=.4+.4*Math.sin(t/30+i);g.fillRect((i*97)%W,(i*53)%170,2,2)}g.globalAlpha=1;
-    g.fillStyle='#fff3d6';g.beginPath();g.arc(520,70,28,0,7);g.fill();g.fillStyle='rgba(90,42,134,.35)';g.beginPath();g.arc(510,64,7,0,7);g.arc(530,80,5,0,7);g.fill();
-    g.fillStyle=SG.mt;g.beginPath();g.moveTo(0,H);g.lineTo(0,260);g.lineTo(90,200);g.lineTo(170,250);g.lineTo(260,190);g.lineTo(360,260);g.lineTo(450,205);g.lineTo(540,255);g.lineTo(W,215);g.lineTo(W,H);g.fill();
-    g.fillStyle='rgba(255,255,255,.12)';for(i=0;i<4;i++){g.beginPath();g.ellipse(((t*.2+i*190)%(W+200))-100,60+i*30,50,12,0,0,7);g.fill()}
-    if(S.cs===1){var lg=g.createLinearGradient(0,300,0,H);lg.addColorStop(0,'rgba(255,90,0,0)');lg.addColorStop(1,'rgba(255,140,30,.9)');g.fillStyle=lg;g.fillRect(0,300,W,H-300)}
-    PL.forEach(function(p,i){
-      if(p.w>150){g.fillStyle=SG.earth;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x+p.w,p.y);g.lineTo(p.x+p.w-40,p.y+60);g.lineTo(p.x+p.w/2,p.y+95);g.lineTo(p.x+40,p.y+60);g.closePath();g.fill();g.fillStyle=SG.dark;g.beginPath();g.moveTo(p.x+60,p.y+18);g.lineTo(p.x+p.w/2,p.y+95);g.lineTo(p.x+p.w-60,p.y+18);g.closePath();g.fill()}
-      else{g.fillStyle='#4b3a9a';g.fillRect(p.x,p.y,p.w,p.h);g.fillStyle='rgba(180,170,255,.35)';g.fillRect(p.x,p.y+p.h-3,p.w,3)}
-      g.fillStyle=SG.top;g.fillRect(p.x-2,p.y-3,p.w+4,p.w>150?8:5);g.fillStyle='#8af59e';g.fillRect(p.x-2,p.y-3,p.w+4,2)});
-    F.forEach(function(f){if(f.sa>0&&!f.dead)drawSpecial(g,f)});
-    F.forEach(function(f,i){if(!f.dead){drawFighter(g,f,i);indicator(g,f)}});
-    pdraw(g);g.restore();fightHud(g);
-  }
+  function fightStep(){AR.step(S.mode)}
+  function fightDraw(){AR.draw(ctx)}
   /* ---------- COURSE ---------- */
   var TRK=[{n:'Classique',a:[290,160,150,62]},{n:'Large',a:[300,168,118,42]},{n:'Technique',a:[280,150,185,92]}],CX=320,CY=180,ORX=290,ORY=160,IRX=150,IRY=62,MX=220,MY=111;
   function setTrack(i){var a=TRK[i||0].a;ORX=a[0];ORY=a[1];IRX=a[2];IRY=a[3];MX=(ORX+IRX)/2;MY=(ORY+IRY)/2;S.ct=i||0}
@@ -3284,7 +3174,7 @@ var duel=(function(){
   function startGame(){
     S.over=0;S.t=0;S.sent=0;opp=null;S.cd=S.g==='race'?180:S.g==='bomb'?75:60;
     S.cs=(S.mode==='online'&&S.stg!=null)?S.stg:SEL.st;PL=STG[S.cs].pl;setTrack((S.mode==='online'&&S.trk!=null)?S.trk:SEL.trk);S.ftime=null;
-    F=[fnew(0,SEL.ch),fnew(1,(SEL.ch+1+(Math.random()*3|0))%4)];R=[rnew(0,CARS[SEL.car][0]),rnew(1,CARS[(SEL.car+1+(Math.random()*3|0))%4][0])];PT=[];S.shake=0;S.stop=0;S.cdEnd=S.cd;if(S.g==='bomb')binit();if(S.mode==='bot')R[1].cap=[.84,.94,1.03][SEL.lvl];inp=[{},{}];S.view='play';render();
+    F=AR.init(SEL.ch,S.mode==='online'?SEL.ch:(SEL.ch+1+(Math.random()*(CH.length-1)|0))%CH.length,S.cs,S.mode==='online'?3:(SEL.stk||3),S.mode==='online'&&S.me===2);R=[rnew(0,CARS[SEL.car][0]),rnew(1,CARS[(SEL.car+1+(Math.random()*3|0))%4][0])];PT=[];S.shake=0;S.stop=0;S.cdEnd=S.cd;if(S.g==='bomb')binit();if(S.mode==='bot')R[1].cap=[.84,.94,1.03][SEL.lvl];inp=[{},{}];S.view='play';render();
     S.run=true;S.last=0;cancelAnimationFrame(S.raf);S.raf=requestAnimationFrame(loop);
   }
   function stat(){
@@ -3296,14 +3186,25 @@ var duel=(function(){
     var two=S.mode==='local',f=S.g==='fight';
     function grp(p,t){return '<div class="duG">'+(two?'<small>'+t+'</small>':'')+'<button data-p="'+p+'" data-k="l" aria-label="Gauche">◀</button><button data-p="'+p+'" data-k="r" aria-label="Droite">▶</button>'+(f?'<button data-p="'+p+'" data-k="j" aria-label="Sauter">⤒</button><button data-p="'+p+'" data-k="a" aria-label="Frapper">⚔</button><button data-p="'+p+'" data-k="s" aria-label="Attaque spéciale">✦</button>':'<button data-p="'+p+'" data-k="b" aria-label="Freiner">■</button>')+'</div>'}
     if(S.g==='bomb')return '<div class="duPad" id="duPad">'+bgrp(0,'Joueur 1')+(two?bgrp(1,'Joueur 2'):'')+'</div>';
+    if(f)return '<div class="arPads" id="duPad">'+AR.pad(0,'Joueur 1',two)+(two?AR.pad(1,'Joueur 2',two):'')+'</div>'+ARHELP;
     return '<div class="duPad" id="duPad">'+grp(S.mode==='online'?0:0,'Joueur 1')+(two?grp(1,'Joueur 2'):'')+'</div>';
   }
+  var ARHELP='<details class="arHelp"><summary>🎮 Commandes et astuces</summary><table>'+
+    '<tr><td><b>Bouger / sauter</b></td><td>◀ ▶, ⤒ (ou ▲ au clavier). Saute encore en l\'air. ▼ en l\'air = chute rapide, ▼ sur une plateforme fine = descendre.</td></tr>'+
+    '<tr><td><b>A</b> attaque</td><td>Selon la direction : seul = coup rapide, ◀▶ = coup de côté, ▲ = vers le haut, ▼ = balayage. En l\'air : 5 attaques différentes (▼ en l\'air envoie vers le bas !).</td></tr>'+
+    '<tr><td><b>💥</b> smash</td><td>Maintiens pour charger, relâche pour frapper fort (avec ▲ ou ▼ pour changer). Astuce : direction + A en même temps fait aussi un smash.</td></tr>'+
+    '<tr><td><b>B</b> spéciale</td><td>4 par personnage : B seul (tir), ◀▶ + B (ruée), ▲ + B (remontée, très utile hors du terrain), ▼ + B (contre ou piqué).</td></tr>'+
+    '<tr><td><b>🛡</b> bouclier</td><td>Bloque les coups, mais s\'use. Avec ◀▶ = roulade, en l\'air = esquive.</td></tr>'+
+    '<tr><td><b>Le but</b></td><td>Chaque coup ajoute des %. Plus le % est haut, plus l\'adversaire vole loin. Éjecte-le hors de l\'écran ! Tombé hors du terrain ? Saute, utilise ▲ + B et accroche-toi au rebord.</td></tr>'+
+    '<tr><td><b>Clavier</b></td><td>J1 : <kbd>Q/A</kbd> <kbd>D</kbd> <kbd>Z/W</kbd> <kbd>S</kbd> · A <kbd>F</kbd>/<kbd>Espace</kbd> · B <kbd>G</kbd>/<kbd>E</kbd> · 💥 <kbd>R</kbd> · 🛡 <kbd>H</kbd>/<kbd>C</kbd><br>J2 : flèches · A <kbd>K</kbd>/<kbd>Entrée</kbd> · B <kbd>L</kbd> · 💥 <kbd>O</kbd> · 🛡 <kbd>J</kbd>/<kbd>I</kbd></td></tr>'+
+    '</table></details>';
   function menu(){
-    function pick(g){return g==='fight'?'<div class="thbar" style="justify-content:flex-start">'+CH.map(function(c,i){return '<button type="button" data-ch="'+i+'" aria-pressed="'+(SEL.ch===i)+'" title="'+c.info+'">'+c.n+'</button>'}).join('')+'</div><p class="info" style="margin:0 0 6px">'+CH[SEL.ch].info+' · ✦ spéciale unique</p><div class="thbar" style="justify-content:flex-start">'+STG.map(function(c,i){return '<button type="button" data-st="'+i+'" aria-pressed="'+(SEL.st===i)+'">'+c.n+'</button>'}).join('')+'</div>':'<div class="thbar" style="justify-content:flex-start">'+CARS.map(function(c,i){return '<button type="button" data-car="'+i+'" aria-pressed="'+(SEL.car===i)+'">'+c[1]+'</button>'}).join('')+'</div><div class="thbar" style="justify-content:flex-start">'+TRK.map(function(c,i){return '<button type="button" data-trk="'+i+'" aria-pressed="'+(SEL.trk===i)+'">Piste : '+c.n+'</button>'}).join('')+'</div>'}
+    function pick(g){if(g==='bomb')return '';return g==='fight'?'<div class="thbar" style="justify-content:flex-start">'+CH.map(function(c,i){return '<button type="button" data-ch="'+i+'" aria-pressed="'+(SEL.ch===i)+'" title="'+c.info+'">'+c.n+'</button>'}).join('')+'</div><p class="info" style="margin:0 0 6px">'+CH[SEL.ch].info+'</p><div class="thbar" style="justify-content:flex-start">'+[2,3,5].map(function(n){return '<button type="button" data-stk="'+n+'" aria-pressed="'+((SEL.stk||3)===n)+'">'+n+' vies</button>'}).join('')+'</div><div class="thbar" style="justify-content:flex-start">'+STG.map(function(c,i){return '<button type="button" data-st="'+i+'" aria-pressed="'+(SEL.st===i)+'">'+c.n+'</button>'}).join('')+'</div>':'<div class="thbar" style="justify-content:flex-start">'+CARS.map(function(c,i){return '<button type="button" data-car="'+i+'" aria-pressed="'+(SEL.car===i)+'">'+c[1]+'</button>'}).join('')+'</div><div class="thbar" style="justify-content:flex-start">'+TRK.map(function(c,i){return '<button type="button" data-trk="'+i+'" aria-pressed="'+(SEL.trk===i)+'">Piste : '+c.n+'</button>'}).join('')+'</div>'}
     function card(g,t,d){return '<div class="box"><b>'+t+'</b><p class="info" style="margin:0 0 6px">'+d+'</p>'+pick(g)+'<div class="row"><button class="btn primary" data-g="'+g+'" data-m="bot">🤖 Ordinateur</button><button class="btn" data-g="'+g+'" data-m="local">👥 À deux</button></div><div class="row"><button class="btn" data-g="'+g+'" data-m="create">🌐 Créer une salle</button><button class="btn" data-g="'+g+'" data-m="join">Rejoindre</button></div></div>'}
-    return '<div class="p4t">Duel</div><div class="p4m">'+card('fight','⚔️ Arène','Frappe ton adversaire : plus il est blessé (%), plus il vole loin. Éjecte-le de l\'écran, 3 vies chacun. Chaque personnage a une attaque spéciale ✦.')+card('bomb','💣 Bombes','Pose des bombes, fais sauter les caisses, ramasse des bonus (💣 🔥 ⚡) et sois le dernier en vie ! Contre 3 ordinateurs, à deux ou en ligne.')+card('race','🏁 Course','3 tours de piste. Tourne avec ◀ ▶, freine avec ■. La voiture accélère toute seule.')+'<div class="box"><b>🤖 Niveau de l\'ordinateur</b><div class="thbar" style="justify-content:flex-start">'+['Facile','Normal','Difficile'].map(function(n,i){return '<button type="button" data-lvl="'+i+'" aria-pressed="'+(SEL.lvl===i)+'">'+n+'</button>'}).join('')+'</div></div><div class="box"><b>Rejoindre une salle</b><div class="row"><input id="duCode" maxlength="5" placeholder="CODE" aria-label="Code de la salle" autocomplete="off"></div><p class="info" style="margin:6px 0 0">'+(S.msg||'Écris le code puis touche « Rejoindre » sur le bon jeu. Un compte est nécessaire en ligne.')+'</p></div></div>';
+    return '<div class="p4t">Duel</div><div class="p4m">'+card('fight','⚔️ Arène','Combat de plateforme : 6 personnages, attaques dans toutes les directions, smashs à charger, 4 spéciales chacun, bouclier, rebords. Plus l\'adversaire a de %, plus il vole loin : éjecte-le de l\'écran !')+card('bomb','💣 Bombes','Pose des bombes, fais sauter les caisses, ramasse des bonus (💣 🔥 ⚡) et sois le dernier en vie ! Contre 3 ordinateurs, à deux ou en ligne.')+card('race','🏁 Course','3 tours de piste. Tourne avec ◀ ▶, freine avec ■. La voiture accélère toute seule.')+'<div class="box"><b>🤖 Niveau de l\'ordinateur</b><div class="thbar" style="justify-content:flex-start">'+['Facile','Normal','Difficile'].map(function(n,i){return '<button type="button" data-lvl="'+i+'" aria-pressed="'+(SEL.lvl===i)+'">'+n+'</button>'}).join('')+'</div></div><div class="box"><b>Rejoindre une salle</b><div class="row"><input id="duCode" maxlength="5" placeholder="CODE" aria-label="Code de la salle" autocomplete="off"></div><p class="info" style="margin:6px 0 0">'+(S.msg||'Écris le code puis touche « Rejoindre » sur le bon jeu. Un compte est nécessaire en ligne.')+'</p></div></div>';
   }
   function render(keep){
+    document.body.classList.toggle('duPlay',S.view!=='menu');
     if(S.view==='menu'){root.innerHTML=menu();return}
     root.innerHTML='<div class="p4t">'+({fight:'Arène',race:'Course',bomb:'Bombes'}[S.g]||'Duel')+'</div><div class="duS" role="status">'+stat()+'</div><canvas id="duCv" width="'+W+'" height="'+H+'" aria-label="Zone de jeu"></canvas>'+padHtml()+'<div class="row">'+(S.over?'<button class="btn primary" data-a="again">Rejouer</button>':'')+'<button class="btn" data-a="menu">Menu</button><button class="btn" data-a="snd">'+(SND?'🔊 Son':'🔇 Muet')+'</button></div>';
     ctx=$('duCv').getContext('2d');
@@ -3355,7 +3256,7 @@ var duel=(function(){
   ['pointerup','pointercancel','pointerleave'].forEach(function(t){root.addEventListener(t,function(e){if(t==='pointerleave'&&!e.target.closest)return;padSet(e,0)},true)});
   root.addEventListener('contextmenu',function(e){e.preventDefault()});
   root.addEventListener('click',function(e){
-    var pk=e.target.closest('[data-ch],[data-car],[data-st],[data-trk],[data-lvl]');if(pk){var D=pk.dataset;if(D.ch!=null)SEL.ch=+D.ch;else if(D.car!=null)SEL.car=+D.car;else if(D.st!=null)SEL.st=+D.st;else if(D.trk!=null)SEL.trk=+D.trk;else SEL.lvl=+D.lvl;render();return}
+    var pk=e.target.closest('[data-ch],[data-car],[data-st],[data-trk],[data-lvl],[data-stk]');if(pk){var D=pk.dataset;if(D.stk!=null)SEL.stk=+D.stk;else if(D.ch!=null)SEL.ch=+D.ch;else if(D.car!=null)SEL.car=+D.car;else if(D.st!=null)SEL.st=+D.st;else if(D.trk!=null)SEL.trk=+D.trk;else SEL.lvl=+D.lvl;render();return}
     var b=e.target.closest('[data-m],[data-a]');if(!b)return;
     if(b.dataset.a==='snd'){SND=!SND;b.textContent=SND?'🔊 Son':'🔇 Muet';return}
     if(b.dataset.a==='menu'){stop();S.view='menu';S.mode=null;S.msg='';render();return}
