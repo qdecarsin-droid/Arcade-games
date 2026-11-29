@@ -399,6 +399,11 @@ footer{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 .bkpad{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
 .bkpad button{width:56px;height:56px;font-size:22px;background:var(--panel);color:var(--text);border:2px solid var(--line);border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;padding:0}
 .bkpad button:active{background:var(--hot)}
+@media (max-width:420px){.bkpad{gap:6px}.bkpad button{width:clamp(42px,13vw,56px)!important;height:clamp(42px,13vw,56px)!important;font-size:20px}}
+.bkwrap{position:relative}
+.bkpop{position:absolute;left:0;right:92px;top:38%;text-align:center;pointer-events:none;font:800 26px Orbitron,'Inter Tight',sans-serif;color:#fff;text-shadow:0 0 12px #ff4fd8,0 2px 0 #000;animation:bkpop 1s ease-out forwards}
+@keyframes bkpop{0%{transform:scale(.5);opacity:0}15%{transform:scale(1.15);opacity:1}70%{opacity:1}100%{transform:translateY(-40px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.bkpop{animation:none}}
 @media (prefers-reduced-motion:reduce){.t48{transition:none}.t48 .in.new,.t48 .in.mrg{animation:none}}
 
 /* ===== PERSONNALITÉS : un décor par jeu (le Poker garde la sienne) ===== */
@@ -557,6 +562,8 @@ section#p4.on{background:radial-gradient(1.5px 1.5px at 20% 25%,#fff8,transparen
 .p4c i.y{background:radial-gradient(circle at 35% 30%,#fff2a0,#ffd21f 60%,#d19a00);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
 .p4c i.n{animation:p4d .35s cubic-bezier(.3,1.3,.5,1)}
 .p4c i.w{outline:3px solid #fff;outline-offset:-3px}
+@media (hover:none){.p4kb{display:none}}
+@media (hover:hover){.p4c:hover i.h1{background:rgba(224,42,42,.45)}.p4c:hover i.h2{background:rgba(255,210,31,.45)}.p4c:hover{background:rgba(255,255,255,.08)}}
 @keyframes p4d{from{transform:translateY(-320%)}to{transform:none}}
 .p4code{font:800 34px 'Inter Tight',sans-serif;letter-spacing:.25em;color:#ffd93d;margin:8px 0}
 @media (prefers-reduced-motion:reduce){.p4c i.n{animation:none}}
@@ -717,14 +724,15 @@ section#duel.on{background:radial-gradient(1.5px 1.5px at 15% 20%,#fff8,transpar
       <div class="bkbox"><span>Lignes</span><b id="bkL">0</b></div>
       <div class="bkbox"><span>Niveau</span><b id="bkV">1</b></div>
       <div class="bkbox"><span>Record</span><b id="bkB">0</b></div>
+      <div class="bkbox nx"><span>Réserve</span><canvas id="bkHold" width="76" height="52"></canvas></div>
       <div class="bkbox nx"><span>Suivantes</span><canvas id="bkNext" width="76" height="180"></canvas></div>
     </div>
   </div>
   <div class="bkpad">
-    <button id="bkLeft" aria-label="Gauche">◀</button><button id="bkRot" aria-label="Tourner">⟳</button><button id="bkRight" aria-label="Droite">▶</button><button id="bkDown" aria-label="Descendre">▼</button><button id="bkDrop" aria-label="Chute rapide">⤓</button>
+    <button id="bkLeft" aria-label="Gauche">◀</button><button id="bkRot" aria-label="Tourner">⟳</button><button id="bkRight" aria-label="Droite">▶</button><button id="bkDown" aria-label="Descendre">▼</button><button id="bkDrop" aria-label="Chute rapide">⤓</button><button id="bkHoldB" aria-label="Mettre en réserve">⇄</button>
   </div>
-  <p class="info">Touche le plateau pour tourner (ou commencer). Flèches, Haut = tourner, Espace = chute, P = pause.</p>
-  <div class="row"><button class="btn primary" id="bkNew">Nouvelle partie</button></div>
+  <p class="info">Touche le plateau pour tourner, glisse pour déplacer, balaie vers le bas pour faire tomber. ⇄ met la pièce en réserve. Clavier : flèches, Haut = tourner, Espace = chute, C = réserve, P = pause.</p>
+  <div class="row"><button class="btn primary" id="bkNew">Nouvelle partie</button><button class="btn" id="bkSnd">🔊 Son</button></div>
 </section>
 
 <section id="p4"><div id="p4Root"></div></section>
@@ -868,7 +876,7 @@ const helper=(()=>{
     {r:/(morpion|tic ?tac|croix et rond)/,a:"<b>Morpion</b> : tu joues les X et tu commences. Aligne trois symboles. Prendre le centre est un bon début."},
     {r:/(puissance ?4|connect ?4|jetons?)/,a:"<b>Puissance 4</b> (onglet 07) : touche une colonne pour y lâcher ton jeton, et aligne <b>4 jetons</b> (ligne, colonne ou diagonale). Tu peux jouer <b>contre l'ordinateur</b> (3 niveaux), <b>à deux sur le même écran</b>, ou <b>en ligne</b> : crée une salle, partage le code à un ami (compte requis). Dis « lance le Puissance 4 » !"},
     {r:/(2048|fusion|tuiles?)/,a:"<b>2048</b> (onglet 05) : glisse sur le plateau (ou utilise la croix / les flèches) pour faire <b>fusionner les tuiles identiques</b> : 2+2=4, 4+4=8… Le but est d'obtenir la tuile <b>2048</b>. Chaque coup ajoute une nouvelle tuile ; la partie s'arrête quand plus rien ne bouge. Ton record est gardé. Dis « lance le 2048 » et j'y vais !"},
-    {r:/(tetris|\bblocs?\b|briques?|pieces? qui tombent|lignes? (pleines?|effacees?)|lignes?\b.*blocs?)/,a:"<b>Blocs</b> (onglet 06), le jeu de pièces qui tombent : déplace avec ◀ ▶, tourne avec ⟳ (ou touche le plateau), accélère avec ▼ et fais tomber d'un coup avec ⤓. Remplis une <b>ligne entière</b> pour l'effacer ; 4 lignes d'un coup rapportent le plus. Ça accélère tous les 10 lignes. Au clavier : flèches, Espace pour la chute, P pour la pause. Dis « lance les blocs » !"},
+    {r:/(tetris|\bblocs?\b|briques?|pieces? qui tombent|lignes? (pleines?|effacees?)|lignes?\b.*blocs?)/,a:"<b>Blocs</b> (onglet 06), le jeu de pièces qui tombent : déplace avec ◀ ▶ (ou en glissant sur le plateau), tourne avec ⟳ (ou en touchant le plateau), fais tomber avec ⤓ (ou en balayant vers le bas). <b>⇄</b> met une pièce en <b>réserve</b> pour plus tard. Une pièce posée peut encore glisser une demi-seconde. Remplis des lignes entières : 4 d\'un coup = <b>TETRIS</b>, les lignes enchaînées font des <b>combos</b>, et vider tout le plateau rapporte un bonus <b>PARFAIT</b>. Ça accélère tous les 10 lignes, et ton record est gardé."},
     {r:/(poker|balatro|manche|bonus|multiplicateur|jeu de cartes)/,a:"<b>Poker d'Arki</b> (onglet 04) : choisis jusqu'à <b>5 cartes</b> et joue-les, tes points = <b>points × multiplicateur</b>. Atteins l'objectif de la manche avant de manquer de mains (4 par manche, et 3 défausses). Entre deux manches, tu choisis un <b>bonus</b> parmi 3 (5 maximum, ils se combinent). Il y a 3 antes de 3 blindes (petite, grosse, boss) : tu peux passer les deux premières, mais pas le boss, qui a une règle spéciale. En boutique, les <b>planètes</b> font monter une combinaison de niveau. Réussis les <b>9 blindes</b> pour gagner. Astuce : double paire, couleur ou full rapportent gros, et les bonus ×mult sont les plus puissants !"},
     {r:/(memory|paire|cartes?)/,a:"<b>Memory</b> : retourne deux cartes, trouve les paires. Moins de coups = meilleur score. « Mélanger les cartes » relance."},
     {r:/(comment (ca )?(marche|fonctionne)|mode d.?emploi|aide|help|utiliser|demarrer|commencer|c.?est quoi|arkade|a quoi ca sert)/,a:"<b>Arkade</b>, c'est 10 jeux (Snake, Morpion, Memory, Poker d'Arki, 2048, Blocs, Puissance 4, Duel, Casse-briques, Démineur) et un <b>émulateur</b> pour tes propres ROMs.<br>Pour l'émulateur : onglet <b>12</b> → « Choisir une ROM » → le jeu se lance. Demande-moi où trouver des ROMs légales, les consoles, la manette ou le son."},
@@ -1644,6 +1652,7 @@ function pkViewPlay(){
     +'<div class="pk-hand" id="pkHand">'+pk.hand.map(c=>pkCardHtml(c,pk.sel.has(c.id)?'sel':'','data-pk="card" data-id="'+c.id+'" aria-pressed="'+pk.sel.has(c.id)+'"')).join('')+'</div>'
     +'<p class="info" id="pkInfo"></p>'
     +pkLevels()
+    +'<p class="info p4kb" style="font-size:12px;margin:4px 0">Clavier : 1 à 8 pour choisir les cartes, Entrée = jouer, D = défausser, T = trier.</p>'
     +'<div class="bt-btns"><button class="btn primary" id="pkPlayBtn" data-pk="play"></button><button class="btn" data-pk="sort">Trier : '+(pk.sort==='rank'?'valeur':'couleur')+'</button><button class="btn" id="pkDiscBtn" data-pk="disc"></button></div>'
     +'</div></div>';
 }
@@ -1672,6 +1681,9 @@ function pkRender(){
   const r=document.getElementById('pkRoot');if(!r)return;
   const v={menu:pkViewMenu,blinds:pkViewBlinds,play:pkViewPlay,shop:pkViewShop,replace:pkViewReplace,win:pkViewEnd,lose:pkViewEnd}[pk.phase];
   r.innerHTML=v();pkPanel();
+  /* la partie est gardée à chaque choix de blinde : on peut fermer la page et revenir */
+  try{if(pk.phase==='blinds'){const o=Object.assign({},pk);delete o.playing;delete o.anim;localStorage.setItem('arki_poker_run',JSON.stringify(o))}
+    else if(pk.phase==='win'||pk.phase==='lose')localStorage.removeItem('arki_poker_run')}catch(e){}
 }
 function pkPanel(){
   if(pk.phase!=='play')return;
@@ -1805,6 +1817,19 @@ document.getElementById('pkRoot').addEventListener('click',e=>{
   }
 });
 pkRender();
+
+/* reprise d'une partie de Poker + raccourcis clavier */
+(function(){
+  try{const o=JSON.parse(localStorage.getItem('arki_poker_run'));if(o&&o.phase==='blinds'&&o.lv&&o.round){pk=Object.assign(o,{anim:false,playing:null});pkRender()}}catch(e){}
+  addEventListener('keydown',e=>{
+    if(!document.getElementById('pk').classList.contains('on')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||pk.phase!=='play'||pk.anim)return;
+    const k=e.key.toLowerCase();
+    if(k>='1'&&k<='9'){const b=document.querySelectorAll('#pkHand [data-pk=card]')[+k-1];if(b){e.preventDefault();b.click()}}
+    else if(k==='enter'){const b=document.getElementById('pkPlayBtn');if(b&&!b.disabled){e.preventDefault();b.click()}}
+    else if(k==='d'){const b=document.getElementById('pkDiscBtn');if(b&&!b.disabled){e.preventDefault();b.click()}}
+    else if(k==='t'){const b=document.querySelector('#pkRoot [data-pk=sort]');if(b){e.preventDefault();b.click()}}
+  });
+})();
 
 // 2048
 const G48K='arki_2048_best';
@@ -1945,7 +1970,8 @@ const BKP={
   L:{c:'#ff9f4d',m:[[0,0,1],[1,1,1],[0,0,0]]}
 };
 const bkCv=document.getElementById('bk'),bx=bkCv.getContext('2d'),bkNx=document.getElementById('bkNext'),nx=bkNx.getContext('2d');
-let bk={grid:[],cur:null,bag:[],queue:[],score:0,lines:0,level:1,run:false,over:false,paused:false,clearing:null,timer:null};
+let bk={grid:[],cur:null,bag:[],queue:[],score:0,lines:0,level:1,run:false,over:false,paused:false,clearing:null,timer:null,hold:null,canHold:true,combo:-1,b2b:false,lockAt:0,lockN:0};
+const bkHd=document.getElementById('bkHold'),hx=bkHd.getContext('2d');
 function bkBest(){try{return +localStorage.getItem(BKK)||0}catch(e){return 0}}
 function bkRot(m){const n=m.length;return m[0].map((_,i)=>m.map(r=>r[i]).reverse())}
 function bkBag(){const k=Object.keys(BKP);for(let i=k.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[k[i],k[j]]=[k[j],k[i]]}return k}
@@ -1958,8 +1984,9 @@ function bkHit(m,x,y){
   }
   return false;
 }
-function bkSpawn(){
-  const k=bk.queue.shift();bk.queue.push(bkNextKey());
+function bkSpawn(forced,fromHold){
+  const k=forced||bk.queue.shift();if(!forced)bk.queue.push(bkNextKey());
+  if(!fromHold)bk.canHold=true;bk.lockAt=0;bk.lockN=0;
   const m=BKP[k].m.map(r=>r.slice());
   bk.cur={k,m,x:((BKW-m[0].length)/2)|0,y:k==='I'?-1:0};
   if(bkHit(bk.cur.m,bk.cur.x,bk.cur.y)){bkEnd();return false}
@@ -1974,40 +2001,59 @@ function bkHud(){
 }
 function bkStart(){
   helper.playing();clearTimeout(bk.timer);
-  bk={grid:Array.from({length:BKH},()=>Array(BKW).fill(0)),cur:null,bag:[],queue:[],score:0,lines:0,level:1,run:true,over:false,paused:false,clearing:null,timer:null};
+  bk={grid:Array.from({length:BKH},()=>Array(BKW).fill(0)),cur:null,bag:[],queue:[],score:0,lines:0,level:1,run:true,over:false,paused:false,clearing:null,timer:null,hold:null,canHold:true,combo:-1,b2b:false,lockAt:0,lockN:0};
   bk.queue=[bkNextKey(),bkNextKey(),bkNextKey()];
   bkSpawn();bkHud();bkDraw();bkLoop();
 }
+function bkGround(){return bk.cur&&bkHit(bk.cur.m,bk.cur.x,bk.cur.y+1)}
+/* délai avant blocage : une pièce posée peut encore glisser ou tourner pendant 0,5 s (15 fois au plus) */
+function bkTouch(){if(!bk.cur)return;if(bkGround()){if(bk.lockN<15){bk.lockAt=Date.now()+500;bk.lockN++}}else bk.lockAt=0}
 function bkLoop(){
   clearTimeout(bk.timer);
   if(!bk.run||bk.paused||bk.over)return;
-  bk.timer=setTimeout(()=>{bkDown(false);bkLoop()},bkSpeed());
+  bk.timer=setTimeout(()=>{bkDown(false);bkLoop()},bkGround()?60:bkSpeed());
 }
 function bkPause(){if(bk.run&&!bk.over&&!bk.paused){bk.paused=true;clearTimeout(bk.timer);bkDraw()}}
 function bkResume(){if(bk.run&&bk.paused){bk.paused=false;bkDraw();bkLoop()}}
 function bkMove(dx){
   if(!bk.run||bk.paused||bk.over||bk.clearing)return;
-  if(!bkHit(bk.cur.m,bk.cur.x+dx,bk.cur.y)){bk.cur.x+=dx;bkDraw()}
+  if(!bkHit(bk.cur.m,bk.cur.x+dx,bk.cur.y)){bk.cur.x+=dx;bkTouch();bkSnd(220,.03,.02);bkDraw()}
 }
 function bkTurn(dir){
   if(!bk.run||bk.paused||bk.over||bk.clearing||bk.cur.k==='O')return;
   let m=bk.cur.m;if(dir>0)m=bkRot(m);else{m=bkRot(bkRot(bkRot(m)))}
   for(const k of [0,-1,1,-2,2]){
-    if(!bkHit(m,bk.cur.x+k,bk.cur.y)){bk.cur.m=m;bk.cur.x+=k;bkDraw();return}
-    if(!bkHit(m,bk.cur.x+k,bk.cur.y-1)){bk.cur.m=m;bk.cur.x+=k;bk.cur.y-=1;bkDraw();return}
+    if(!bkHit(m,bk.cur.x+k,bk.cur.y)){bk.cur.m=m;bk.cur.x+=k;bkTouch();bkSnd(440,.04,.025);bkDraw();return}
+    if(!bkHit(m,bk.cur.x+k,bk.cur.y-1)){bk.cur.m=m;bk.cur.x+=k;bk.cur.y-=1;bkTouch();bkSnd(440,.04,.025);bkDraw();return}
   }
 }
 function bkDown(manual){
   if(!bk.run||bk.paused||bk.over||bk.clearing)return;
-  if(!bkHit(bk.cur.m,bk.cur.x,bk.cur.y+1)){bk.cur.y++;if(manual)bk.score+=1;bkHud();bkDraw()}
-  else bkLock();
+  if(!bkHit(bk.cur.m,bk.cur.x,bk.cur.y+1)){bk.cur.y++;bk.lockAt=0;if(manual)bk.score+=1;bkHud();bkDraw()}
+  else{if(!bk.lockAt)bk.lockAt=Date.now()+500;else if(Date.now()>=bk.lockAt)bkLock()}
 }
 function bkGhostY(){let y=bk.cur.y;while(!bkHit(bk.cur.m,bk.cur.x,y+1))y++;return y}
 function bkDrop(){
   if(!bk.run||bk.paused||bk.over||bk.clearing)return;
   const y=bkGhostY();bk.score+=(y-bk.cur.y)*2;bk.cur.y=y;bkLock();
 }
+let bkAC=null,bkSndOn=(()=>{try{return localStorage.getItem('arki_blk_snd')!=='0'}catch(e){return true}})();
+function bkSnd(f,d,v,type){if(!bkSndOn)return;try{bkAC=bkAC||new (window.AudioContext||window.webkitAudioContext)();const o=bkAC.createOscillator(),g=bkAC.createGain(),t=bkAC.currentTime;o.type=type||'square';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v||.04,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(bkAC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function bkPop(t){const w=bkCv.parentNode,n=w.querySelectorAll('.bkpop').length;const d=document.createElement('div');d.className='bkpop';d.style.marginTop=(n*38)+'px';d.textContent=t;w.appendChild(d);setTimeout(()=>d.remove(),1000)}
+function bkHoldSwap(){
+  if(!bk.run||bk.paused||bk.over||bk.clearing||!bk.canHold||!bk.cur)return;
+  const k=bk.cur.k,prev=bk.hold;bk.hold=k;bk.canHold=false;bkSnd(330,.08,.04,'triangle');
+  bkSpawn(prev||null,true);
+  bkDraw();bkLoop();
+}
+function bkHoldDraw(cell,tc){
+  hx.clearRect(0,0,bkHd.width,bkHd.height);if(!bk.hold)return;
+  const m=BKP[bk.hold].m.filter(r=>r.some(Boolean)),s=17,w=m[0].length*s,ox=(bkHd.width-w)/2,oy=(bkHd.height-m.length*s)/2,col=tc?tc(BKP[bk.hold].c):BKP[bk.hold].c;
+  hx.globalAlpha=bk.canHold?1:.4;m.forEach((row,r)=>row.forEach((v,c)=>{if(v)(cell||bkCell)(hx,ox+c*s,oy+r*s,s,col)}));hx.globalAlpha=1;
+}
+window.bkHoldDraw=bkHoldDraw;
 function bkLock(){
+  bk.lockAt=0;bkSnd(160,.06,.04);
   const {m,x,y,k}=bk.cur;
   for(let r=0;r<m.length;r++)for(let c=0;c<m[r].length;c++)if(m[r][c]){
     if(y+r<0){bkEnd();return}
@@ -2018,17 +2064,25 @@ function bkLock(){
     bk.clearing=full;clearTimeout(bk.timer);bk.cur=null;bkDraw();
     setTimeout(()=>{
       full.forEach(i=>{bk.grid.splice(i,1);bk.grid.unshift(Array(BKW).fill(0))});
-      bk.score+=[0,100,300,500,800][full.length]*bk.level;
-      bk.lines+=full.length;bk.level=1+Math.floor(bk.lines/10);
+      const n=full.length,lv0=bk.level;
+      let pts=[0,100,300,500,800][n]*bk.level;
+      if(n===4){if(bk.b2b){pts=Math.round(pts*1.5);bkPop('TETRIS ×2 !')}else bkPop('TETRIS !');bk.b2b=true}else bk.b2b=false;
+      bk.combo++;if(bk.combo>0){pts+=50*bk.combo*bk.level;if(n<4)bkPop('Combo ×'+(bk.combo+1))}
+      bk.score+=pts;
+      bk.lines+=n;bk.level=1+Math.floor(bk.lines/10);
+      if(bk.grid.every(r=>r.every(v=>!v))){bk.score+=2000*bk.level;bkPop('PARFAIT !')}
+      if(bk.level>lv0){setTimeout(()=>bkPop('Niveau '+bk.level),400);bkSnd(880,.25,.05,'triangle')}
+      bkSnd(n===4?988:523+n*80,n===4?.35:.15,.05,'triangle');if(navigator.vibrate)try{navigator.vibrate(n===4?60:20)}catch(e){}
       bk.clearing=null;bkHud();
       if(bkSpawn()){bkDraw();bkLoop()}
     },140);
   }else{
-    bkHud();
+    bk.combo=-1;bkHud();
     if(bkSpawn()){bkDraw();bkLoop()}
   }
 }
 function bkEnd(){
+  bkSnd(200,.5,.05,'sawtooth');
   bk.over=true;bk.run=false;clearTimeout(bk.timer);
   const best=bkBest();
   if(bk.score>best){try{localStorage.setItem(BKK,String(bk.score))}catch(e){}}
@@ -2066,6 +2120,7 @@ function bkDraw(){
     bx.font="800 24px Orbitron,'Inter Tight',system-ui,sans-serif";bx.fillText(msg[0],BKW*BKS/2,BKH*BKS/2-6);
     bx.shadowBlur=0;bx.fillStyle='#ffb8f0';bx.font="12px 'Inter Tight',system-ui,sans-serif";bx.fillText(msg[1],BKW*BKS/2,BKH*BKS/2+22);
   }
+  bkHoldDraw();
   nx.clearRect(0,0,bkNx.width,bkNx.height);
   bk.queue.forEach((k,i)=>{
     const m=BKP[k].m,s=17,w=m[0].length*s,ox=(bkNx.width-w)/2,oy=i*58+12;
@@ -2082,13 +2137,28 @@ function bkDraw(){
   };
   const B=id=>document.getElementById(id);
   rep(B('bkLeft'),()=>bkMove(-1),95);rep(B('bkRight'),()=>bkMove(1),95);
-  rep(B('bkDown'),()=>bkDown(true),55);rep(B('bkRot'),()=>bkTurn(1));rep(B('bkDrop'),()=>bkDrop());
+  rep(B('bkDown'),()=>bkDown(true),55);rep(B('bkRot'),()=>bkTurn(1));rep(B('bkDrop'),()=>bkDrop());rep(B('bkHoldB'),()=>bkHoldSwap());
   B('bkNew').onclick=bkStart;
-  bkCv.addEventListener('pointerup',()=>{
-    if(bk.over||!bk.run)bkStart();
-    else if(bk.paused)bkResume();
-    else bkTurn(1);
+  const sb=B('bkSnd');if(sb){const ui=()=>{sb.textContent=bkSndOn?'🔊 Son':'🔇 Muet'};ui();sb.onclick=()=>{bkSndOn=!bkSndOn;try{localStorage.setItem('arki_blk_snd',bkSndOn?'1':'0')}catch(e){}ui()}}
+  /* gestes : toucher = tourner, glisser = déplacer, balayer vers le bas = chute */
+  let g0=null;
+  bkCv.addEventListener('pointerdown',e=>{g0={x:e.clientX,y:e.clientY,t:Date.now(),mx:0,moved:false};try{bkCv.setPointerCapture(e.pointerId)}catch(_){}});
+  bkCv.addEventListener('pointermove',e=>{
+    if(!g0||!bk.run||bk.paused||bk.over)return;
+    const cw=bkCv.getBoundingClientRect().width/BKW,steps=Math.trunc((e.clientX-g0.x)/cw);
+    while(g0.mx<steps){bkMove(1);g0.mx++;g0.moved=true}while(g0.mx>steps){bkMove(-1);g0.mx--;g0.moved=true}
+    if(e.clientY-g0.y>cw*1.2&&Math.abs(e.clientY-g0.y)>Math.abs(e.clientX-g0.x)){g0.moved=true}
   });
+  bkCv.addEventListener('pointerup',e=>{
+    const g=g0;g0=null;if(!g)return;
+    if(bk.over||!bk.run){bkStart();return}
+    if(bk.paused){bkResume();return}
+    const dy=e.clientY-g.y,dt=Date.now()-g.t,cw=bkCv.getBoundingClientRect().width/BKW;
+    if(dy>cw*2.5&&dy>Math.abs(e.clientX-g.x)*1.5){if(dt<350)bkDrop();else{const n=Math.round(dy/cw);for(let i=0;i<n;i++)bkDown(true)}return}
+    if(dy<-cw*2.5&&Math.abs(dy)>Math.abs(e.clientX-g.x)){bkHoldSwap();return}
+    if(!g.moved)bkTurn(1);
+  });
+  bkCv.addEventListener('pointercancel',()=>{g0=null});
   addEventListener('keydown',e=>{
     if(!document.getElementById('blk').classList.contains('on')||e.target.tagName==='INPUT')return;
     const k=e.key;
@@ -2100,6 +2170,7 @@ function bkDraw(){
     else if(k==='ArrowDown'){e.preventDefault();bkDown(true)}
     else if(k==='ArrowUp'||k==='x'||k==='X'){e.preventDefault();bkTurn(1)}
     else if(k==='z'||k==='Z'){e.preventDefault();bkTurn(-1)}
+    else if(k==='c'||k==='C'||k==='Shift'){e.preventDefault();bkHoldSwap()}
     else if(k===' '){e.preventDefault();bkDrop()}
   });
   addEventListener('blur',bkPause);
@@ -2410,6 +2481,7 @@ document.getElementById('fs').onclick=()=>{const g=document.getElementById('stag
       bx.font="800 24px Orbitron,'Inter Tight',system-ui,sans-serif";bx.fillText(msg[0],W/2,H/2-6);
       bx.fillStyle=T.sub;bx.font="12px 'Inter Tight',system-ui,sans-serif";bx.fillText(msg[1],W/2,H/2+22);
     }
+    if(window.bkHoldDraw)bkHoldDraw(cell,tc);
     nx.clearRect(0,0,bkNx.width,bkNx.height);
     bk.queue.forEach(function(k,i){
       var mm=BKP[k].m,s=17,w=mm[0].length*s,ox=(bkNx.width-w)/2,oy=i*58+12,cc=tc(BKP[k].c);
@@ -2765,7 +2837,7 @@ function p4Open(){p4.go('menu')}
 var p4=(function(){
   var R=6,C=7,EMPTY='.........................................'+'.',ORD=[3,2,4,1,5,0,6],root=document.getElementById('p4Root');
   EMPTY=new Array(43).join('.');
-  var S={view:'menu',mode:'cpu',lvl:1,b:EMPTY,turn:1,me:1,w:0,cells:[],last:-1,code:'',ref:null,n:['',''],has2:true,msg:'',busy:false};
+  var S={hist:[],start:1,view:'menu',mode:'cpu',lvl:1,b:EMPTY,turn:1,me:1,w:0,cells:[],last:-1,code:'',ref:null,n:['',''],has2:true,msg:'',busy:false};
   function drop(b,c,p){for(var r=R-1;r>=0;r--){var i=r*C+c;if(b[i]==='.')return b.slice(0,i)+p+b.slice(i+1)}return null}
   function win(b){
     var D=[[0,1],[1,0],[1,1],[1,-1]];
@@ -2775,25 +2847,65 @@ var p4=(function(){
         if(ok)return{p:+p,cells:cs}}}
     return b.indexOf('.')<0?{p:3,cells:[]}:null;
   }
-  function heur(b,p){var s=0;for(var r=0;r<R;r++){var v=b[r*C+3];if(v==='.')continue;s+=(+v===p?3:-3)}return s}
-  function nm(b,p,d,al,be){
-    var best=-1e9,any=false;
-    for(var j=0;j<7;j++){var c=ORD[j],nb=drop(b,c,p);if(!nb)continue;any=true;
-      var w=win(nb),s;
-      if(w&&w.p===p)s=1000+d;else if(w)s=0;else if(d===0)s=heur(nb,p);else s=-nm(nb,3-p,d-1,-be,-al);
-      if(s>best)best=s;if(best>al)al=best;if(al>=be)break}
+  /* ---- moteur de l'ordinateur : recherche alpha-bêta sur un tableau, évaluation de toutes les lignes de 4 ---- */
+  var WIN=[];(function(){for(var r=0;r<R;r++)for(var c=0;c<C;c++){[[0,1],[1,0],[1,1],[1,-1]].forEach(function(d){var w=[];for(var k=0;k<4;k++){var rr=r+d[0]*k,cc=c+d[1]*k;if(rr<0||rr>=R||cc<0||cc>=C)return;w.push(rr*C+cc)}WIN.push(w)})}})();
+  function winAt(A,r,c,p){
+    var D=[[0,1],[1,0],[1,1],[1,-1]];
+    for(var d=0;d<4;d++){var n=1;
+      for(var s2=-1;s2<=1;s2+=2){var rr=r+D[d][0]*s2,cc=c+D[d][1]*s2;while(rr>=0&&rr<R&&cc>=0&&cc<C&&A[rr*C+cc]===p){n++;rr+=D[d][0]*s2;cc+=D[d][1]*s2}}
+      if(n>=4)return true}
+    return false;
+  }
+  function evalB(A,p){
+    var o=3-p,sc=0;
+    for(var c2=0;c2<R;c2++){if(A[c2*C+3]===p)sc+=6;else if(A[c2*C+3]===o)sc-=6}
+    for(var i2=0;i2<WIN.length;i2++){var w=WIN[i2],np=0,no=0;for(var k=0;k<4;k++){var v=A[w[k]];if(v===p)np++;else if(v===o)no++}
+      if(!no){if(np===3)sc+=50;else if(np===2)sc+=10;else if(np===1)sc+=1}
+      else if(!np){if(no===3)sc-=60;else if(no===2)sc-=10}}
+    return sc;
+  }
+  var NODES=0,DEADLINE=0,STOP=false;
+  function nega(A,H,depth,al,be,p,ply){
+    if((++NODES&1023)===0&&Date.now()>DEADLINE){STOP=true}
+    if(STOP)return 0;
+    var any=false,best=-1e9;
+    for(var j=0;j<7;j++){var c=ORD[j],r=H[c];if(r<0)continue;any=true;
+      A[r*C+c]=p;H[c]--;var s3;
+      if(winAt(A,r,c,p))s3=100000-ply;
+      else if(depth<=1)s3=evalB(A,p);
+      else s3=-nega(A,H,depth-1,-be,-al,3-p,ply+1);
+      A[r*C+c]=0;H[c]++;
+      if(s3>best)best=s3;if(best>al)al=best;if(al>=be)break}
     return any?best:0;
   }
   function ai(b,p,lvl){
-    var cols=[];for(var c=0;c<C;c++)if(b[c]==='.')cols.push(c);
-    var o=3-p,rnd=function(a){return a[Math.random()*a.length|0]};
-    if(lvl===0&&Math.random()<.8)return rnd(cols);
-    for(var i=0;i<cols.length;i++){var w=win(drop(b,cols[i],p));if(w&&w.p===p)return cols[i]}
-    if(lvl>=1||Math.random()<.3)for(i=0;i<cols.length;i++){var w2=win(drop(b,cols[i],o));if(w2&&w2.p===o&&(lvl>=2||Math.random()<.85))return cols[i]}
-    if(lvl===2){var best=-1e9,bc=cols[0];
-      ORD.forEach(function(c){var nb=drop(b,c,p);if(!nb)return;var sc=-nm(nb,o,4,-1e9,1e9);if(sc>best){best=sc;bc=c}});return bc}
-    var wgt=[];cols.forEach(function(c){for(var k=0;k<4-Math.abs(3-c);k++)wgt.push(c)});return rnd(wgt);
+    var A=[],H=[];for(var i3=0;i3<R*C;i3++)A.push(b[i3]==='.'?0:+b[i3]);
+    for(var c=0;c<C;c++){H[c]=-1;for(var r=R-1;r>=0;r--)if(!A[r*C+c]){H[c]=r;break}}
+    var cols=ORD.filter(function(c){return H[c]>=0}),o=3-p,rnd=function(a){return a[Math.random()*a.length|0]};
+    if(!cols.length)return 0;
+    if(lvl===0&&Math.random()<.65)return rnd(cols);
+    /* gagner tout de suite, ou bloquer une victoire immédiate */
+    for(var k=0;k<cols.length;k++){var cc=cols[k];if(winAt(A,H[cc],cc,p))return cc}
+    for(k=0;k<cols.length;k++){cc=cols[k];if(winAt(A,H[cc],cc,o)&&(lvl>=1||Math.random()<.6))return cc}
+    var depth=[2,4,6,12][lvl]||4,budget=[60,150,450,950][lvl]||200,bestC=cols[0];
+    DEADLINE=Date.now()+budget;STOP=false;NODES=0;
+    /* approfondissement progressif : on garde le meilleur coup de la dernière profondeur terminée */
+    for(var d=1;d<=depth;d++){
+      var al=-1e9,be=1e9,bc=null,scores=[];
+      for(k=0;k<cols.length;k++){cc=cols[k];var rr=H[cc];A[rr*C+cc]=p;H[cc]--;
+        var sc=-nega(A,H,d,-be,-al,o,1);A[rr*C+cc]=0;H[cc]++;
+        if(STOP)break;scores.push([cc,sc]);if(sc>al){al=sc;bc=cc}}
+      if(STOP)break;
+      bestC=bc;
+      /* au niveau Normal, un peu de variété parmi les coups presque aussi bons */
+      if(lvl<=1&&d===depth){var ok=scores.filter(function(x){return x[1]>=al-(lvl?8:30)}).map(function(x){return x[0]});if(ok.length)bestC=rnd(ok)}
+      if(al>50000)break;
+    }
+    return bestC;
   }
+  var SC=(function(){try{return JSON.parse(localStorage.getItem('arki_p4_score'))||{}}catch(e){return {}}})();
+  ['w','l','d','r','y','n'].forEach(function(k){SC[k]=SC[k]||0});
+  function scoreTxt(){return S.mode==='cpu'?'Toi '+SC.w+' · Nuls '+SC.d+' · Ordinateur '+SC.l:S.mode==='local'?'🔴 '+SC.r+' · Nuls '+SC.n+' · 🟡 '+SC.y:''}
   function stat(){
     if(S.w===3)return 'Match nul !';
     if(S.w)return S.mode==='cpu'?(S.w===S.me?'Tu as gagné ! 🎉':"L'ordinateur gagne"):S.mode==='online'?(S.w===S.me?'Tu as gagné ! 🎉':(S.n[S.w-1]||'Ton adversaire')+' gagne'):'Les '+(S.w===1?'rouges':'jaunes')+' gagnent ! 🎉';
@@ -2802,21 +2914,41 @@ var p4=(function(){
     return S.mode==='local'?'Au tour des '+(S.turn===1?'rouges 🔴':'jaunes 🟡'):(me?'À toi de jouer '+(S.me===1?'🔴':'🟡'):(S.mode==='cpu'?"L'ordinateur réfléchit…":'Tour de '+(S.n[S.turn-1]||'ton adversaire')));
   }
   function menu(){
-    return '<div class="p4t">Puissance 4</div><div class="p4m"><div class="box"><b>🤖 Contre l\'ordinateur</b><div class="row"><select id="p4L" aria-label="Niveau"><option value="0">Facile</option><option value="1" selected>Normal</option><option value="2">Difficile</option></select><button class="btn primary" data-a="cpu">Jouer</button></div></div><div class="box"><b>👥 À deux, sur cet écran</b><div class="row"><button class="btn primary" data-a="local">Jouer</button></div></div><div class="box"><b>🌐 En ligne avec un ami</b><div class="row"><button class="btn primary" data-a="create">Créer une salle</button></div><div class="row"><input id="p4Code" maxlength="5" placeholder="CODE" aria-label="Code de la salle" autocomplete="off"><button class="btn" data-a="join">Rejoindre</button></div><p class="info" style="margin:8px 0 0">'+(S.msg||'Un compte est nécessaire pour jouer en ligne.')+'</p></div></div>';
+    return '<div class="p4t">Puissance 4</div><div class="p4m"><div class="box"><b>🤖 Contre l\'ordinateur</b><div class="row"><select id="p4L" aria-label="Niveau"><option value="0">Facile</option><option value="1" selected>Normal</option><option value="2">Difficile</option><option value="3">Expert</option></select><button class="btn primary" data-a="cpu">Jouer</button></div></div><div class="box"><b>👥 À deux, sur cet écran</b><div class="row"><button class="btn primary" data-a="local">Jouer</button></div></div><div class="box"><b>🌐 En ligne avec un ami</b><div class="row"><button class="btn primary" data-a="create">Créer une salle</button></div><div class="row"><input id="p4Code" maxlength="5" placeholder="CODE" aria-label="Code de la salle" autocomplete="off"><button class="btn" data-a="join">Rejoindre</button></div><p class="info" style="margin:8px 0 0">'+(S.msg||'Un compte est nécessaire pour jouer en ligne.')+'</p></div></div>';
   }
   function game(){
-    var h='<div class="p4t">Puissance 4</div>'+(S.mode==='online'?'<div>Salle <span class="p4code" style="font-size:20px;margin:0">'+S.code+'</span></div>':'')+'<div class="p4s" role="status" aria-live="polite">'+stat()+'</div><div class="p4b" id="p4B">';
-    for(var c=0;c<C;c++){h+='<button class="p4c" data-c="'+c+'" aria-label="Colonne '+(c+1)+'">';
-      for(var r=0;r<R;r++){var i=r*C+c,v=S.b[i];h+='<i class="'+(v==='1'?'r':v==='2'?'y':'')+(i===S.last?' n':'')+(S.cells.indexOf(i)>=0?' w':'')+'"></i>'}
+    var h='<div class="p4t">Puissance 4</div>'+(S.mode!=='online'?'<div class="info" style="margin:0">'+scoreTxt()+'</div>':'')+(S.mode==='online'?'<div>Salle <span class="p4code" style="font-size:20px;margin:0">'+S.code+'</span></div>':'')+'<div class="p4s" role="status" aria-live="polite">'+stat()+'</div><div class="p4b" id="p4B">';
+    var canPlay=!S.w&&!S.busy&&(S.mode==='local'||S.turn===S.me);
+    for(var c=0;c<C;c++){var low=-1;for(var r0=R-1;r0>=0;r0--)if(S.b[r0*C+c]==='.'){low=r0*C+c;break}
+      h+='<button class="p4c" data-c="'+c+'" aria-label="Colonne '+(c+1)+'">';
+      for(var r=0;r<R;r++){var i=r*C+c,v=S.b[i];h+='<i class="'+(v==='1'?'r':v==='2'?'y':'')+(i===S.last?' n':'')+(S.cells.indexOf(i)>=0?' w':'')+(canPlay&&i===low?' h'+S.turn:'')+'"></i>'}
       h+='</button>'}
-    h+='</div><div class="row">'+(S.mode==='online'&&!S.has2?'<p class="info">Donne ce code à ton ami : <b class="p4code" style="font-size:22px">'+S.code+'</b></p>':'')+'<button class="btn primary" data-a="again"'+(S.mode==='online'&&!S.has2?' hidden':'')+'>Rejouer</button><button class="btn" data-a="menu">Menu</button></div>';
+    h+='</div><div class="row">'+(S.mode==='online'&&!S.has2?'<p class="info">Donne ce code à ton ami : <b class="p4code" style="font-size:22px">'+S.code+'</b></p>':'')+'<button class="btn primary" data-a="again"'+(S.mode==='online'&&!S.has2?' hidden':'')+'>Rejouer</button>'+(S.mode!=='online'?'<button class="btn" data-a="undo"'+(S.hist.length&&!S.busy?'':' disabled')+'>↶ Annuler</button>':'')+'<button class="btn" data-a="menu">Menu</button></div>'+(S.mode!=='online'?'<p class="info p4kb" style="font-size:12px">Clavier : touches 1 à 7 pour jouer, Z pour annuler.</p>':'');
     return h;
   }
   function render(){root.innerHTML=S.view==='menu'?menu():game()}
   function go(v){if(v==='menu'){leave();S.msg=''}S.view=v;render()}
   function leave(){var n=window.arkiNet;if(S.ref){try{S.ref.off();if(S.mode==='online'&&S.me===1&&!S.has2)S.ref.remove()}catch(e){}S.ref=null}}
-  function reset(){S.b=EMPTY;S.turn=1;S.w=0;S.cells=[];S.last=-1}
-  function end(w){S.w=w.p;S.cells=w.cells;if(w.p===S.me&&S.mode!=='local')helper.event('p4win')}
+  /* on alterne qui commence à chaque partie */
+  function reset(){S.b=EMPTY;S.w=0;S.cells=[];S.last=-1;S.hist=[];S.busy=false;S.turn=S.start||1;S.start=S.turn===1?2:1}
+  function end(w){S.w=w.p;S.cells=w.cells;if(w.p===S.me&&S.mode!=='local')helper.event('p4win');
+    if(S.mode==='cpu'){SC[w.p===3?'d':w.p===S.me?'w':'l']++}else if(S.mode==='local'){SC[w.p===3?'n':w.p===1?'r':'y']++}
+    try{localStorage.setItem('arki_p4_score',JSON.stringify(SC))}catch(e){}
+    if(navigator.vibrate)try{navigator.vibrate(w.p===S.me||S.mode==='local'?[40,40,80]:60)}catch(e){}}
+  function cpuMove(){
+    if(S.w||S.mode!=='cpu'||S.turn===S.me)return;
+    S.busy=true;render();
+    setTimeout(function(){
+      var cc=ai(S.b,S.turn,S.lvl),nb=drop(S.b,cc,String(S.turn));
+      if(nb){S.hist.push({b:S.b,t:S.turn,l:S.last});for(var r=0;r<R;r++)if(nb[r*C+cc]!==S.b[r*C+cc])S.last=r*C+cc;S.b=nb;var w2=win(nb);if(w2)end(w2);else S.turn=3-S.turn}
+      S.busy=false;render()},380);
+  }
+  function undo(){
+    if(S.busy||!S.hist.length||S.mode==='online')return;
+    var h;do{h=S.hist.pop();S.b=h.b;S.turn=h.t;S.last=h.l}while(S.mode==='cpu'&&S.turn!==S.me&&S.hist.length);
+    if(S.w){S.w=0;S.cells=[]}
+    render();if(S.mode==='cpu'&&S.turn!==S.me)cpuMove();
+  }
   function play(c){
     if(S.w||S.busy)return;
     if(S.mode==='online'){
@@ -2825,12 +2957,10 @@ var p4=(function(){
     }
     if(S.mode==='cpu'&&S.turn!==S.me)return;
     var b=drop(S.b,c,String(S.turn));if(!b)return;
+    S.hist.push({b:S.b,t:S.turn,l:S.last});
     S.last=(function(){for(var r=0;r<R;r++)if(b[r*C+c]!==S.b[r*C+c])return r*C+c})();S.b=b;
     var w=win(b);if(w)end(w);else S.turn=3-S.turn;render();
-    if(!w&&S.mode==='cpu'&&S.turn!==S.me){S.busy=true;setTimeout(function(){
-      var cc=ai(S.b,S.turn,S.lvl),nb=drop(S.b,cc,String(S.turn));
-      if(nb){for(var r=0;r<R;r++)if(nb[r*C+cc]!==S.b[r*C+cc])S.last=r*C+cc;S.b=nb;var w2=win(nb);if(w2)end(w2);else S.turn=3-S.turn}
-      S.busy=false;render()},500)}
+    if(!w)cpuMove();
   }
   function code(){var a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<5;i++)s+=a[Math.random()*a.length|0];return s}
   function listen(){
@@ -2867,14 +2997,20 @@ var p4=(function(){
   root.addEventListener('click',function(e){
     var cb=e.target.closest('.p4c');if(cb){play(+cb.dataset.c);return}
     var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
-    if(a==='cpu'){S.mode='cpu';S.lvl=+document.getElementById('p4L').value;S.me=1;reset();S.view='game';render()}
-    else if(a==='local'){S.mode='local';S.me=1;reset();S.view='game';render()}
+    if(a==='cpu'){S.mode='cpu';S.lvl=+document.getElementById('p4L').value;S.me=1;S.start=1;reset();S.view='game';render()}
+    else if(a==='local'){S.mode='local';S.me=1;S.start=1;reset();S.view='game';render()}
+    else if(a==='undo')undo();
     else if(a==='create'||a==='join')online(a);
     else if(a==='menu')go('menu');
     else if(a==='again'){
       if(S.mode==='online'){if(S.ref)S.ref.update({b:EMPTY,t:1,w:0})}
-      else{reset();S.busy=false;render()}
+      else{reset();render();cpuMove()}
     }
+  });
+  /* clavier : 1 à 7 pour jouer, Z pour annuler */
+  document.addEventListener('keydown',function(e){
+    if(!document.getElementById('p4').classList.contains('on')||S.view!=='game'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+    if(e.key>='1'&&e.key<='7'){e.preventDefault();play(+e.key-1)}else if(e.key==='z'||e.key==='Backspace'){e.preventDefault();undo()}
   });
   render();
   return{go:go,win:win,ai:ai,state:S};
