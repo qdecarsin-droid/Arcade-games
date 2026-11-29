@@ -14,7 +14,7 @@ Aucune compilation : ce sont des fichiers statiques, à ouvrir ou à héberger t
 | 05 | 2048 | `#2048` |
 | 06 | Blocs | `#blocs` |
 | 07 | Puissance 4 (ordinateur, à deux, en ligne) | `#puissance4` |
-| 08 | Duel (Arène de combat, Bombes, Course) | `#duel` |
+| 08 | Duel (Arène de combat, Bombes, Course de kart) | `#duel` |
 | 09 | Casse-briques | `#casse-briques` |
 | 10 | Démineur | `#demineur` |
 | 11 | Attrape-peluches (machine à pince, 24 peluches à collectionner) | `#peluches` |

@@ -4,14 +4,14 @@
    2. Mode PSP (sw.js?coi=1) : ajoute les en-têtes COOP/COEP dont la PSP a besoin
       (repris de coi-serviceworker, MIT, Guido Zuidhof et contributeurs).
    Pense à changer VERSION à chaque mise en ligne, pour que tout le monde reçoive la nouvelle version. */
-const VERSION = 'arkade-2026-11-29f';
+const VERSION = 'arkade-2026-11-29g';
 const EMU_CACHE = 'arkade-emu-4.2.3';
 const COI = new URL(self.location.href).searchParams.get('coi') === '1';
 
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'apple-touch-icon.png',
   'icons/icon-192.png', 'icons/icon-512.png',
-  'blocs-styles.js', 'js/casse-briques.js', 'js/demineur.js', 'js/arene.js', 'js/peluches.js',
+  'blocs-styles.js', 'js/casse-briques.js', 'js/demineur.js', 'js/arene.js', 'js/course.js', 'js/peluches.js',
   'vendor/firebase/firebase-app-compat.js', 'vendor/firebase/firebase-auth-compat.js', 'vendor/firebase/firebase-database-compat.js'
 ];
 
