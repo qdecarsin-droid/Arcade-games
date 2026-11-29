@@ -18,8 +18,21 @@
 <meta property="og:image" content="icons/icon-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox=%220%200%20100%20100%22%20xmlns=%22http://www.w3.org/2000/svg%22%20aria-hidden=%22true%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22hd%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23ffffff%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23d9d3ff%22/%3E%3C/linearGradient%3E%3Cfilter%20id=%22gl%22%20x=%22-50%25%22%20y=%22-50%25%22%20width=%22200%25%22%20height=%22200%25%22%3E%3CfeGaussianBlur%20stdDeviation=%222.2%22/%3E%3C/filter%3E%3C/defs%3E%3Crect%20width=%22100%22%20height=%22100%22%20rx=%2224%22%20fill=%22%235b3cff%22/%3E%3Cg%20fill=%22%23e4dfff%22%20stroke=%22%23b3a8ff%22%20stroke-width=%221.6%22%3E%3Crect%20x=%2235%22%20y=%2274%22%20width=%2211%22%20height=%2214%22%20rx=%225%22/%3E%3Crect%20x=%2254%22%20y=%2274%22%20width=%2211%22%20height=%2214%22%20rx=%225%22/%3E%3Crect%20x=%2227%22%20y=%2285%22%20width=%2223%22%20height=%2210%22%20rx=%225%22/%3E%3Crect%20x=%2250%22%20y=%2285%22%20width=%2223%22%20height=%2210%22%20rx=%225%22/%3E%3C/g%3E%3Crect%20x=%2216%22%20y=%2224%22%20width=%2268%22%20height=%2255%22%20rx=%2224%22%20fill=%22url%28%23hd%29%22%20stroke=%22%23bdb3ff%22%20stroke-width=%221.6%22/%3E%3Cpath%20d=%22M14%2046%20C14%2012%2086%2012%2086%2046%22%20fill=%22none%22%20stroke=%22%23d9d3ff%22%20stroke-width=%226%22%20stroke-linecap=%22round%22/%3E%3Crect%20x=%228%22%20y=%2238%22%20width=%2212%22%20height=%2222%22%20rx=%226%22%20fill=%22%23d9d3ff%22/%3E%3Crect%20x=%2280%22%20y=%2238%22%20width=%2212%22%20height=%2222%22%20rx=%226%22%20fill=%22%23d9d3ff%22/%3E%3Crect%20x=%2223%22%20y=%2233%22%20width=%2254%22%20height=%2240%22%20rx=%2217%22%20fill=%22%230e0b2e%22/%3E%3Cpath%20d=%22M30%2042%20C32%2037%2038%2035%2045%2035%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-opacity=%22.22%22%20stroke-width=%222.4%22%20stroke-linecap=%22round%22/%3E%3Cg%3E%3Cg%20filter=%22url%28%23gl%29%22%20opacity=%22.85%22%3E%3Crect%20x=%2235%22%20y=%2246%22%20width=%2211%22%20height=%2215%22%20rx=%225.5%22%20fill=%22%233be8ff%22/%3E%3Crect%20x=%2254%22%20y=%2246%22%20width=%2211%22%20height=%2215%22%20rx=%225.5%22%20fill=%22%233be8ff%22/%3E%3C/g%3E%3Crect%20x=%2235%22%20y=%2246%22%20width=%2211%22%20height=%2215%22%20rx=%225.5%22%20fill=%22%236af2ff%22/%3E%3Crect%20x=%2254%22%20y=%2246%22%20width=%2211%22%20height=%2215%22%20rx=%225.5%22%20fill=%22%236af2ff%22/%3E%3C/g%3E%3C/svg%3E">
-<script>window.ARKI_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);window.coi={shouldRegister:()=>{if(window.ARKI_IOS)return false;try{return localStorage.getItem("arki_psp")==="1"}catch(e){return false}},shouldDeregister:()=>{if(window.ARKI_IOS)return true;try{return localStorage.getItem("arki_psp")!=="1"}catch(e){return false}}};</script>
-<script src="coi-serviceworker.js"></script>
+<script>window.ARKI_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+/* service worker : jeux hors ligne + mode PSP (sw.js?coi=1) */
+(function(){
+  if(!('serviceWorker' in navigator)||!window.isSecureContext)return;
+  var coi=false;try{coi=!window.ARKI_IOS&&localStorage.getItem('arki_psp')==='1'}catch(e){}
+  if(window.crossOriginIsolated){try{sessionStorage.removeItem('arki_coi_r')}catch(e){}}
+  function reloadOnce(){try{if(sessionStorage.getItem('arki_coi_r'))return;sessionStorage.setItem('arki_coi_r','1')}catch(e){return}location.reload()}
+  navigator.serviceWorker.register('sw.js'+(coi?'?coi=1':'')).then(function(){
+    if(!coi||window.crossOriginIsolated)return;
+    var c=navigator.serviceWorker.controller;
+    if(c&&/coi=1/.test(c.scriptURL))reloadOnce();
+    else navigator.serviceWorker.addEventListener('controllerchange',reloadOnce);
+  }).catch(function(){});
+})();
+</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=VT323&family=Caveat:wght@600;700&family=Fredoka:wght@500;600&family=Orbitron:wght@600;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=VT323&family=Caveat:wght@600;700&family=Fredoka:wght@500;600&family=Orbitron:wght@600;800&display=swap"></noscript>
@@ -1993,22 +2006,29 @@ async function innerExt(f){
   }catch(x){}
   return n;
 }
+/* Moteurs de l'émulateur : d'abord ceux hébergés avec le site (emulatorjs/cores),
+   puis jsDelivr, puis le CDN officiel (secours intégré à EmulatorJS).
+   Ainsi l'émulateur marche même sur un réseau qui bloque les CDN. */
 function mirrorCores(){
+  if(window.__arkiCores)return;window.__arkiCores=1;
   const V='4.2.3',B='https://cdn.jsdelivr.net/npm/@emulatorjs/core-';
-  const remap=u=>{
-    const s=String(u);let m=s.match(/\/cores\/reports\/([a-z0-9_]+)\.json/);
+  const remap=p=>{
+    let m=String(p).match(/^cores\/reports\/([a-z0-9_]+)\.json$/);
     if(m)return B+m[1]+'@'+V+'/reports/'+m[1]+'.json';
-    m=s.match(/\/cores\/(([a-z0-9_]+?)(?:-thread)?(?:-legacy)?-wasm\.data)/);
-    return m?B+m[2]+'@'+V+'/'+m[1]:u;
+    m=String(p).match(/^cores\/(([a-z0-9_]+?)(?:-thread)?(?:-legacy)?-wasm\.data)$/);
+    return m?B+m[2]+'@'+V+'/'+m[1]:null;
   };
-  const f=window.fetch;
-  window.fetch=function(u,o){
-    const r=remap(typeof u==='string'?u:(u&&u.url)||u);
-    if(r!==u)return f.call(this,r,o).catch(()=>f.call(this,u,o));
-    return f.call(this,u,o);
+  const patch=C=>{
+    if(!C||!C.prototype||C.prototype.__arki)return;C.prototype.__arki=1;
+    const dl=C.prototype.downloadFile;
+    C.prototype.downloadFile=function(path,cb,notWithPath,opts){
+      const alt=!notWithPath&&typeof path==='string'?remap(path):null;
+      const r=dl.call(this,path,cb,notWithPath,opts);
+      return alt?r.then(x=>x!==-1?x:dl.call(this,alt,cb,true,opts)):r;
+    };
   };
-  const open=XMLHttpRequest.prototype.open;
-  XMLHttpRequest.prototype.open=function(m,u,...a){return open.call(this,m,remap(u),...a)};
+  if(window.EmulatorJS)patch(window.EmulatorJS);
+  else{let v;try{Object.defineProperty(window,'EmulatorJS',{configurable:true,get(){return v},set(c){v=c;patch(c)}})}catch(e){}}
 }
 function bindTouch(){
   const g=document.getElementById('game');let down=false,t0=0;
@@ -2068,15 +2088,21 @@ function launch(f,core){
   const g=document.getElementById('game');g.style.display='block';
   window.EJS_player='#game';window.EJS_core=core;window.EJS_gameUrl=url;
   window.EJS_gameName=f.name.replace(/\.[^.]+$/,'');
-  window.EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';
+  window.EJS_pathtodata='emulatorjs/';
   window.EJS_startOnLoaded=true;window.EJS_color='#5b3cff';
   window.EJS_threads=(core==='psp');
   window.EJS_defaultOptions={'desmume_pointer_type':'touch','melonds_touch_mode':'Touch'};
   window.EJS_onGameStart=()=>{info.textContent='Jeu lancé. Pour changer de jeu, recharge la page.';applyModeRetry();lockMenuRetry()};
   info.dataset.hint='1';
   const sc=document.createElement('script');
-  sc.src='https://cdn.emulatorjs.org/stable/data/loader.js';
-  sc.onerror=()=>{info.textContent='Impossible de charger l\'émulateur : vérifie ta connexion internet, et ouvre le fichier dans Chrome ou Safari (pas dans un aperçu).'};
+  sc.src='emulatorjs/loader.js';
+  /* secours : si le site n'a pas pu fournir l'émulateur, on essaie le CDN officiel */
+  sc.onerror=()=>{
+    window.EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';
+    const s2=document.createElement('script');s2.src=window.EJS_pathtodata+'loader.js';
+    s2.onerror=()=>{info.textContent='Impossible de charger l\'émulateur : vérifie ta connexion internet, et ouvre le fichier dans Chrome ou Safari (pas dans un aperçu).'};
+    document.body.appendChild(s2);
+  };
   document.body.appendChild(sc);
   info.textContent='Chargement de '+f.name+' ('+document.getElementById('sys').selectedOptions[0].text+')… le premier lancement peut durer 1 minute.';
 }
@@ -2113,6 +2139,7 @@ document.getElementById('diag').onclick=async()=>{
   log('SharedArrayBuffer : '+(typeof SharedArrayBuffer==='function'?'oui':'non'));
   log('Page sécurisée (https) : '+(isSecureContext?'oui':'non'));
   const tests=[
+    ['Émulateur hébergé sur le site (moteur NES)','emulatorjs/cores/fceumm-legacy-wasm.data'],
     ['Serveur émulateur (petit fichier)','https://cdn.emulatorjs.org/stable/data/version.json'],
     ['Serveur émulateur (moteur DS)','https://cdn.emulatorjs.org/stable/data/cores/desmume2015-legacy-wasm.data'],
     ['Serveur jsDelivr (moteur DS)','https://cdn.jsdelivr.net/npm/@emulatorjs/core-desmume2015@4.2.3/desmume2015-legacy-wasm.data']
@@ -2329,6 +2356,11 @@ document.getElementById('fs').onclick=()=>{const g=document.getElementById('stag
 </script>
 
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="offBar" role="status" aria-live="polite" hidden>📴 Hors ligne : les jeux solo et à deux sur le même écran marchent toujours. Les comptes et le jeu en ligne reviennent avec la connexion.</div>
+<style>#offBar{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:99;width:min(560px,calc(100vw - 24px));background:#fff3c4;color:#3a2a00;border-radius:14px;padding:9px 14px;font:600 13px/1.4 'Inter Tight',system-ui,sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);text-align:center;cursor:pointer}#offBar[hidden]{display:none}</style>
+<script>
+(function(){var b=document.getElementById('offBar');function u(){b.hidden=navigator.onLine!==false}b.onclick=function(){b.hidden=true};addEventListener('online',u);addEventListener('offline',u);u()})();
+</script>
 <script>
 /* Arkade : accueil, succès, bibliothèque de ROMs, sauvegardes */
 (function(){
@@ -2432,7 +2464,7 @@ document.getElementById('fs').onclick=()=>{const g=document.getElementById('stag
   var BASE='https://www.gstatic.com/firebasejs/10.12.2/',fb=null,auth=null,db=null,user=null,ready=null,tPush=null;
   var $=function(i){return document.getElementById(i)};
   var J={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-  function load(src){return new Promise(function(ok,ko){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){ko(new Error('network'))};document.head.appendChild(s)})}
+  function load(src){return new Promise(function(ok,ko){var s=document.createElement('script');s.src=src;var t=setTimeout(function(){ko(new Error('timeout'))},15000);s.onload=function(){clearTimeout(t);ok()};s.onerror=function(){clearTimeout(t);ko(new Error('network'))};document.head.appendChild(s)})}
   function init(){
     if(ready)return ready;
     ready=(window.firebase?Promise.resolve():load(BASE+'firebase-app-compat.js').then(function(){return load(BASE+'firebase-auth-compat.js')}).then(function(){return load(BASE+'firebase-database-compat.js')})).then(function(){
@@ -2873,8 +2905,9 @@ var p4=(function(){
     ['Comptes, amis, classement (code)','https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js','compte et amis indisponibles'],
     ['Comptes (connexion)','https://identitytoolkit.googleapis.com/','inscription et connexion impossibles'],
     ['Base de données en ligne','https://arkade-3d02b-default-rtdb.europe-west1.firebasedatabase.app/','records, amis et jeux en ligne indisponibles'],
-    ['Émulateur (moteurs)','https://cdn.jsdelivr.net/npm/@emulatorjs/core-desmume2015@4.2.3/package.json','émulateur indisponible'],
-    ['Émulateur (interface)','https://cdn.emulatorjs.org/stable/data/version.json','émulateur indisponible']
+    ['Émulateur (hébergé avec le site)',new URL('emulatorjs/version.json',location.href).href,'émulateur indisponible'],
+    ['Émulateur (secours jsDelivr)','https://cdn.jsdelivr.net/npm/@emulatorjs/core-desmume2015@4.2.3/package.json','seulement certains moteurs de secours'],
+    ['Émulateur (secours officiel)','https://cdn.emulatorjs.org/stable/data/version.json','seulement certains moteurs de secours']
   ];
   var box=document.createElement('div');box.id='netBox';box.hidden=true;
   box.innerHTML='<div class="acbox" role="dialog" aria-modal="true" aria-label="Test de connexion"><h2>Test de ta connexion</h2><pre id="netOut">…</pre><div class="acrow"><button type="button" class="sec" id="netClose">Fermer</button><button type="button" id="netAgain">Relancer</button></div></div>';

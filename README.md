@@ -24,7 +24,8 @@ Aucune compilation : ce sont des fichiers statiques, à ouvrir ou à héberger t
 - `index.html` : la page, les styles et les jeux d'origine, avec l'assistant Arki, les comptes (Firebase), les succès et le multijoueur.
 - `js/casse-briques.js`, `js/demineur.js` : les nouveaux jeux. Chacun est autonome (styles compris) et se branche sur une section vide de `index.html`.
 - `blocs-styles.js` : les thèmes des Blocs.
-- `coi-serviceworker.js` : active SharedArrayBuffer pour la PSP (uniquement à la demande).
+- `sw.js` : service worker. Il garde le site en cache pour jouer hors ligne ou sur une connexion lente, et il active le mode PSP (`sw.js?coi=1`) à la demande.
+- `emulatorjs/` : EmulatorJS 4.2.3 hébergé avec le site, avec les moteurs des consoles proposées. L'émulateur marche donc même sur un réseau qui bloque les CDN.
 - `manifest.webmanifest`, `icons/` : installation comme application (écran d'accueil).
 
 ## Ajouter un jeu
@@ -39,3 +40,10 @@ Aucune compilation : ce sont des fichiers statiques, à ouvrir ou à héberger t
 ## Données
 
 Les records sont gardés dans le `localStorage` du navigateur (clés `arki_*`). Avec un compte, ils sont aussi synchronisés sur Firebase.
+
+## Marche sur tous les réseaux
+
+- **Hors ligne** : après une première visite, tous les jeux (sauf le jeu en ligne et les comptes) marchent sans connexion, grâce à `sw.js`.
+- **Réseau filtré** (école, travail, contrôle parental) : le site n'a besoin que de son propre hébergement. Les polices Google sont facultatives et Firebase ne sert qu'aux comptes et au jeu en ligne (avec un délai maximum de 15 s). L'émulateur charge ses moteurs dans cet ordre : le site d'abord, puis jsDelivr, puis le CDN officiel.
+- **À chaque mise en ligne**, change `VERSION` en haut de `sw.js` : les anciens fichiers en cache sont alors remplacés partout.
+- Pour ajouter une console à l'émulateur, place son moteur (`<moteur>-legacy-wasm.data`, depuis le paquet npm `@emulatorjs/core-<moteur>@4.2.3`) et son fichier `reports/<moteur>.json` dans `emulatorjs/cores/`. Sans ça, il est simplement téléchargé depuis un CDN de secours.
