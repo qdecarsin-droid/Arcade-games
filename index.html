@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Arkade© — Joue sans friction</title>
 <meta name="theme-color" content="#0d0c08">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -522,6 +524,17 @@ section#blk.on::after{content:"";position:absolute;left:-50%;right:-50%;bottom:0
 .acrow button.sec{background:#e4dfff;color:#3b25d6}
 .aclink{background:none;border:0;color:#5b3cff;font:600 13px 'Inter Tight',sans-serif;cursor:pointer;padding:6px 0;text-decoration:underline}
 .acnote{font-size:11px;color:#6b6890;margin:8px 0 0;line-height:1.35}
+.acpw{position:relative}.acpw input{padding-right:44px}
+.acpw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:18px;cursor:pointer;padding:4px 6px;border-radius:8px}
+.acmeter{height:5px;border-radius:3px;background:#eee;margin-top:5px;overflow:hidden}.acmeter i{display:block;height:100%;width:0;transition:width .25s,background .25s}
+.acmtxt{font-size:11px;color:#6b6890;min-height:1.2em;margin-top:2px}
+.accheck{display:flex!important;align-items:center;gap:8px;font-weight:500!important;margin-top:10px!important;cursor:pointer}
+.accheck input{width:auto!important;margin:0}
+.acinfo{background:#f6f4ff;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.5;margin:6px 0}
+.acinfo b{color:#2a1b80}.acwarn{color:#9a5b00}
+.acdanger{margin-top:14px;border-top:1px solid #eee;padding-top:10px}
+.acdanger summary{cursor:pointer;color:#c0203f;font-weight:700;font-size:13px}
+.acrow button.red{background:#e63946}
 
 /* 07 PUISSANCE 4 */
 body[data-g=p4] nav button[aria-selected=true]{background:#ffd93d;border-color:#ffd93d;color:#14264d;box-shadow:0 10px 24px -10px rgba(255,217,61,.9)}
@@ -779,7 +792,7 @@ section#duel.on{background:radial-gradient(1.5px 1.5px at 15% 20%,#fff8,transpar
 <!-- Assistant : la mascotte en mode helper -->
 <div id="helper">
   <button id="hBot" type="button" aria-label="Assistant Arkade : afficher ou masquer l'aide" aria-expanded="false"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="hd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d3ff"/></linearGradient><filter id="gl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter></defs><g fill="#e4dfff" stroke="#b3a8ff" stroke-width="1.6"><rect x="35" y="74" width="11" height="14" rx="5"/><rect x="54" y="74" width="11" height="14" rx="5"/><rect x="27" y="85" width="23" height="10" rx="5"/><rect x="50" y="85" width="23" height="10" rx="5"/></g><rect x="16" y="24" width="68" height="55" rx="24" fill="url(#hd2)" stroke="#bdb3ff" stroke-width="1.6"/><path d="M14 46 C14 12 86 12 86 46" fill="none" stroke="#8b7bff" stroke-width="6" stroke-linecap="round"/><rect x="8" y="38" width="12" height="22" rx="6" fill="#8b7bff"/><rect x="80" y="38" width="12" height="22" rx="6" fill="#8b7bff"/><rect x="23" y="33" width="54" height="40" rx="17" fill="#0e0b2e"/><path d="M30 42 C32 37 38 35 45 35" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2.4" stroke-linecap="round"/><g class="eye"><g filter="url(#gl2)" opacity=".85"><rect x="35" y="46" width="11" height="15" rx="5.5" fill="#3be8ff"/><rect x="54" y="46" width="11" height="15" rx="5.5" fill="#3be8ff"/></g><rect x="35" y="46" width="11" height="15" rx="5.5" fill="#6af2ff"/><rect x="54" y="46" width="11" height="15" rx="5.5" fill="#6af2ff"/></g></svg></button>
-  <div id="hBubble" role="dialog" aria-label="Assistant Arki" hidden><div class="hHead"><b>Arki</b><span>assistant Arkade</span><button id="hGear" type="button" aria-label="Réglages de l'IA" title="Brancher une vraie IA">⚙</button><button id="hClose" type="button" aria-label="Fermer le chat">×</button></div><div id="hSet" hidden><p id="hSetTxt"></p><input id="hKey" type="password" placeholder="sk-ant-…" aria-label="Clé API Anthropic" autocomplete="off" spellcheck="false"><div class="hrow"><button type="button" id="hSave">Activer l'IA</button><button type="button" id="hDel">Retirer la clé</button></div></div><div id="hLog" role="log" aria-live="polite"></div><div id="hChips"></div><form id="hForm" autocomplete="off"><input id="hInput" type="text" placeholder="Pose ta question…" aria-label="Ta question" maxlength="200"><button type="submit" class="hsend" aria-label="Envoyer">➤</button></form></div>
+  <div id="hBubble" role="dialog" aria-label="Assistant Arki" hidden><div class="hHead"><b>Arki</b><span>assistant Arkade</span><button id="hGear" type="button" aria-label="Réglages de l'IA" title="Brancher une vraie IA">⚙</button><button id="hClose" type="button" aria-label="Fermer le chat">×</button></div><div id="hSet" hidden><p id="hSetTxt"></p><input id="hKey" type="password" placeholder="sk-ant-…" aria-label="Clé API Anthropic" autocomplete="off" spellcheck="false"><label style="display:flex;gap:6px;align-items:center;font-size:12px;margin:6px 0"><input type="checkbox" id="hRem" style="width:auto"> Mémoriser sur cet appareil (seulement si c'est le tien)</label><div class="hrow"><button type="button" id="hSave">Activer l'IA</button><button type="button" id="hDel">Retirer la clé</button></div></div><div id="hLog" role="log" aria-live="polite"></div><div id="hChips"></div><form id="hForm" autocomplete="off"><input id="hInput" type="text" placeholder="Pose ta question…" aria-label="Ta question" maxlength="200"><button type="submit" class="hsend" aria-label="Envoyer">➤</button></form></div>
 </div>
 
 <script>
@@ -903,21 +916,25 @@ const helper=(()=>{
     for(const e of KB)if(e.r.test(n))return e.a;
     return "Là, je n'ai pas la réponse : en mode simple je connais surtout Arkade (jeux, comptes, émulateur, ROMs, manette, son), plus quelques outils (calcul, heure, dé, blague). Pour que je réponde à <b>tout</b> (école, culture, code, conseils…), touche le <b>⚙</b> et branche une vraie IA avec ta clé Anthropic.";
   }
-  const LS={get(){try{return localStorage.getItem('arki_key')||''}catch(e){return ''}},set(v){try{localStorage.setItem('arki_key',v)}catch(e){}},del(){try{localStorage.removeItem('arki_key')}catch(e){}}};
+  /* clé IA : oubliée à la fermeture du navigateur, sauf si on choisit de la mémoriser */
+  const LS={get(){try{return sessionStorage.getItem('arki_key')||localStorage.getItem('arki_key')||''}catch(e){return ''}},
+    set(v,keep){try{this.del();(keep?localStorage:sessionStorage).setItem('arki_key',v)}catch(e){}},
+    del(){try{localStorage.removeItem('arki_key');sessionStorage.removeItem('arki_key')}catch(e){}},
+    kept(){try{return !!localStorage.getItem('arki_key')}catch(e){return false}}};
   let apiKey=LS.get(),hist=[];
   const gear=document.getElementById('hGear'),setBox=document.getElementById('hSet'),keyIn=document.getElementById('hKey'),setTxt=document.getElementById('hSetTxt');
   function refreshUI(){
     gear.classList.toggle('ai',!!apiKey);
     inp.placeholder=apiKey?'Écris-moi ce que tu veux…':'Pose ta question…';
     setTxt.innerHTML=apiKey
-      ?"<b>IA activée</b> : Arki comprend tout ce que tu dis. Ta clé est gardée dans ce navigateur et n'est envoyée qu'à Anthropic."
+      ?"<b>IA activée</b> : Arki comprend tout ce que tu dis. Ta clé n'est envoyée qu'à Anthropic et reste "+(LS.kept()?"mémorisée sur cet appareil.":"seulement jusqu'à la fermeture du navigateur.")
       :"Pour qu'Arki comprenne tout, colle ta <b>clé API Anthropic</b> (console.anthropic.com). Elle reste dans ton navigateur, et chaque message est facturé sur ton compte. Ne la mets pas si tu partages cette page.";
   }
   gear.onclick=()=>{setBox.hidden=!setBox.hidden;if(!setBox.hidden)keyIn.focus()};
   document.getElementById('hSave').onclick=()=>{
     const v=keyIn.value.trim();
     if(!/^sk-ant-/.test(v)){add('bot',"Cette clé ne ressemble pas à une clé Anthropic (elle commence par <b>sk-ant-</b>).");return}
-    apiKey=v;LS.set(v);keyIn.value='';setBox.hidden=true;hist=[];refreshUI();
+    apiKey=v;LS.set(v,document.getElementById('hRem').checked);keyIn.value='';setBox.hidden=true;hist=[];refreshUI();
     add('bot',"Youpi ! Maintenant je comprends tout ce que tu me dis 💜 Essaie-moi !");mood('happy');
   };
   document.getElementById('hDel').onclick=()=>{apiKey='';LS.del();hist=[];setBox.hidden=true;refreshUI();add('bot',"Clé retirée. Je repasse en mode simple.")};
@@ -2471,13 +2488,15 @@ document.getElementById('fs').onclick=()=>{const g=document.getElementById('stag
 /* Arkade : comptes, synchronisation des records, classement (Firebase) */
 (function(){
   var CFG={apiKey:"AIzaSyB_EhgodPXt1Ga6rhJSD-YaPC3F6aWhyBo",authDomain:"arkade-3d02b.firebaseapp.com",databaseURL:"https://arkade-3d02b-default-rtdb.europe-west1.firebasedatabase.app",projectId:"arkade-3d02b",storageBucket:"arkade-3d02b.firebasestorage.app",messagingSenderId:"523286341480",appId:"1:523286341480:web:72e7693ac6b408d5f998dd"};
-  var BASE='https://www.gstatic.com/firebasejs/10.12.2/',fb=null,auth=null,db=null,user=null,ready=null,tPush=null;
+  /* SDK Firebase hébergé avec le site (vendor/firebase), gstatic en secours */
+  var BASE='vendor/firebase/',BASE2='https://www.gstatic.com/firebasejs/10.12.2/',fb=null,auth=null,db=null,user=null,ready=null,tPush=null;
   var $=function(i){return document.getElementById(i)};
   var J={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
   function load(src){return new Promise(function(ok,ko){var s=document.createElement('script');s.src=src;var t=setTimeout(function(){ko(new Error('timeout'))},15000);s.onload=function(){clearTimeout(t);ok()};s.onerror=function(){clearTimeout(t);ko(new Error('network'))};document.head.appendChild(s)})}
   function init(){
     if(ready)return ready;
-    ready=(window.firebase?Promise.resolve():load(BASE+'firebase-app-compat.js').then(function(){return load(BASE+'firebase-auth-compat.js')}).then(function(){return load(BASE+'firebase-database-compat.js')})).then(function(){
+    function sdk(b){return load(b+'firebase-app-compat.js').then(function(){return load(b+'firebase-auth-compat.js')}).then(function(){return load(b+'firebase-database-compat.js')})}
+    ready=(window.firebase&&window.firebase.database?Promise.resolve():sdk(BASE).catch(function(){return sdk(BASE2)})).then(function(){
       fb=window.firebase;if(!fb.apps.length)fb.initializeApp(CFG);auth=fb.auth();db=fb.database();
       auth.onAuthStateChanged(function(u){user=u;bar();if(u)pull();(window.arkiAuthCbs||[]).forEach(function(f){try{f(u)}catch(e){}})});
     });
@@ -2488,30 +2507,49 @@ document.getElementById('fs').onclick=()=>{const g=document.getElementById('stag
   var home=$('home'),box=document.createElement('div');box.className='acct';home.insertBefore(box,home.firstChild);
   function bar(){
     box.innerHTML=user
-      ?'<span>👤 <b>'+esc(user.displayName||user.email)+'</b> · sauvegardé en ligne</span><button class="btn" id="acOut">Déconnexion</button>'
+      ?'<span>👤 <b>'+esc(user.displayName||user.email)+'</b> · sauvegardé en ligne'+(user.emailVerified?'':' · <span style="color:#ffd93d">e-mail à vérifier</span>')+'</span><span><button class="btn" id="acMe">Mon compte</button> <button class="btn" id="acOut">Déconnexion</button></span>'
       :'<span>👤 Joue sans compte, ou connecte-toi pour sauvegarder en ligne.</span><button class="btn primary" id="acIn">Connexion / Inscription</button>';
     var i=$('acIn'),o=$('acOut');
     if(i)i.onclick=openModal;
-    if(o)o.onclick=function(){auth.signOut()};
+    if(o)o.onclick=function(){try{db.ref('presence/'+user.uid).remove()}catch(e){}auth.signOut()};
+    var me=$('acMe');if(me)me.onclick=openAccount;
   }
   function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   /* fenêtre connexion / inscription */
   var m=document.createElement('div');m.id='acModal';m.hidden=true;
-  m.innerHTML='<div class="acbox" role="dialog" aria-modal="true" aria-label="Compte Arkade"><h2>Ton compte Arkade</h2><div class="actabs"><button type="button" data-m="in" aria-pressed="true">Connexion</button><button type="button" data-m="up" aria-pressed="false">Inscription</button></div><form id="acForm" autocomplete="on"><div id="acPseudoW" hidden><label for="acPseudo">Pseudo (3 à 16 lettres, chiffres ou _)</label><input id="acPseudo" maxlength="16" autocomplete="nickname"></div><label for="acMail">E-mail</label><input id="acMail" type="email" autocomplete="email" required><label for="acPass">Mot de passe (6 caractères minimum)</label><input id="acPass" type="password" autocomplete="current-password" required><p class="acerr" id="acErr" role="alert"></p><div class="acrow"><button type="button" class="sec" id="acCancel">Annuler</button><button type="submit" id="acGo">Se connecter</button></div></form><button type="button" class="aclink" id="acForgot">Mot de passe oublié ?</button><p class="acnote">On garde seulement ton pseudo, ton e-mail et tes records. Pas de vrai nom. Ton pseudo apparaît dans le classement.</p></div>';
+  m.innerHTML='<div class="acbox" role="dialog" aria-modal="true" aria-label="Compte Arkade"><h2>Ton compte Arkade</h2><div class="actabs"><button type="button" data-m="in" aria-pressed="true">Connexion</button><button type="button" data-m="up" aria-pressed="false">Inscription</button></div><form id="acForm" autocomplete="on"><div id="acPseudoW" hidden><label for="acPseudo">Pseudo (3 à 16 lettres, chiffres ou _)</label><input id="acPseudo" maxlength="16" autocomplete="nickname"></div><label for="acMail">E-mail</label><input id="acMail" type="email" autocomplete="email" required><label for="acPass" id="acPassL">Mot de passe</label><div class="acpw"><input id="acPass" type="password" autocomplete="current-password" required minlength="6"><button type="button" id="acEye" aria-label="Afficher le mot de passe" aria-pressed="false">👁</button></div><div id="acMeterW" hidden><div class="acmeter"><i id="acMeter"></i></div><div class="acmtxt" id="acMtxt"></div></div><label class="accheck"><input type="checkbox" id="acStay" checked> Rester connecté sur cet appareil</label><p class="acerr" id="acErr" role="alert"></p><div class="acrow"><button type="button" class="sec" id="acCancel">Annuler</button><button type="submit" id="acGo">Se connecter</button></div></form><button type="button" class="aclink" id="acForgot">Mot de passe oublié ?</button><p class="acnote">On garde seulement ton pseudo, ton e-mail et tes records. Pas de vrai nom. Ton pseudo apparaît dans le classement. Sur un ordinateur partagé (école, CDI…), décoche « Rester connecté ».</p></div>';
   document.body.appendChild(m);
   var mode='in';
-  function setMode(x){mode=x;m.querySelectorAll('.actabs button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.m===x))});$('acPseudoW').hidden=x!=='up';$('acGo').textContent=x==='up'?"Créer mon compte":'Se connecter';$('acPass').autocomplete=x==='up'?'new-password':'current-password';$('acErr').textContent=''}
+  function setMode(x){mode=x;m.querySelectorAll('.actabs button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.m===x))});$('acPseudoW').hidden=x!=='up';$('acGo').textContent=x==='up'?"Créer mon compte":'Se connecter';$('acPass').autocomplete=x==='up'?'new-password':'current-password';$('acPassL').textContent=x==='up'?'Mot de passe (8 caractères minimum)':'Mot de passe';$('acMeterW').hidden=x!=='up';meter();$('acErr').textContent='';$('acErr').style.color=''}
+  /* force du mot de passe */
+  var WEAK=['password','motdepasse','azerty','qwerty','123456','12345678','123456789','arkade','soleil','bonjour','football','iloveyou','000000','111111'];
+  function strength(pw,ps,mail){
+    if(!pw)return{s:0,t:''};
+    var low=pw.toLowerCase();
+    if(WEAK.some(function(w){return low.indexOf(w)>=0})||(ps&&low.indexOf(ps.toLowerCase())>=0)||(mail&&low.indexOf(mail.split('@')[0].toLowerCase())>=0&&mail.split('@')[0].length>2))return{s:1,t:'Trop facile à deviner (mot courant, pseudo ou e-mail).'};
+    var v=0;if(pw.length>=8)v++;if(pw.length>=12)v++;if(/[a-z]/.test(pw)&&/[A-Z]/.test(pw))v++;if(/\d/.test(pw))v++;if(/[^A-Za-z0-9]/.test(pw))v++;if(/(.)\1\1/.test(pw))v--;
+    if(pw.length<8)return{s:1,t:'Trop court : 8 caractères minimum.'};
+    return v<=2?{s:2,t:'Moyen : ajoute des chiffres, des majuscules ou des symboles.'}:v===3?{s:3,t:'Bon mot de passe.'}:{s:4,t:'Excellent mot de passe !'};
+  }
+  function meter(){var r=strength($('acPass').value,$('acPseudo').value,$('acMail').value),c=['#eee','#e63946','#ff9f1c','#2fb36b','#1a7f37'][r.s];$('acMeter').style.width=(r.s*25)+'%';$('acMeter').style.background=c;$('acMtxt').textContent=r.t}
+  $('acPass').addEventListener('input',function(){if(mode==='up')meter()});
+  $('acEye').onclick=function(){var i=$('acPass'),show=i.type==='password';i.type=show?'text':'password';this.setAttribute('aria-pressed',String(show));this.setAttribute('aria-label',show?'Cacher le mot de passe':'Afficher le mot de passe');this.textContent=show?'🙈':'👁'};
   m.querySelectorAll('.actabs button').forEach(function(b){b.onclick=function(){setMode(b.dataset.m)}});
-  function openModal(){m.hidden=false;setMode('in');$('acMail').focus()}
+  function openModal(){m.hidden=false;setMode('in');$('acPass').type='password';$('acEye').textContent='👁';$('acMail').focus()}
   function closeModal(){m.hidden=true}
   $('acCancel').onclick=closeModal;m.addEventListener('click',function(e){if(e.target===m)closeModal()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)closeModal()});
-  var MSG={'auth/email-already-in-use':'Cet e-mail a déjà un compte. Passe sur « Connexion ».','auth/invalid-credential':'E-mail ou mot de passe incorrect.','auth/wrong-password':'E-mail ou mot de passe incorrect.','auth/user-not-found':'E-mail ou mot de passe incorrect.','auth/weak-password':'Mot de passe trop court (6 caractères minimum).','auth/invalid-email':"Cet e-mail n'est pas valide.",'auth/too-many-requests':'Trop d\'essais. Réessaie dans quelques minutes.','auth/network-request-failed':'Pas de connexion internet.','network':'Impossible de joindre le service en ligne. Vérifie ta connexion.','auth/operation-not-allowed':"La connexion par e-mail n'est pas activée dans Firebase.",'auth/unauthorized-domain':"Ce site n'est pas dans les domaines autorisés de Firebase."};
+  var MSG={'auth/email-already-in-use':'Cet e-mail a déjà un compte. Passe sur « Connexion ».','auth/invalid-credential':'E-mail ou mot de passe incorrect.','auth/wrong-password':'E-mail ou mot de passe incorrect.','auth/user-not-found':'E-mail ou mot de passe incorrect.','auth/weak-password':'Mot de passe trop faible.','auth/requires-recent-login':'Par sécurité, reconnecte-toi puis recommence.','auth/missing-password':'Écris ton mot de passe.','auth/user-disabled':'Ce compte a été désactivé.','auth/password-does-not-meet-requirements':'Ce mot de passe ne respecte pas les règles du site.','auth/invalid-email':"Cet e-mail n'est pas valide.",'auth/too-many-requests':'Trop d\'essais. Réessaie dans quelques minutes.','auth/network-request-failed':'Pas de connexion internet.','network':'Impossible de joindre le service en ligne. Vérifie ta connexion.','auth/operation-not-allowed':"La connexion par e-mail n'est pas activée dans Firebase.",'auth/unauthorized-domain':"Ce site n'est pas dans les domaines autorisés de Firebase."};
   function err(e){$('acErr').textContent=MSG[e&&(e.code||e.message)]||('Erreur : '+((e&&(e.code||e.message))||'inconnue'))}
   $('acForm').onsubmit=function(ev){
     ev.preventDefault();$('acErr').textContent='';
     var mail=$('acMail').value.trim(),pw=$('acPass').value,ps=$('acPseudo').value.trim(),go=$('acGo');go.disabled=true;
+    if(mode==='up'){var st=strength(pw,ps,mail);if(st.s<2){$('acErr').textContent=st.t;go.disabled=false;return}}
+    var stay=$('acStay').checked;
     init().then(function(){
+      /* « Rester connecté » décoché : la session s'arrête à la fermeture du navigateur */
+      return auth.setPersistence(stay?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION).catch(function(){});
+    }).then(function(){
       if(mode==='in')return auth.signInWithEmailAndPassword(mail,pw);
       if(!/^[A-Za-z0-9_]{3,16}$/.test(ps))throw {code:'x',message:'Pseudo : 3 à 16 caractères, lettres, chiffres ou _ seulement.'};
       var key=ps.toLowerCase();
@@ -2519,14 +2557,58 @@ document.getElementById('fs').onclick=()=>{const g=document.getElementById('stag
         if(s.exists())throw {code:'x',message:'Ce pseudo est déjà pris.'};
         return auth.createUserWithEmailAndPassword(mail,pw);
       }).then(function(c){
-        return db.ref('usernames/'+key).set(c.user.uid).then(function(){return c.user.updateProfile({displayName:ps})},function(){return c.user.delete().then(function(){throw {code:'x',message:'Ce pseudo vient d\'être pris. Choisis-en un autre.'}})}).then(function(){user=auth.currentUser;bar();pull()});
+        return db.ref('usernames/'+key).set(c.user.uid).then(function(){return c.user.updateProfile({displayName:ps}).then(function(){try{c.user.sendEmailVerification()}catch(e){}})},function(){return c.user.delete().then(function(){throw {code:'x',message:'Ce pseudo vient d\'être pris. Choisis-en un autre.'}})}).then(function(){user=auth.currentUser;bar();pull()});
       });
-    }).then(function(){closeModal();$('acPass').value=''}).catch(function(e){if(e&&e.code==='x')$('acErr').textContent=e.message;else err(e)}).then(function(){go.disabled=false});
+    }).then(function(){var up=mode==='up';closeModal();$('acPass').value='';if(up)toast2('Compte créé ! Un e-mail de vérification t\'a été envoyé.')}).catch(function(e){if(e&&e.code==='x')$('acErr').textContent=e.message;else err(e)}).then(function(){go.disabled=false});
   };
   $('acForgot').onclick=function(){
     var mail=$('acMail').value.trim();if(!mail){$('acErr').textContent="Écris d'abord ton e-mail ci-dessus.";return}
     init().then(function(){return auth.sendPasswordResetEmail(mail)}).then(function(){$('acErr').style.color='#1a7f37';$('acErr').textContent='E-mail envoyé : regarde ta boîte (et les spams).'}).catch(err);
   };
+  function toast2(t){var e=$('toast');if(!e)return;e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},4000)}
+  function maskMail(x){x=String(x||'');var i=x.indexOf('@');return i>1?x[0]+'•••'+x.slice(i-1):x}
+  var am=document.createElement('div');am.id='acModal2';am.hidden=true;am.className='';am.style.cssText='position:fixed;inset:0;z-index:90;background:rgba(5,4,20,.75);display:none;align-items:center;justify-content:center;padding:16px';
+  document.body.appendChild(am);
+  function closeAccount(){am.hidden=true;am.style.display='none'}
+  function openAccount(){
+    if(!user)return;am.hidden=false;am.style.display='flex';
+    am.innerHTML='<div class="acbox" role="dialog" aria-modal="true" aria-label="Mon compte"><h2>Mon compte</h2>'+
+      '<div class="acinfo">Pseudo : <b>'+esc(user.displayName||'—')+'</b><br>E-mail : <b>'+esc(maskMail(user.email))+'</b><br>'+(user.emailVerified?'✅ E-mail vérifié':'<span class="acwarn">⚠️ E-mail pas encore vérifié</span>')+'</div>'+
+      (user.emailVerified?'':'<button type="button" class="aclink" id="acVerif">Renvoyer l\'e-mail de vérification</button><br>')+
+      '<button type="button" class="aclink" id="acReset">Changer mon mot de passe (par e-mail)</button><br>'+
+      '<button type="button" class="aclink" id="acOutAll">Me déconnecter de cet appareil</button>'+
+      '<p class="acerr" id="acErr2" role="alert"></p>'+
+      '<details class="acdanger"><summary>Supprimer mon compte</summary><p class="acnote">Ton compte, ton pseudo, tes records en ligne, tes amis et ta place au classement seront effacés pour toujours. Tes records restent sur cet appareil.</p>'+
+      '<label for="acDelPw">Ton mot de passe</label><div class="acpw"><input id="acDelPw" type="password" autocomplete="current-password"></div>'+
+      '<label for="acDelPs">Écris ton pseudo pour confirmer</label><input id="acDelPs" autocomplete="off">'+
+      '<div class="acrow"><button type="button" class="red" id="acDelGo">Supprimer définitivement</button></div></details>'+
+      '<div class="acrow"><button type="button" class="sec" id="acClose2">Fermer</button></div></div>';
+    $('acClose2').onclick=closeAccount;
+    var e2=$('acErr2');
+    if($('acVerif'))$('acVerif').onclick=function(){user.sendEmailVerification().then(function(){e2.style.color='#1a7f37';e2.textContent='E-mail envoyé : regarde ta boîte (et les spams).'}).catch(function(e){e2.style.color='';e2.textContent=MSG[e.code]||'Impossible pour le moment, réessaie plus tard.'})};
+    $('acReset').onclick=function(){auth.sendPasswordResetEmail(user.email).then(function(){e2.style.color='#1a7f37';e2.textContent='E-mail envoyé : suis le lien pour choisir un nouveau mot de passe.'}).catch(function(e){e2.style.color='';e2.textContent=MSG[e.code]||'Impossible pour le moment.'})};
+    $('acOutAll').onclick=function(){closeAccount();try{db.ref('presence/'+user.uid).remove()}catch(e){}auth.signOut()};
+    $('acDelGo').onclick=function(){
+      var pw=$('acDelPw').value,ps=$('acDelPs').value.trim(),b=this;e2.style.color='';
+      if(ps.toLowerCase()!==String(user.displayName||'').toLowerCase()){e2.textContent='Le pseudo ne correspond pas.';return}
+      if(!pw){e2.textContent='Écris ton mot de passe.';return}
+      b.disabled=true;e2.textContent='Suppression en cours…';
+      var u=user,uid=u.uid,name=String(u.displayName||'').toLowerCase();
+      u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,pw)).then(function(){
+        return db.ref('friends/'+uid).once('value');
+      }).then(function(s){
+        var up={};up['users/'+uid]=null;up['presence/'+uid]=null;up['requests/'+uid]=null;up['friends/'+uid]=null;
+        if(name)up['usernames/'+name]=null;
+        ['snake','g48','blk','brk'].forEach(function(g){up['leaderboard/'+g+'/'+uid]=null});
+        Object.keys(s.val()||{}).forEach(function(f){up['friends/'+f+'/'+uid]=null});
+        return db.ref().update(up);
+      }).then(function(){return u.delete()}).then(function(){
+        closeAccount();toast2('Ton compte a été supprimé. À bientôt !');
+      }).catch(function(e){b.disabled=false;e2.textContent=MSG[e&&e.code]||'Suppression impossible : '+((e&&e.code)||'erreur')});
+    };
+  }
+  am.addEventListener('click',function(e){if(e.target===am)closeAccount()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!am.hidden)closeAccount()});
   /* synchronisation : on garde le meilleur de l'appareil et du compte */
   var K={snake:'arki_snake',g48:'arki_2048_best',blk:'arki_blocs_best',tt:'arki_tt_wins',mem:'arki_mem_best'};
   function local(){var p=J.get('arki_poker_best',{round:0,total:0});return{snake:J.get(K.snake,0),g48:J.get(K.g48,0),blk:J.get(K.blk,0),tt:J.get(K.tt,0),mem:J.get(K.mem,0),pkr:p.round||0,pkt:p.total||0,ach:J.get('arki_ach',{})}}
@@ -2574,7 +2656,7 @@ document.getElementById('fs').onclick=()=>{const g=document.getElementById('stag
     }).catch(function(){l.innerHTML='<li>Classement indisponible pour le moment.</li>'});
   }
   lb.addEventListener('toggle',function(){if(lb.open)top()});$('lbG').onchange=top;
-  window.arkiNet={init:init,db:function(){return db},user:function(){return user},login:openModal};
+  window.arkiNet={init:init,db:function(){return db},user:function(){return user},login:openModal,account:openAccount};
   bar();
   if(J.get('arki_acct',false)||0){init()}
   var sv=function(){J.set('arki_acct',true)};m.addEventListener('submit',sv);
@@ -2785,10 +2867,16 @@ var p4=(function(){
 /* Arkade : amis, chat privé et invitations (Firebase) */
 (function(){
   window.arkiAuthCbs=window.arkiAuthCbs||[];
-  var N=window.arkiNet,$=function(i){return document.getElementById(i)},me=null,db=null,friends={},reqs={},online={},unread={},view='list',cur=null,chatRef=null,t0=Date.now(),watchers={},presW={},booted=false;
+  var N=window.arkiNet,$=function(i){return document.getElementById(i)},me=null,db=null,friends={},reqs={},blocked={},lastSend=0,lastTxt='',same=0,online={},unread={},view='list',cur=null,chatRef=null,t0=Date.now(),watchers={},presW={},booted=false;
   var btn=document.createElement('button');btn.id='soBtn';btn.type='button';btn.setAttribute('aria-label','Amis et messages');btn.innerHTML='💬<i></i>';document.body.appendChild(btn);
   var P=document.createElement('div');P.id='soPanel';P.hidden=true;P.setAttribute('role','dialog');P.setAttribute('aria-label','Amis');document.body.appendChild(P);
   function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  /* filtre des gros mots (affichage) */
+  var BAD=['connard','connasse','conasse','salope','salaud','putain','pute','encule','enculer','batard','merde','niquer','nique','ntm','fdp','tg','pd','abruti','debile','gogol','chier','bouffon','con','conne','cons'];
+  function fold(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+  function clean(t){t=String(t||'');var f=fold(t);if(f.length!==t.length)return t;var out=t.split('');
+    BAD.forEach(function(w){var re=new RegExp('(^|[^a-z0-9])('+w+'(?:e|s|es|er|ee|ees)?)(?=$|[^a-z0-9])','g'),mm;while((mm=re.exec(f))){var st=mm.index+mm[1].length;for(var i=st+1;i<st+mm[2].length;i++)out[i]='*';}});
+    return out.join('')}
   function count(){var n=Object.keys(reqs).length;for(var k in unread)n+=unread[k]||0;return n}
   function badge(){btn.querySelector('i').textContent=count()||''}
   function pair(a,b){return a<b?[a,b]:[b,a]}
@@ -2804,29 +2892,37 @@ var p4=(function(){
     var h='<div class="soh"><b>Amis</b><button type="button" data-a="close" aria-label="Fermer">×</button></div><div class="sot"><button type="button" data-v="list" aria-pressed="'+(view==='list')+'">Amis ('+nf+')</button><button type="button" data-v="req" aria-pressed="'+(view==='req')+'">Demandes'+(nr?'<i>'+nr+'</i>':'')+'</button><button type="button" data-v="add" aria-pressed="'+(view==='add')+'">Ajouter</button></div><div class="sob">';
     if(view==='list'){
       var ids=Object.keys(friends).sort(function(a,b){return (online[b]?1:0)-(online[a]?1:0)||friends[a].n.localeCompare(friends[b].n)});
-      h+=ids.length?ids.map(function(id){return '<div class="sorow"><span class="dot'+(online[id]?' on':'')+'" title="'+(online[id]?'En ligne':'Hors ligne')+'"></span><span class="nm">'+esc(friends[id].n)+'</span>'+(unread[id]?'<span class="u">'+unread[id]+'</span>':'')+'<button type="button" data-a="chat" data-id="'+id+'">Chat</button><button type="button" class="sec" data-a="rm" data-id="'+id+'" aria-label="Retirer">✕</button></div>'}).join(''):'<p class="sonote">Pas encore d\'amis. Va dans « Ajouter » et écris le pseudo d\'un ami.</p>';
+      h+=ids.length?ids.map(function(id){return '<div class="sorow"><span class="dot'+(online[id]?' on':'')+'" title="'+(online[id]?'En ligne':'Hors ligne')+'"></span><span class="nm">'+esc(friends[id].n)+'</span>'+(unread[id]?'<span class="u">'+unread[id]+'</span>':'')+'<button type="button" data-a="chat" data-id="'+esc(id)+'">Chat</button><button type="button" class="sec" data-a="rm" data-id="'+esc(id)+'" aria-label="Retirer">✕</button></div>'}).join(''):'<p class="sonote">Pas encore d\'amis. Va dans « Ajouter » et écris le pseudo d\'un ami.</p>';
     }else if(view==='req'){
-      var rs=Object.keys(reqs);
-      h+=rs.length?rs.map(function(id){return '<div class="sorow"><span class="nm">'+esc(reqs[id].n)+' veut être ton ami</span><button type="button" data-a="yes" data-id="'+id+'">Accepter</button><button type="button" class="sec" data-a="no" data-id="'+id+'">Refuser</button></div>'}).join(''):'<p class="sonote">Aucune demande pour le moment.</p>';
+      var rs=Object.keys(reqs).filter(function(id){return !blocked[id]});
+      h+=rs.length?rs.map(function(id){return '<div class="sorow"><span class="nm">'+esc(reqs[id].n)+' veut être ton ami</span><button type="button" data-a="yes" data-id="'+esc(id)+'">Accepter</button><button type="button" class="sec" data-a="no" data-id="'+esc(id)+'">Refuser</button><button type="button" class="sec" data-a="block" data-id="'+esc(id)+'" aria-label="Bloquer" title="Bloquer">🚫</button></div>'}).join(''):'<p class="sonote">Aucune demande pour le moment.</p>';
+      h+='<p class="sonote">🛡️ N\'accepte que des personnes que tu connais en vrai.</p>';
     }else{
       h+='<p class="sonote">Écris le pseudo exact de ton ami (il doit avoir un compte Arkade).</p><form id="soAdd" class="sofm" style="border:0;padding:0"><input id="soNick" maxlength="16" placeholder="Pseudo" aria-label="Pseudo de ton ami" autocomplete="off"><button class="sobtn" type="submit">Envoyer</button></form><p class="sonote" id="soMsg" role="status"></p>';
+      var bl=Object.keys(blocked);
+      if(bl.length){var nm=bnames();h+='<p class="sonote"><b>Joueurs bloqués</b> (ils ne peuvent plus t\'écrire ni t\'inviter) :</p>'+bl.map(function(id){return '<div class="sorow"><span class="nm">'+esc(nm[id]||'Joueur bloqué')+'</span><button type="button" class="sec" data-a="unblock" data-id="'+esc(id)+'">Débloquer</button></div>'}).join('')}
     }
     P.innerHTML=h+'</div>';
   }
   function chatView(){
     var f=friends[cur];if(!f){view='list';render();return}
-    P.innerHTML='<div class="soh"><button type="button" data-a="back" aria-label="Retour">←</button><b id="soHead">'+esc(f.n)+(online[cur]?' 🟢':'')+'</b><button type="button" data-a="close" aria-label="Fermer">×</button></div><div class="sob" id="soLog" aria-live="polite"></div><div class="sotools"><button class="sobtn sec" type="button" data-a="inv" data-g="p4">🔴 Inviter : Puissance 4</button><button class="sobtn sec" type="button" data-a="inv" data-g="tt">❌ Inviter : Morpion</button><button class="sobtn sec" type="button" data-a="inv" data-g="fight">⚔️ Inviter : Arène</button><button class="sobtn sec" type="button" data-a="inv" data-g="race">🏁 Inviter : Course</button><button class="sobtn sec" type="button" data-a="inv" data-g="bomb">💣 Inviter : Bombes</button></div><form id="soForm" class="sofm"><input id="soIn" maxlength="300" placeholder="Écris un message…" aria-label="Message" autocomplete="off"><button class="sobtn" type="submit" aria-label="Envoyer">➤</button></form>';
+    P.innerHTML='<div class="soh"><button type="button" data-a="back" aria-label="Retour">←</button><b id="soHead">'+esc(f.n)+(online[cur]?' 🟢':'')+'</b><button type="button" data-a="block" data-id="'+esc(cur)+'" aria-label="Bloquer ce joueur" title="Bloquer ce joueur">🚫</button><button type="button" data-a="close" aria-label="Fermer">×</button></div><div class="sob" id="soLog" aria-live="polite"><p class="sonote">🛡️ Ne donne jamais ton vrai nom, ton adresse, ton école ou ton mot de passe. Si quelqu\'un te met mal à l\'aise, bloque-le avec 🚫 et parles-en à un adulte.</p></div><div class="sotools"><button class="sobtn sec" type="button" data-a="inv" data-g="p4">🔴 Inviter : Puissance 4</button><button class="sobtn sec" type="button" data-a="inv" data-g="tt">❌ Inviter : Morpion</button><button class="sobtn sec" type="button" data-a="inv" data-g="fight">⚔️ Inviter : Arène</button><button class="sobtn sec" type="button" data-a="inv" data-g="race">🏁 Inviter : Course</button><button class="sobtn sec" type="button" data-a="inv" data-g="bomb">💣 Inviter : Bombes</button></div><form id="soForm" class="sofm"><input id="soIn" maxlength="300" placeholder="Écris un message…" aria-label="Message" autocomplete="off"><button class="sobtn" type="submit" aria-label="Envoyer">➤</button></form>';
     if(chatRef)chatRef.off();chatRef=msgsRef(cur);
     chatRef.limitToLast(50).on('child_added',function(sn){addMsg(sn.val())});
   }
   function addMsg(m){
     var log=$('soLog');if(!log)return;var mine=m.f===me.uid,d=document.createElement('div');d.className='somsg '+(mine?'me':'fr');
-    var t=document.createElement('span');t.textContent=m.g?(mine?'Tu as invité ton ami : ':'')+({p4:'🔴 Puissance 4',tt:'❌ Morpion',fight:'⚔️ Arène',race:'🏁 Course',bomb:'💣 Bombes'}[m.g]||'Jeu')+' — code '+m.c:m.m;d.appendChild(t);
+    var t=document.createElement('span');t.textContent=m.g?(mine?'Tu as invité ton ami : ':'')+({p4:'🔴 Puissance 4',tt:'❌ Morpion',fight:'⚔️ Arène',race:'🏁 Course',bomb:'💣 Bombes'}[m.g]||'Jeu')+' — code '+m.c:clean(m.m);d.appendChild(t);
     if(m.g&&!mine&&m.t&&Date.now()-m.t<20*60000){var b=document.createElement('button');b.type='button';b.className='sobtn bt';b.textContent='Rejoindre la partie';b.dataset.a='join';b.dataset.g=m.g;b.dataset.c=m.c;d.appendChild(b)}
     log.appendChild(d);log.scrollTop=log.scrollHeight;
   }
   function send(extra){
-    var inp=$('soIn'),txt=extra?'':(inp.value||'').trim();if(!extra&&!txt)return;
+    var inp=$('soIn'),txt=extra?'':(inp.value||'').trim().slice(0,300);if(!extra&&!txt)return;
+    /* anti-spam : un message toutes les 1,2 s, pas 3 fois le même */
+    var now=Date.now();
+    if(!extra){if(now-lastSend<1200){toastMsg('Doucement… attends une seconde.');return}
+      same=txt===lastTxt?same+1:0;if(same>=2){toastMsg('Tu as déjà envoyé ce message.');return}lastTxt=txt}
+    lastSend=now;
     var o={f:me.uid,n:name(),m:extra?('Invitation : '+({p4:'Puissance 4',tt:'Morpion',fight:'Arène',race:'Course',bomb:'Bombes'}[extra.g]||'jeu')):txt,t:window.firebase.database.ServerValue.TIMESTAMP};
     if(extra){o.g=extra.g;o.c=extra.c}
     msgsRef(cur).push(o);if(!extra)inp.value='';
@@ -2859,6 +2955,14 @@ var p4=(function(){
       return db.ref('requests/'+id+'/'+me.uid).set({n:name(),t:window.firebase.database.ServerValue.TIMESTAMP}).then(function(){out.textContent='Demande envoyée ! Elle doit l\'accepter.'});
     }).catch(function(){out.textContent='Erreur de connexion. Réessaie.'});
   }
+  function bnames(){try{return JSON.parse(localStorage.getItem('arki_blocknames'))||{}}catch(e){return {}}}
+  function block(id){
+    var n=(friends[id]&&friends[id].n)||(reqs[id]&&reqs[id].n)||'ce joueur';
+    if(!confirm('Bloquer '+n+' ? Il ne pourra plus t\'écrire, t\'inviter ni te demander en ami. Tu pourras le débloquer dans « Ajouter ».'))return;
+    try{var bn=bnames();bn[id]=n;localStorage.setItem('arki_blocknames',JSON.stringify(bn))}catch(e){}
+    var up={};up['users/'+me.uid+'/blocked/'+id]=true;up['friends/'+me.uid+'/'+id]=null;up['friends/'+id+'/'+me.uid]=null;up['requests/'+me.uid+'/'+id]=null;
+    db.ref().update(up).then(function(){toastMsg(n+' est bloqué.');if(cur===id){view='list';if(chatRef){chatRef.off();chatRef=null}}render()}).catch(function(){toastMsg('Impossible de bloquer pour le moment.')});
+  }
   function accept(id){var up={};up['friends/'+me.uid+'/'+id]={n:reqs[id].n};up['friends/'+id+'/'+me.uid]={n:name()};up['requests/'+me.uid+'/'+id]=null;return db.ref().update(up)}
   function watch(fid){
     if(watchers[fid])return;
@@ -2867,7 +2971,7 @@ var p4=(function(){
       var m=sn.val();if(!m||m.f===me.uid||!m.t||m.t<t0-3000)return;
       if(!P.hidden&&view==='chat'&&cur===fid)return;
       unread[fid]=(unread[fid]||0)+1;badge();render();
-      toastMsg('💬 '+(friends[fid]?friends[fid].n:'Ami')+' : '+(m.g?'t\'invite à jouer !':m.m.slice(0,60)));
+      toastMsg('💬 '+(friends[fid]?friends[fid].n:'Ami')+' : '+(m.g?'t\'invite à jouer !':clean(m.m).slice(0,60)));
     });
     var p=db.ref('presence/'+fid);presW[fid]=p;p.on('value',function(s){online[fid]=!!s.val();render()});
   }
@@ -2875,12 +2979,13 @@ var p4=(function(){
     if(booted)return;booted=true;db=N.db();
     db.ref('presence/'+me.uid).set(true);db.ref('presence/'+me.uid).onDisconnect().remove();
     db.ref('friends/'+me.uid).on('value',function(s){friends=s.val()||{};Object.keys(friends).forEach(watch);render()});
-    db.ref('requests/'+me.uid).on('value',function(s){reqs=s.val()||{};badge();render()});
+    db.ref('requests/'+me.uid).on('value',function(s){reqs=s.val()||{};Object.keys(reqs).forEach(function(id){if(blocked[id]){delete reqs[id];db.ref('requests/'+me.uid+'/'+id).remove()}});badge();render()});
+    db.ref('users/'+me.uid+'/blocked').on('value',function(s){blocked=s.val()||{};render()});
   }
   function stop(){
     Object.keys(watchers).forEach(function(k){try{watchers[k].off();presW[k].off()}catch(e){}});watchers={};presW={};
     try{if(chatRef)chatRef.off()}catch(e){}
-    friends={};reqs={};online={};unread={};booted=false;badge();render();
+    friends={};reqs={};blocked={};online={};unread={};booted=false;badge();render();
   }
   window.arkiAuthCbs.push(function(u){if(u){me=u;boot()}else{if(booted){try{db.ref('presence/'+me.uid).remove()}catch(e){}}stop();me=null;render()}});
   if(N&&N.user&&N.user()){me=N.user();boot()}
@@ -2894,6 +2999,8 @@ var p4=(function(){
     else if(a==='back'){view='list';if(chatRef){chatRef.off();chatRef=null}render()}
     else if(a==='rm'){if(confirm('Retirer '+friends[id].n+' de tes amis ?')){var up={};up['friends/'+me.uid+'/'+id]=null;up['friends/'+id+'/'+me.uid]=null;db.ref().update(up)}}
     else if(a==='yes')accept(id);
+    else if(a==='block')block(id);
+    else if(a==='unblock'){db.ref('users/'+me.uid+'/blocked/'+id).remove().then(function(){toastMsg('Joueur débloqué.')})}
     else if(a==='no')db.ref('requests/'+me.uid+'/'+id).remove();
     else if(a==='inv')invite(el.dataset.g);
     else if(a==='join')join(el.dataset.g,el.dataset.c);

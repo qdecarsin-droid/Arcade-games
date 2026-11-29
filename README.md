@@ -48,3 +48,12 @@ Les records sont gardés dans le `localStorage` du navigateur (clés `arki_*`). 
 - **Réseau filtré** (école, travail, contrôle parental) : le site n'a besoin que de son propre hébergement. Les polices Google sont facultatives et Firebase ne sert qu'aux comptes et au jeu en ligne (avec un délai maximum de 15 s). L'émulateur charge ses moteurs dans cet ordre : le site d'abord, puis jsDelivr, puis le CDN officiel.
 - **À chaque mise en ligne**, change `VERSION` en haut de `sw.js` : les anciens fichiers en cache sont alors remplacés partout.
 - Pour ajouter une console à l'émulateur, place son moteur (`<moteur>-legacy-wasm.data`, depuis le paquet npm `@emulatorjs/core-<moteur>@4.2.3`) et son fichier `reports/<moteur>.json` dans `emulatorjs/cores/`. Sans ça, il est simplement téléchargé depuis un CDN de secours.
+
+## Sécurité
+
+- `database.rules.json` : les règles de la base Firebase (Realtime Database). **Elles ne s'appliquent que si elles sont publiées dans la console Firebase** : projet `arkade-3d02b` → Realtime Database → onglet Règles → coller le contenu du fichier → Publier.
+  Elles ont été vérifiées sur 65 scénarios avec l'émulateur Firebase. Chacun ne lit et ne modifie que ses propres données. Les messages sont réservés aux deux amis concernés. Pas de score au nom d'un autre ni de score absurde. Un joueur bloqué ne peut plus écrire ni inviter.
+- Comptes : mot de passe de 8 caractères minimum à l'inscription (les mots trop courants sont refusés), bouton pour l'afficher, option « Rester connecté », e-mail de vérification, et « Mon compte » pour changer le mot de passe ou supprimer le compte et toutes ses données.
+- Chat : bloquer un joueur, anti-spam, filtre de gros mots, conseils de prudence.
+- Le SDK Firebase est hébergé dans `vendor/firebase/` (gstatic en secours) : aucun script de connexion n'est chargé depuis un autre serveur.
+- La clé IA d'Arki est oubliée à la fermeture du navigateur, sauf si on choisit de la mémoriser.
