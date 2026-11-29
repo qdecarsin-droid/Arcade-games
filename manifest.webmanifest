@@ -1,7 +1,7 @@
 {
   "name": "Arkade — Joue sans friction",
   "short_name": "Arkade",
-  "description": "Dix jeux rapides (Snake, Morpion, Memory, Poker, 2048, Blocs, Puissance 4, Duel, Casse-briques, Démineur) et un émulateur pour tes propres ROMs.",
+  "description": "Onze jeux rapides (Snake, Morpion, Memory, Poker, 2048, Blocs, Puissance 4, Duel, Casse-briques, Démineur, Attrape-peluches) et un émulateur pour tes propres ROMs.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

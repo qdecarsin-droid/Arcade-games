@@ -14,15 +14,16 @@ Aucune compilation : ce sont des fichiers statiques, à ouvrir ou à héberger t
 | 05 | 2048 | `#2048` |
 | 06 | Blocs | `#blocs` |
 | 07 | Puissance 4 (ordinateur, à deux, en ligne) | `#puissance4` |
-| 08 | Duel (Bombes, Arène, Course) | `#duel` |
+| 08 | Duel (Arène de combat, Bombes, Course) | `#duel` |
 | 09 | Casse-briques | `#casse-briques` |
 | 10 | Démineur | `#demineur` |
-| 11 | Émulateur (EmulatorJS) | `#emulateur` |
+| 11 | Attrape-peluches (machine à pince, 24 peluches à collectionner) | `#peluches` |
+| 12 | Émulateur (EmulatorJS) | `#emulateur` |
 
 ## Fichiers
 
 - `index.html` : la page, les styles et les jeux d'origine, avec l'assistant Arki, les comptes (Firebase), les succès et le multijoueur.
-- `js/casse-briques.js`, `js/demineur.js` : les nouveaux jeux. Chacun est autonome (styles compris) et se branche sur une section vide de `index.html`.
+- `js/casse-briques.js`, `js/demineur.js`, `js/peluches.js` : les nouveaux jeux. Chacun est autonome (styles compris) et se branche sur une section vide de `index.html`.
 - `blocs-styles.js` : les thèmes des Blocs.
 - `sw.js` : service worker. Il garde le site en cache pour jouer hors ligne ou sur une connexion lente, et il active le mode PSP (`sw.js?coi=1`) à la demande.
 - `emulatorjs/` : EmulatorJS 4.2.3 hébergé avec le site, avec les moteurs des consoles proposées. L'émulateur marche donc même sur un réseau qui bloque les CDN.
