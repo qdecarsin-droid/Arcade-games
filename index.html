@@ -442,6 +442,9 @@ section#ttt.on{color:#1d2b53;background:linear-gradient(90deg,transparent 46px,#
 section#mem.on{color:#7a2f8f;background:radial-gradient(rgba(255,255,255,.7) 3px,transparent 4px) 0 0/30px 30px,radial-gradient(circle at 15% 10%,#ffcfe4 0,transparent 50%),radial-gradient(circle at 90% 90%,#c6f3e3 0,transparent 50%),#fff1cf;border:4px solid #fff;box-shadow:0 0 0 5px #ff9ec4,0 24px 50px -24px rgba(122,47,143,.6);border-radius:34px;font-family:'Fredoka','Trebuchet MS',system-ui,sans-serif}
 #mem .score{background:#fff;color:#c2348b;border:3px solid #ff9ec4;font:600 18px 'Fredoka','Trebuchet MS',sans-serif;box-shadow:0 4px 0 #ff9ec4;letter-spacing:.02em}
 #mem .grid{gap:10px;max-width:380px}
+#mem #mInfo{color:#7a2f8f;font-weight:600}
+#mem .hud2{gap:8px}#mem .hud2 .score{margin:6px 0}
+#mem .grid[data-lv="2"]{gap:7px}#mem .grid[data-lv="2"] .cell{border-radius:16px;font-size:clamp(22px,6.4vw,38px);border-width:3px}
 #mem .cell{background:linear-gradient(150deg,#ff9ec4,#b98cff);border:4px solid #fff;border-radius:24px;box-shadow:0 6px 0 #a56be0;color:#333;font-size:clamp(30px,9vw,46px);position:relative}
 #mem .cell:not(.flip)::after{content:"✿";color:rgba(255,255,255,.75);font-size:.62em}
 #mem .cell:active{transform:translateY(3px);box-shadow:0 3px 0 #a56be0}
@@ -672,19 +675,22 @@ section#duel.on{background:radial-gradient(1.5px 1.5px at 15% 20%,#fff8,transpar
     <button data-d="l" aria-label="Gauche">◀</button><span class="mid"></span><button data-d="r" aria-label="Droite">▶</button>
     <span></span><button data-d="d" aria-label="Bas">▼</button><span></span>
   </div>
-  <div class="row"><button class="btn primary" id="sStart">Lancer la partie</button><button class="btn" id="sPause">Pause</button><button class="btn" id="sMode">Bords : mortels</button></div>
+  <div class="row"><button class="btn primary" id="sStart">Lancer la partie</button><button class="btn" id="sPause">Pause</button><button class="btn" id="sMode">Bords : mortels</button><button class="btn" id="sSndB" aria-pressed="true">🔊 Son</button></div>
 </section>
 
 <section id="ttt">
   <div class="score" id="tMsg">À toi de jouer (X)</div>
   <div class="grid" id="tGrid" style="grid-template-columns:repeat(3,1fr)"></div>
   <div class="row" id="ttOn"><button class="btn" id="ttCreate">🌐 Créer une salle</button><input id="ttCode" maxlength="5" placeholder="CODE" aria-label="Code de la salle" autocomplete="off"><button class="btn" id="ttJoin">Rejoindre</button><button class="btn" id="ttLeave" hidden>Quitter la salle</button></div>
-  <div class="row"><label class="lvl">Niveau <select id="ttLvl" aria-label="Niveau du Morpion"><option value="0">Facile</option><option value="1" selected>Normal</option><option value="2">Difficile</option></select></label><button class="btn primary" id="tReset">Nouvelle partie</button></div>
+  <div class="row"><label class="lvl">Niveau <select id="ttLvl" aria-label="Niveau du Morpion"><option value="0">Facile</option><option value="1" selected>Normal</option><option value="2">Imbattable</option><option value="3">À deux (même écran)</option></select></label><button class="btn primary" id="tReset">Nouvelle partie</button></div>
+  <div class="info" id="tScore" aria-live="polite"></div>
 </section>
 
 <section id="mem">
-  <div class="score">Coups : <span id="mMoves">0</span></div>
+  <div class="thbar" id="mLvBar" role="group" aria-label="Niveau du Memory"><button type="button" data-l="0">Facile · 6 paires</button><button type="button" data-l="1">Normal · 8 paires</button><button type="button" data-l="2">Difficile · 12 paires</button></div>
+  <div class="row hud2"><div class="score">Coups : <span id="mMoves">0</span></div><div class="score">Temps : <span id="mClock">0 s</span></div></div>
   <div class="grid" id="mGrid" style="grid-template-columns:repeat(4,1fr)"></div>
+  <p class="info" id="mInfo"></p>
   <div class="row"><button class="btn primary" id="mReset">Mélanger les cartes</button></div>
 </section>
 
@@ -693,14 +699,14 @@ section#duel.on{background:radial-gradient(1.5px 1.5px at 15% 20%,#fff8,transpar
 <section id="g48">
   <div class="row hud2"><div class="score">Score : <span id="g48s">0</span></div><div class="score">Record : <span id="g48h">0</span></div></div>
   <div class="w48"><div class="b48" id="g48b" aria-label="Plateau du 2048"><div class="grid48" id="g48l"><i class="c48"></i><i class="c48"></i><i class="c48"></i><i class="c48"></i><i class="c48"></i><i class="c48"></i><i class="c48"></i><i class="c48"></i><i class="c48"></i><i class="c48"></i><i class="c48"></i><i class="c48"></i><i class="c48"></i><i class="c48"></i><i class="c48"></i><i class="c48"></i></div></div>
-  <div class="ov48" id="g48ov" hidden><b></b><div class="row"><button class="btn primary" data-a="new">Rejouer</button><button class="btn" data-a="go">Continuer</button></div></div></div>
+  <div class="ov48" id="g48ov" hidden><b></b><div class="row"><button class="btn primary" data-a="new">Rejouer</button><button class="btn" data-a="go">Continuer</button><button class="btn" data-a="undo">↶ Annuler</button></div></div></div>
   <p class="info">Glisse sur le plateau (ou flèches du clavier / croix) pour fusionner les tuiles identiques. Vise le 2048 !</p>
   <div class="dpad">
     <span></span><button data-d="u" aria-label="Haut">▲</button><span></span>
     <button data-d="l" aria-label="Gauche">◀</button><span class="mid"></span><button data-d="r" aria-label="Droite">▶</button>
     <span></span><button data-d="d" aria-label="Bas">▼</button><span></span>
   </div>
-  <div class="row"><button class="btn primary" id="g48new">Nouvelle partie</button></div>
+  <div class="row"><button class="btn primary" id="g48new">Nouvelle partie</button><button class="btn" id="g48undo">↶ Annuler (3)</button></div>
 </section>
 
 <section id="blk">
@@ -839,7 +845,7 @@ const helper=(()=>{
     {r:/(boss|blinde|ante|passer une)/,a:"Au Poker, chaque <b>ante</b> a 3 blindes : petite, grosse et <b>boss</b>. Tu peux <b>passer</b> la petite et la grosse (+$4 et une planète, mais pas de boutique), pas le boss. Le boss a une règle spéciale : une seule main, aucune défausse, les ♣ ou les ♠ ne marquent pas, points de base divisés par 2, obligation de jouer 5 cartes, ou 2 cartes en moins. Réussis les 9 blindes pour gagner."},
     {r:/(argent|boutique|shop|acheter|vendre|\$)/,a:"Au Poker, tu gagnes de l'<b>argent</b> à chaque blinde ($3, $4 ou $5, plus $1 par main restante et des intérêts). En <b>boutique</b>, tu achètes des bonus ($5 commun, $8 rare, $12 légendaire) et des planètes ($3), tu relances les offres, ou tu vends un bonus (touche-le deux fois)."},
     {r:/(confidentialite|donnees|vie privee|rgpd|cookies)/,a:"Arkade garde seulement ton <b>pseudo</b>, ton <b>e-mail</b> et tes <b>records</b> si tu crées un compte. Tes ROMs ne quittent jamais ton appareil. Sans compte, tout reste dans ton navigateur."},
-    {r:/(difficulte|facile|difficile|trop dur|trop facile)/,a:"Le <b>Morpion</b> a 3 niveaux (menu « Niveau »), le <b>Puissance 4</b> aussi (Facile, Normal, Difficile). Le Snake accélère à chaque pomme, et tu peux activer les bords traversables avec le bouton « Bords »."},
+    {r:/(difficulte|facile|difficile|trop dur|trop facile)/,a:"Le <b>Morpion</b> a 3 niveaux (Facile, Normal, <b>Imbattable</b>) et un mode <b>à deux</b> sur le même écran (menu « Niveau »), le <b>Puissance 4</b> aussi (Facile, Normal, Difficile). Le Snake accélère à chaque pomme, et tu peux activer les bords traversables avec le bouton « Bords »."},
     {r:/(signaler|probleme avec le site|ca bug|bug du site|contact)/,a:"Si quelque chose ne marche pas, décris-moi le problème avec tes mots, ou recharge la page en fermant l'onglet Safari avant. Pour l'émulateur, le bouton « Tester ma connexion » aide à comprendre."},
     {r:/(que (sais|peux)[- ]?tu|tu (sais|peux) (faire|m.?aider)|qu.?est.?ce que tu (sais|peux))/,a:"Je peux :<br>• <b>lancer un jeu</b> : « lance le Snake », « ouvre le Memory »<br>• <b>régler la console</b> : « mets la Game Boy »<br>• <b>ouvrir le choix de ROM</b> : « choisis une ROM »<br>• activer le <b>son</b>, passer en <b>plein écran</b>, <b>tester ta connexion</b><br>• répondre à tes questions : ROMs, consoles, manette, iPad…"},
     {r:/(qui es.?tu|t.?es qui|ton nom|arki|vraie? ia|chatgpt|intelligence)/,a:"Je suis <b>Arki</b>, l'assistant d'Arkade. Je ne suis pas une vraie IA : je réponds à partir d'une liste de sujets prévus (ROMs, consoles, manette, son, jeux…). Pose-moi ça avec tes mots !"},
@@ -1168,6 +1174,9 @@ function startSnake(){
   sk.raf=requestAnimationFrame(sLoop);
 }
 function stopSnake(){snakePause()}
+document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('sSndB');if(!b)return;const ui=()=>{b.textContent=sSnd?'🔊 Son':'🔇 Muet';b.setAttribute('aria-pressed',String(sSnd))};ui();b.onclick=()=>{sSnd=!sSnd;try{localStorage.setItem('arki_snake_snd',sSnd?'1':'0')}catch(e){}ui()}});
+/* pause automatique quand on quitte l'onglet du navigateur ou l'application */
+document.addEventListener('visibilitychange',()=>{if(document.hidden){try{snakePause()}catch(e){}try{bkPause()}catch(e){}}});
 function snakePause(){if(sk.run&&!sk.over&&!sk.paused){sk.paused=true;sHud();sDraw(0)}}
 function snakeResume(){if(sk.run&&sk.paused){sk.paused=false;sk.last=0;sHud();sk.raf=requestAnimationFrame(sLoop)}}
 function sLoop(t){
@@ -1188,16 +1197,20 @@ function sTick(){
   const body=(eatF||eatB)?sk.sn:sk.sn.slice(0,-1);
   if(h.x<0||h.y<0||h.x>=N||h.y>=N||body.some(p=>p.x===h.x&&p.y===h.y)){sEnd();return}
   sk.sn.unshift(h);
-  if(eatB){sk.score+=50;sk.bonus=null}
+  if(eatB){sk.score+=50;sk.bonus=null;sSfx([880,1175,1568],.09,'triangle');if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}}
   if(eatF){
-    sk.score+=10;sk.apples++;placeFood();
+    sk.score+=10;sk.apples++;placeFood();sSfx([520+Math.min(sk.apples,30)*12],.07,'square');
     if(sk.apples%5===0&&!sk.bonus){sk.bonus=sFree();sk.bonus.ttl=48}
   }
   if(!eatF&&!eatB)sk.sn.pop();
   if(sk.bonus&&!eatB&&--sk.bonus.ttl<=0)sk.bonus=null;
   sHud();
 }
+/* sons du Snake (bouton 🔊 sous le jeu) */
+let sAC=null,sSnd=(()=>{try{return localStorage.getItem('arki_snake_snd')!=='0'}catch(e){return true}})();
+function sSfx(fs,d,type){if(!sSnd)return;try{sAC=sAC||new (window.AudioContext||window.webkitAudioContext)();fs.forEach((f,i)=>{const o=sAC.createOscillator(),g=sAC.createGain(),t=sAC.currentTime+i*d*.8;o.type=type||'square';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(sAC.destination);o.start(t);o.stop(t+d)})}catch(e){}}
 function sEnd(){
+  sSfx([330,247,165,110],.16,'sawtooth');if(navigator.vibrate)try{navigator.vibrate([60,40,90])}catch(e){}
   sk.over=true;sk.run=false;sk.overAt=performance.now();sHud();sDraw(0);
   helper.event('lose',sk.score);sHud();
 }
@@ -1305,40 +1318,104 @@ const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 let tWin=null,tNew=[];
 const win=b=>{for(const[a,c,d]of L)if(b[a]&&b[a]==b[c]&&b[a]==b[d]){tWin=[a,c,d];return b[a]}return b.every(Boolean)?'=':null};
 function tRender(){tg.innerHTML='';tb.forEach((v,i)=>{const c=document.createElement('button');c.className='cell';c.textContent=v;c.dataset.v=v;if(tNew.includes(i))c.classList.add('new');if(tWin&&tOver&&tWin.includes(i))c.classList.add('w');c.setAttribute('aria-label',v?'Case '+(i+1)+' : '+v:'Case '+(i+1)+' vide');c.onclick=()=>tPlay(i);tg.appendChild(c)})}
-function tReset(){tb=Array(9).fill('');tOver=false;tWin=null;tNew=[];tm.textContent='À toi de jouer (X)';tRender()}
-function tEnd(){const w=win(tb);if(!w)return false;tOver=true;tm.textContent=w=='='?'Égalité':w=='X'?'Tu as gagné !':'L\'ordinateur gagne';helper.event(w=='='?'draw':w=='X'?'ttwin':'ttlose');return true}
-function tPlay(i){
-  if(tOver||tb[i])return;tb[i]='X';tNew=[i];if(tEnd())return tRender();
-  const free=tb.map((v,k)=>v?null:k).filter(k=>k!==null);
-  const tryLine=p=>{for(const l of L){const v=l.map(k=>tb[k]);if(v.filter(x=>x==p).length==2&&v.includes(''))return l[v.indexOf('')]}return null};
-  const lv=+(document.getElementById('ttLvl')||{value:1}).value,P=[[.15,.2],[.4,.5],[1,1]][lv]||[.4,.5];
-  let m=null;
-  if(Math.random()<P[0])m=tryLine('O');
-  if(m===null&&Math.random()<P[1])m=tryLine('X');
-  if(m===null&&lv===2){m=[4,0,2,6,8,1,3,5,7].find(k=>!tb[k]);if(m===undefined)m=null}
-  if(m===null)m=free[Math.random()*free.length|0];
-  tb[m]='O';tNew=[i,m];tEnd();tRender();
+/* niveaux : 0 Facile, 1 Normal, 2 Imbattable, 3 À deux sur le même écran */
+let tTurn='X',tStart='X',tThink=false,tTimer=0;
+const tLv=()=>+(document.getElementById('ttLvl')||{value:1}).value;
+const tSc=(()=>{try{return JSON.parse(localStorage.getItem('arki_tt_score'))||{w:0,d:0,l:0}}catch(e){return{w:0,d:0,l:0}}})();
+function tScore(){const e=document.getElementById('tScore');if(!e)return;const two=tLv()===3;e.textContent=two?'X '+tSc.x2+' · Égalités '+tSc.d2+' · O '+tSc.o2:'Toi '+tSc.w+' · Égalités '+tSc.d+' · Ordinateur '+tSc.l}
+['x2','o2','d2'].forEach(k=>{tSc[k]=tSc[k]||0});
+function tSave(){try{localStorage.setItem('arki_tt_score',JSON.stringify(tSc))}catch(e){}}
+function tMsgTurn(){const two=tLv()===3;tm.textContent=two?'Au tour de '+tTurn:(tTurn==='X'?'À toi de jouer (X)':"L'ordinateur réfléchit…")}
+function tReset(){
+  clearTimeout(tTimer);tb=Array(9).fill('');tOver=false;tWin=null;tNew=[];tThink=false;
+  tTurn=tStart;tStart=tStart==='X'?'O':'X';   /* on alterne qui commence */
+  tMsgTurn();tRender();tScore();
+  if(tLv()!==3&&tTurn==='O')tAI();
 }
-document.getElementById('tReset').onclick=tReset;tReset();
+function tEnd(){
+  tWin=null;const w=win(tb);if(!w)return false;tOver=true;const two=tLv()===3;
+  if(two){tm.textContent=w=='='?'Égalité !':'Victoire de '+w+' !';tSc[w=='='?'d2':w=='X'?'x2':'o2']++}
+  else{tm.textContent=w=='='?'Égalité':w=='X'?'Tu as gagné ! 🎉':"L'ordinateur gagne";tSc[w=='='?'d':w=='X'?'w':'l']++;helper.event(w=='='?'draw':w=='X'?'ttwin':'ttlose')}
+  tSave();tScore();return true;
+}
+/* minimax : le coup parfait (le niveau Imbattable ne perd jamais) */
+function tBest(b,p){
+  let best=null,bs=-9;
+  const free=b.map((v,k)=>v?null:k).filter(k=>k!==null);
+  for(const k of free){b[k]=p;const sc=-tNeg(b,p==='O'?'X':'O',1);b[k]='';if(sc>bs||(sc===bs&&Math.random()<.4)){bs=sc;best=k}}
+  return best;
+}
+function tNeg(b,p,depth){
+  for(const[a,c,d]of L)if(b[a]&&b[a]==b[c]&&b[a]==b[d])return b[a]===p?10-depth:depth-10;
+  if(b.every(Boolean))return 0;
+  let bs=-99;for(let k=0;k<9;k++)if(!b[k]){b[k]=p;bs=Math.max(bs,-tNeg(b,p==='O'?'X':'O',depth+1));b[k]=''}
+  return bs;
+}
+function tAI(){
+  tThink=true;tMsgTurn();
+  tTimer=setTimeout(()=>{
+    const lv=tLv(),free=tb.map((v,k)=>v?null:k).filter(k=>k!==null);if(!free.length||tOver){tThink=false;return}
+    const smart=[.25,.7,1][lv]??.7;
+    const m=Math.random()<smart?tBest(tb.slice(),'O'):free[Math.random()*free.length|0];
+    tb[m]='O';tNew=[m];tThink=false;tTurn='X';
+    if(!tEnd())tMsgTurn();tRender();
+  },380+Math.random()*250);
+}
+function tPlay(i){
+  if(tOver||tb[i]||tThink)return;
+  const two=tLv()===3;
+  if(!two&&tTurn!=='X')return;
+  tb[i]=tTurn;tNew=[i];
+  if(tEnd())return tRender();
+  tTurn=tTurn==='X'?'O':'X';tMsgTurn();tRender();
+  if(!two)tAI();
+}
+document.getElementById('tReset').onclick=()=>{tStart='X';tReset()};
+document.getElementById('ttLvl').addEventListener('change',()=>{tStart='X';tReset()});
+tReset();
 
 // MEMORY
 const mg=document.getElementById('mGrid'),mv=document.getElementById('mMoves');
-let open=[],lock=false,moves=0;
+/* niveaux : nombre de paires et colonnes */
+const MLV=[{n:'Facile',p:6,c:4},{n:'Normal',p:8,c:4},{n:'Difficile',p:12,c:6}];
+let open=[],lock=false,moves=0,mLv=(()=>{try{return +(localStorage.getItem('arki_mem_lv')??1)}catch(e){return 1}})(),mT0=0,mTick=0,mStreak=0,mFound=0;
+window.MEMLV=mLv;
+function mBest(){try{return JSON.parse(localStorage.getItem('arki_mem_best_lv'))||{}}catch(e){return {}}}
+function mTime(){return mT0?Math.floor((Date.now()-mT0)/1000):0}
+function mInfo(t){const e=document.getElementById('mInfo');if(!e)return;const b=mBest()[mLv];e.textContent=(t?t+' ':'')+(b?'Record en '+MLV[mLv].n+' : '+b.m+' coups, '+b.t+' s.':'Pas encore de record en '+MLV[mLv].n+'.')}
+function mClock(){const e=document.getElementById('mClock');if(e)e.textContent=mTime()+' s'}
 function mReset(){
-  const sy=(window.MEMSET&&window.MEMSET.slice())||['🍓','🍋','🍇','🥝','🍒','🍑','🍍','🍉'];const d=[...sy,...sy].sort(()=>Math.random()-.5);
-  mg.innerHTML='';open=[];lock=false;moves=0;mv.textContent=0;
-  d.forEach(s=>{const c=document.createElement('button');c.className='cell';c.dataset.s=s;c.setAttribute('aria-label','Carte cachée');
+  const L=MLV[mLv]||MLV[1];window.MEMLV=mLv;
+  const all=(window.MEMSET&&window.MEMSET.slice())||['🍓','🍋','🍇','🥝','🍒','🍑','🍍','🍉','🍌','🥥','🍐','🫐'];
+  const sy=all.sort(()=>Math.random()-.5).slice(0,L.p);
+  const d=[...sy,...sy];for(let k=d.length-1;k>0;k--){const r=Math.random()*(k+1)|0;[d[k],d[r]]=[d[r],d[k]]}
+  mg.innerHTML='';mg.style.gridTemplateColumns='repeat('+L.c+',1fr)';mg.style.maxWidth=L.c>4?'480px':'';mg.dataset.lv=mLv;
+  open=[];lock=false;moves=0;mStreak=0;mFound=0;mv.textContent=0;clearInterval(mTick);mT0=0;mClock();mInfo('');
+  document.querySelectorAll('#mLvBar button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.l===mLv)));
+  d.forEach((s,k)=>{const c=document.createElement('button');c.className='cell';c.dataset.s=s;c.setAttribute('aria-label','Carte cachée '+(k+1));
     c.onclick=()=>{
       if(lock||c.classList.contains('flip'))return;
-      c.classList.add('flip');c.textContent=s;open.push(c);
+      if(!mT0){mT0=Date.now();mTick=setInterval(mClock,500)}
+      c.classList.add('flip');c.textContent=s;c.setAttribute('aria-label','Carte '+s);open.push(c);
       if(open.length==2){
         mv.textContent=++moves;
-        if(open[0].dataset.s==open[1].dataset.s){open.forEach(x=>x.classList.add('ok'));open=[];if(!mg.querySelector('.cell:not(.flip)')){mv.textContent=moves+' — gagné !';helper.event('win')}}
-        else{lock=true;setTimeout(()=>{open.forEach(x=>{x.classList.remove('flip');x.textContent=''});open=[];lock=false},800)}
+        if(open[0].dataset.s==open[1].dataset.s){
+          open.forEach(x=>x.classList.add('ok'));open=[];mFound++;mStreak++;
+          if(mStreak>=2)mInfo('Série de '+mStreak+' paires ! 🔥');
+          if(navigator.vibrate)try{navigator.vibrate(20)}catch(e){}
+          if(mFound===L.p){
+            clearInterval(mTick);const t=mTime(),b=mBest(),old=b[mLv],rec=!old||moves<old.m||(moves===old.m&&t<old.t);
+            if(rec){b[mLv]={m:moves,t:t};try{localStorage.setItem('arki_mem_best_lv',JSON.stringify(b))}catch(e){}}
+            mv.textContent=moves+' — gagné !';document.getElementById('mInfo').textContent='Bravo : '+moves+' coups en '+t+' s'+(rec?' — nouveau record ! 🏆':' (record : '+old.m+' coups, '+old.t+' s).');
+            helper.event('win');
+          }
+        }else{mStreak=0;lock=true;setTimeout(()=>{open.forEach(x=>{x.classList.remove('flip');x.textContent='';x.setAttribute('aria-label','Carte cachée')});open=[];lock=false},750)}
       }
     };mg.appendChild(c)});
 }
-document.getElementById('mReset').onclick=mReset;mReset();
+document.getElementById('mReset').onclick=mReset;
+document.getElementById('mLvBar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mLv=+b.dataset.l;try{localStorage.setItem('arki_mem_lv',mLv)}catch(e){}mReset()});
+mReset();
 
 // POKER D'ARKI
 const PKS=['♠','♥','♦','♣'],PKSN=['pique','cœur','carreau','trèfle'];
@@ -1758,10 +1835,21 @@ function g48Hud(){
   document.getElementById('g48s').textContent=g48.score;
   document.getElementById('g48h').textContent=g48Best();
 }
+/* annuler (3 fois par partie) et reprise de la partie après rechargement */
+let g48Prev=null,g48Undo=3;
+function g48Snap(){return{t:g48.tiles.map(t=>[t.r,t.c,t.v]),score:g48.score,won:g48.won,keep:g48.keep}}
+function g48Load(o){
+  document.getElementById('g48l').querySelectorAll('.t48').forEach(e=>e.remove());
+  g48={tiles:[],id:0,score:o.score,over:false,won:!!o.won,keep:!!o.keep,busy:false};
+  o.t.forEach(a=>g48Add(a[0],a[1],a[2],false));g48ov.hidden=true;g48Hud();
+}
+function g48UndoUI(){const b=document.getElementById('g48undo'),ok=!!g48Prev&&g48Undo>0;if(b){b.textContent='↶ Annuler ('+g48Undo+')';b.disabled=!ok}const o=g48ov.querySelector('[data-a=undo]');if(o)o.hidden=!ok}
+function g48Save(){try{localStorage.setItem('arki_2048_game',JSON.stringify(g48.over?null:Object.assign(g48Snap(),{u:g48Undo})))}catch(e){}}
+function g48DoUndo(){if(!g48Prev||g48Undo<=0||g48.busy)return;g48Load(g48Prev);g48Prev=null;g48Undo--;g48UndoUI();g48Save()}
 function g48New(){
   document.getElementById('g48l').querySelectorAll('.t48').forEach(e=>e.remove());
   g48={tiles:[],id:0,score:0,over:false,won:false,keep:false,busy:false};
-  g48ov.hidden=true;g48Spawn();g48Spawn();g48Hud();
+  g48ov.hidden=true;g48Spawn();g48Spawn();g48Hud();g48Prev=null;g48Undo=3;g48UndoUI();g48Save();
 }
 function g48CanMove(){
   const m={};g48.tiles.forEach(t=>m[t.r*4+t.c]=t.v);
@@ -1776,6 +1864,7 @@ function g48CanMove(){
 function g48Move(d){
   if(g48.busy||g48.over)return false;
   if(g48.won&&!g48.keep&&!g48ov.hidden)return false;
+  var g48PrevPending=g48Snap();
   const horiz=d==='l'||d==='r',rev=d==='r'||d==='d';
   let moved=false,gain=0;const merges=[];
   for(let i=0;i<4;i++){
@@ -1795,6 +1884,7 @@ function g48Move(d){
   }
   if(!moved)return false;
   g48.busy=true;g48.tiles.forEach(g48Style);
+  g48Prev=g48PrevPending;
   g48.score+=gain;
   setTimeout(()=>{
     merges.forEach(t=>{
@@ -1806,16 +1896,19 @@ function g48Move(d){
     g48.tiles.forEach(t=>{t.merged=false;t.into=null});
     g48Spawn();
     if(g48.score>g48Best()){try{localStorage.setItem(G48K,String(g48.score))}catch(e){}}
-    g48Hud();g48.busy=false;
+    g48Hud();g48.busy=false;g48UndoUI();
+    if(navigator.vibrate&&merges.length)try{navigator.vibrate(merges.some(t=>t.into&&t.into.v>=128)?25:8)}catch(e){}
     if(g48.won&&!g48.keep){g48ov.hidden=false;g48ov.querySelector('b').textContent='2048 ! Bravo 🎉';g48ov.querySelector('[data-a=go]').hidden=false;helper.event('g48',{win:true,score:g48.score});}
     else if(!g48CanMove()){g48.over=true;g48ov.hidden=false;g48ov.querySelector('b').textContent='Plus de coup possible';g48ov.querySelector('[data-a=go]').hidden=true;helper.event('g48',{win:false,score:g48.score,best:g48Best()})}
+    g48Save();
   },125);
   return true;
 }
 g48ov.addEventListener('click',e=>{
   const a=e.target.dataset.a;
   if(a==='new')g48New();
-  else if(a==='go'){g48.keep=true;g48ov.hidden=true}
+  else if(a==='go'){g48.keep=true;g48ov.hidden=true;g48Save()}
+  else if(a==='undo'){if(g48Prev&&g48Undo>0){g48.over=false;g48DoUndo()}}
 });
 (function(){
   let sx=0,sy=0,act=false;
@@ -1829,13 +1922,16 @@ g48ov.addEventListener('click',e=>{
   g48b.addEventListener('pointercancel',()=>{act=false});
   document.querySelectorAll('#g48 .dpad button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();g48Move(b.dataset.d)}));
   document.getElementById('g48new').onclick=g48New;
+  document.getElementById('g48undo').onclick=g48DoUndo;
   addEventListener('keydown',e=>{
     if(!document.getElementById('g48').classList.contains('on')||e.target.tagName==='INPUT')return;
     const m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];
     if(m){e.preventDefault();g48Move(m)}
+    else if((e.key==='z'||e.key==='u'||e.key==='Backspace')&&!e.repeat){e.preventDefault();g48DoUndo()}
   });
 })();
-g48New();
+(function(){let o=null;try{o=JSON.parse(localStorage.getItem('arki_2048_game'))}catch(e){}
+  if(o&&o.t&&o.t.length){g48Load(o);g48Undo=o.u??3;g48UndoUI();if(!g48CanMove()){g48New()}}else g48New()})();
 
 // BLOCS (jeu de blocs qui tombent)
 const BKW=10,BKH=20,BKS=24,BKK='arki_blocs_best';
@@ -2396,7 +2492,7 @@ document.getElementById('fs').onclick=()=>{const g=document.getElementById('stag
     ['bk1000','🧱','Maçon','Blocs : 1000 points'],['bk10','📏','Nettoyeur','Blocs : 10 lignes en une partie'],
     ['pk4','🃏','Joueur de cartes','Poker : atteindre la manche 4'],['pkwin','👑','Roi du poker','Gagner au Poker'],
     ['ttwin','❌','Plus malin','Battre l\'ordinateur au Morpion'],['memwin','🍓','Bonne mémoire','Finir un Memory'],
-    ['mem12','🐘','Mémoire de fer','Memory en 12 coups ou moins'],['rom','🎮','Premier jeu','Lancer une ROM'],
+    ['mem12','🐘','Mémoire de fer','Memory Normal en 12 coups ou moins'],['rom','🎮','Premier jeu','Lancer une ROM'],
     ['p4win','🔴','Quatre à la suite','Gagner au Puissance 4'],['all6','🌟','Touche-à-tout','Ouvrir les 11 jeux'],
     ['brk5k','🧱','Démolisseur','Casse-briques : 5000 points'],['brklv3','🚀','Inarrêtable','Casse-briques : atteindre le niveau 3'],
     ['clw1','🧸','Première peluche','Attraper une peluche'],['clwleg','🌈','Coup de chance','Attraper une peluche légendaire'],['clwlv5','🎰','As de la pince','Attrape-peluches : niveau 5'],['clwall','📖','Album complet','Avoir les 24 peluches'],
@@ -2444,7 +2540,7 @@ document.getElementById('fs').onclick=()=>{const g=document.getElementById('stag
       else if(k==='ttwin'){LS.set('arki_tt_wins',LS.get('arki_tt_wins',0)+1);unlock('ttwin')}
       else if(k==='win'){
         unlock('memwin');var m=parseInt(document.getElementById('mMoves').textContent,10);
-        if(m){if(m<=12)unlock('mem12');var b=LS.get('arki_mem_best',0);if(!b||m<b)LS.set('arki_mem_best',m)}
+        if(m&&(window.MEMLV==null||window.MEMLV>=1)){if(m<=12)unlock('mem12');if(window.MEMLV==null||window.MEMLV===1){var b=LS.get('arki_mem_best',0);if(!b||m<b)LS.set('arki_mem_best',m)}}
       }
     }catch(e){}
     var r=ev0.apply(helper,arguments);setTimeout(render,300);return r;
@@ -2800,7 +2896,7 @@ var p4=(function(){
   }
   themes('snake','st',[['green','Terminal'],['amber','Ambre'],['ice','Glace'],['pink','Rose'],['mono','Noir & blanc']]);
   themes('g48','gt',[['aurora','Aurore'],['sun','Soleil'],['violet','Violet'],['rose','Rose'],['mono','Noir & blanc']]);
-  var MEM={fruits:['🍓','🍋','🍇','🥝','🍒','🍑','🍍','🍉'],animals:['🐱','🐶','🦊','🐼','🐸','🦁','🐙','🦄'],space:['🚀','🌙','⭐','🪐','☄️','👽','🛸','🌍'],games:['🎮','🎲','🧩','🎯','🕹️','♟️','🃏','🏆']};
+  var MEM={fruits:['🍓','🍋','🍇','🥝','🍒','🍑','🍍','🍉','🍌','🥥','🍐','🫐'],animals:['🐱','🐶','🦊','🐼','🐸','🦁','🐙','🦄','🐧','🐨','🐯','🐰'],space:['🚀','🌙','⭐','🪐','☄️','👽','🛸','🌍','🌞','🔭','🌌','👨‍🚀'],games:['🎮','🎲','🧩','🎯','🕹️','♟️','🃏','🏆','🎳','🏓','🎰','🪀']};
   themes('mem','mt',[['fruits','🍓 Bonbon'],['mint','🐱 Menthe'],['sky','🚀 Ciel'],['lemon','🎮 Citron']],function(id,user){
     var sets={fruits:'fruits',mint:'animals',sky:'space',lemon:'games'};
     window.MEMSET=MEM[sets[id]];if(user&&typeof mReset==='function')mReset();

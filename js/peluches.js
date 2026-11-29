@@ -27,7 +27,20 @@
 
   var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
   var D=Object.assign({coins:MAXC,last:Date.now(),score:0,col:{},tries:0,wins:0,fails:0,sinceLeg:0,daily:'',combo:0,bestCombo:0},LS.get('arki_claw',{}));
-  function save(){LS.set('arki_claw',D)}
+  /* sauvegarde sur l'appareil, et dans le compte si on est connecté */
+  var syncT=0;
+  function save(){LS.set('arki_claw',D);clearTimeout(syncT);syncT=setTimeout(push,1500)}
+  function net(){var N=window.arkiNet;return N&&N.user&&N.user()&&N.db&&N.db()?N:null}
+  function push(){var N=net();if(!N)return;try{N.db().ref('users/'+N.user().uid+'/claw').set({score:D.score,col:D.col,wins:D.wins,tries:D.tries,bestCombo:D.bestCombo,sinceLeg:D.sinceLeg,t:Date.now()}).catch(function(){})}catch(e){}}
+  function pull(){var N=net();if(!N)return;
+    N.db().ref('users/'+N.user().uid+'/claw').once('value').then(function(sn){
+      var r=sn.val()||{};
+      D.score=Math.max(D.score,+r.score||0);D.wins=Math.max(D.wins,+r.wins||0);D.tries=Math.max(D.tries,+r.tries||0);D.bestCombo=Math.max(D.bestCombo,+r.bestCombo||0);
+      Object.keys(r.col||{}).forEach(function(k){D.col[k]=Math.max(D.col[k]||0,+r.col[k]||0)});
+      LS.set('arki_claw',D);push();if(typeof hud==='function')hud();var A=document.getElementById('clAlb');if(A&&!A.hidden)album();
+    }).catch(function(){});
+  }
+  (window.arkiAuthCbs=window.arkiAuthCbs||[]).push(function(u){if(u)setTimeout(pull,500)});
   function level(){var l=0;while(l<LVL.length-1&&D.score>=LVL[l+1])l++;return l}
 
   /* ---------- styles ---------- */
@@ -356,5 +369,6 @@
   document.addEventListener('keyup',function(e){if(e.key==='ArrowLeft'||e.key==='q'||e.key==='a')keys.l=0;if(e.key==='ArrowRight'||e.key==='d')keys.r=0});
 
   regen();resetClaw();fill();hud();draw();raf=requestAnimationFrame(loop);
+  if(net())pull();
   window.arkiClaw={play:play,state:function(){return{state:state,coins:D.coins,score:D.score,level:level()+1,owned:Object.keys(D.col).length}},_D:D,_toys:function(){return toys},_claw:function(){return claw}};
 })();
