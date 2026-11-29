@@ -10,6 +10,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Arkade">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="Dix jeux rapides gratuits dans ton navigateur (Snake, Morpion, Memory, Poker, 2048, Blocs, Puissance 4, Duel, Casse-briques, Démineur), en solo, à deux ou en ligne, et un émulateur pour tes propres ROMs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arkade — Joue sans friction">
+<meta property="og:description" content="Dix jeux rapides gratuits dans ton navigateur (Snake, Morpion, Memory, Poker, 2048, Blocs, Puissance 4, Duel, Casse-briques, Démineur), en solo, à deux ou en ligne, et un émulateur pour tes propres ROMs.">
+<meta property="og:image" content="icons/icon-512.png">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox=%220%200%20100%20100%22%20xmlns=%22http://www.w3.org/2000/svg%22%20aria-hidden=%22true%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22hd%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23ffffff%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23d9d3ff%22/%3E%3C/linearGradient%3E%3Cfilter%20id=%22gl%22%20x=%22-50%25%22%20y=%22-50%25%22%20width=%22200%25%22%20height=%22200%25%22%3E%3CfeGaussianBlur%20stdDeviation=%222.2%22/%3E%3C/filter%3E%3C/defs%3E%3Crect%20width=%22100%22%20height=%22100%22%20rx=%2224%22%20fill=%22%235b3cff%22/%3E%3Cg%20fill=%22%23e4dfff%22%20stroke=%22%23b3a8ff%22%20stroke-width=%221.6%22%3E%3Crect%20x=%2235%22%20y=%2274%22%20width=%2211%22%20height=%2214%22%20rx=%225%22/%3E%3Crect%20x=%2254%22%20y=%2274%22%20width=%2211%22%20height=%2214%22%20rx=%225%22/%3E%3Crect%20x=%2227%22%20y=%2285%22%20width=%2223%22%20height=%2210%22%20rx=%225%22/%3E%3Crect%20x=%2250%22%20y=%2285%22%20width=%2223%22%20height=%2210%22%20rx=%225%22/%3E%3C/g%3E%3Crect%20x=%2216%22%20y=%2224%22%20width=%2268%22%20height=%2255%22%20rx=%2224%22%20fill=%22url%28%23hd%29%22%20stroke=%22%23bdb3ff%22%20stroke-width=%221.6%22/%3E%3Cpath%20d=%22M14%2046%20C14%2012%2086%2012%2086%2046%22%20fill=%22none%22%20stroke=%22%23d9d3ff%22%20stroke-width=%226%22%20stroke-linecap=%22round%22/%3E%3Crect%20x=%228%22%20y=%2238%22%20width=%2212%22%20height=%2222%22%20rx=%226%22%20fill=%22%23d9d3ff%22/%3E%3Crect%20x=%2280%22%20y=%2238%22%20width=%2212%22%20height=%2222%22%20rx=%226%22%20fill=%22%23d9d3ff%22/%3E%3Crect%20x=%2223%22%20y=%2233%22%20width=%2254%22%20height=%2240%22%20rx=%2217%22%20fill=%22%230e0b2e%22/%3E%3Cpath%20d=%22M30%2042%20C32%2037%2038%2035%2045%2035%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-opacity=%22.22%22%20stroke-width=%222.4%22%20stroke-linecap=%22round%22/%3E%3Cg%3E%3Cg%20filter=%22url%28%23gl%29%22%20opacity=%22.85%22%3E%3Crect%20x=%2235%22%20y=%2246%22%20width=%2211%22%20height=%2215%22%20rx=%225.5%22%20fill=%22%233be8ff%22/%3E%3Crect%20x=%2254%22%20y=%2246%22%20width=%2211%22%20height=%2215%22%20rx=%225.5%22%20fill=%22%233be8ff%22/%3E%3C/g%3E%3Crect%20x=%2235%22%20y=%2246%22%20width=%2211%22%20height=%2215%22%20rx=%225.5%22%20fill=%22%236af2ff%22/%3E%3Crect%20x=%2254%22%20y=%2246%22%20width=%2211%22%20height=%2215%22%20rx=%225.5%22%20fill=%22%236af2ff%22/%3E%3C/g%3E%3C/svg%3E">
 <script>window.ARKI_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);window.coi={shouldRegister:()=>{if(window.ARKI_IOS)return false;try{return localStorage.getItem("arki_psp")==="1"}catch(e){return false}},shouldDeregister:()=>{if(window.ARKI_IOS)return true;try{return localStorage.getItem("arki_psp")!=="1"}catch(e){return false}}};</script>
 <script src="coi-serviceworker.js"></script>
@@ -149,6 +156,7 @@ footer b{color:#fff;letter-spacing:.02em}
 @keyframes talk{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-3deg)}}
 #hBot.sad .eye{transform:scaleY(.55)}
 #hBot.happy .eye{transform:scaleY(.6) translateY(-1px);animation:none}
+#hBot{position:relative}#hBot.unread::after{content:'';position:absolute;top:6%;right:8%;width:16px;height:16px;border-radius:50%;background:#ff3d6e;border:3px solid #0d0c08;animation:none}
 #hBot:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 #hBubble{position:relative;margin-bottom:14px;max-width:260px;background:#fff;color:#0d0c08;border-radius:18px 18px 18px 4px;padding:12px 34px 12px 14px;font-size:14px;line-height:1.4;font-weight:500;box-shadow:0 14px 34px -12px rgba(0,0,0,.7);transform-origin:left bottom;transition:transform .18s,opacity .18s}
 #hBubble[hidden]{display:none}
@@ -605,7 +613,7 @@ section#duel.on{background:radial-gradient(1.5px 1.5px at 15% 20%,#fff8,transpar
     <div class="hero-l">
       <div class="brand"><svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="hd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d3ff"/></linearGradient><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter></defs><g fill="#e4dfff" stroke="#b3a8ff" stroke-width="1.6"><rect x="35" y="74" width="11" height="14" rx="5"/><rect x="54" y="74" width="11" height="14" rx="5"/><rect x="27" y="85" width="23" height="10" rx="5"/><rect x="50" y="85" width="23" height="10" rx="5"/></g><rect x="16" y="24" width="68" height="55" rx="24" fill="url(#hd)" stroke="#bdb3ff" stroke-width="1.6"/><path d="M14 46 C14 12 86 12 86 46" fill="none" stroke="#5b3cff" stroke-width="6" stroke-linecap="round"/><rect x="8" y="38" width="12" height="22" rx="6" fill="#5b3cff"/><rect x="80" y="38" width="12" height="22" rx="6" fill="#5b3cff"/><rect x="23" y="33" width="54" height="40" rx="17" fill="#0e0b2e"/><path d="M30 42 C32 37 38 35 45 35" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2.4" stroke-linecap="round"/><g class="eye"><g filter="url(#gl)" opacity=".85"><rect x="35" y="46" width="11" height="15" rx="5.5" fill="#3be8ff"/><rect x="54" y="46" width="11" height="15" rx="5.5" fill="#3be8ff"/></g><rect x="35" y="46" width="11" height="15" rx="5.5" fill="#6af2ff"/><rect x="54" y="46" width="11" height="15" rx="5.5" fill="#6af2ff"/></g></svg><span class="wm">Arkade<sup>©</sup></span></div>
       <h1>Joue<br>sans friction ©</h1>
-      <p class="lead">Sept jeux rapides et un émulateur pour tes propres ROMs. Rien d'autre.</p>
+      <p class="lead">Dix jeux rapides et un émulateur pour tes propres ROMs. Rien d'autre.</p>
       <a class="pill" href="#tabs">Jouer ↓</a>
     </div>
     <div class="hero-r"><svg class="stripes" viewBox="0 0 308 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="308" height="200" fill="#7b6cff"/><rect x="3" y="0" width="7" height="200" fill="#4a2bff"/><rect x="17" y="0" width="7" height="200" fill="#4a2bff"/><rect x="31" y="0" width="7" height="200" fill="#4a2bff"/><rect x="45" y="0" width="7" height="200" fill="#4a2bff"/><rect x="59" y="0" width="7" height="200" fill="#4a2bff"/><rect x="73" y="0" width="7" height="200" fill="#4a2bff"/><rect x="87" y="0" width="7" height="200" fill="#4a2bff"/><rect x="101" y="0" width="7" height="200" fill="#4a2bff"/><rect x="115" y="0" width="7" height="200" fill="#4a2bff"/><rect x="129" y="0" width="7" height="200" fill="#4a2bff"/><rect x="143" y="0" width="7" height="200" fill="#4a2bff"/><rect x="157" y="0" width="7" height="200" fill="#4a2bff"/><rect x="171" y="0" width="7" height="200" fill="#4a2bff"/><rect x="185" y="0" width="7" height="200" fill="#4a2bff"/><rect x="199" y="0" width="7" height="200" fill="#4a2bff"/><rect x="213" y="0" width="7" height="200" fill="#4a2bff"/><rect x="227" y="0" width="7" height="200" fill="#4a2bff"/><rect x="241" y="0" width="7" height="200" fill="#4a2bff"/><rect x="255" y="0" width="7" height="200" fill="#4a2bff"/><rect x="269" y="0" width="7" height="200" fill="#4a2bff"/><rect x="283" y="0" width="7" height="200" fill="#4a2bff"/><rect x="297" y="0" width="7" height="200" fill="#4a2bff"/><ellipse cx="76.5" cy="100" rx="5.5" ry="60" fill="#2a12e8"/><ellipse cx="118.5" cy="80" rx="5.5" ry="78" fill="#2a12e8"/><ellipse cx="160.5" cy="110" rx="5.5" ry="70" fill="#2a12e8"/><ellipse cx="202.5" cy="90" rx="5.5" ry="56" fill="#2a12e8"/><ellipse cx="244.5" cy="105" rx="5.5" ry="66" fill="#2a12e8"/></svg></div>
@@ -621,7 +629,9 @@ section#duel.on{background:radial-gradient(1.5px 1.5px at 15% 20%,#fff8,transpar
   <button role="tab" data-t="blk" aria-selected="false">06 Blocs</button>
   <button role="tab" data-t="p4" aria-selected="false">07 Puissance 4</button>
   <button role="tab" data-t="duel" aria-selected="false">08 Duel</button>
-  <button role="tab" data-t="emu" aria-selected="false">09 Émulateur</button>
+  <button role="tab" data-t="brk" aria-selected="false">09 Casse-briques</button>
+  <button role="tab" data-t="mine" aria-selected="false">10 Démineur</button>
+  <button role="tab" data-t="emu" aria-selected="false">11 Émulateur</button>
 </nav>
 <main>
 
@@ -687,6 +697,10 @@ section#duel.on{background:radial-gradient(1.5px 1.5px at 15% 20%,#fff8,transpar
 
 <section id="duel"><div id="duRoot"></div></section>
 
+<section id="brk"><div id="brkRoot"></div></section>
+
+<section id="mine"><div id="mnRoot"></div></section>
+
 <section id="emu">
   <div class="row">
     <select id="sys" aria-label="Console">
@@ -747,8 +761,8 @@ section#duel.on{background:radial-gradient(1.5px 1.5px at 15% 20%,#fff8,transpar
 
 <!-- Assistant : la mascotte en mode helper -->
 <div id="helper">
-  <button id="hBot" type="button" aria-label="Assistant Arkade : afficher ou masquer l'aide" aria-expanded="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="hd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d3ff"/></linearGradient><filter id="gl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter></defs><g fill="#e4dfff" stroke="#b3a8ff" stroke-width="1.6"><rect x="35" y="74" width="11" height="14" rx="5"/><rect x="54" y="74" width="11" height="14" rx="5"/><rect x="27" y="85" width="23" height="10" rx="5"/><rect x="50" y="85" width="23" height="10" rx="5"/></g><rect x="16" y="24" width="68" height="55" rx="24" fill="url(#hd2)" stroke="#bdb3ff" stroke-width="1.6"/><path d="M14 46 C14 12 86 12 86 46" fill="none" stroke="#8b7bff" stroke-width="6" stroke-linecap="round"/><rect x="8" y="38" width="12" height="22" rx="6" fill="#8b7bff"/><rect x="80" y="38" width="12" height="22" rx="6" fill="#8b7bff"/><rect x="23" y="33" width="54" height="40" rx="17" fill="#0e0b2e"/><path d="M30 42 C32 37 38 35 45 35" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2.4" stroke-linecap="round"/><g class="eye"><g filter="url(#gl2)" opacity=".85"><rect x="35" y="46" width="11" height="15" rx="5.5" fill="#3be8ff"/><rect x="54" y="46" width="11" height="15" rx="5.5" fill="#3be8ff"/></g><rect x="35" y="46" width="11" height="15" rx="5.5" fill="#6af2ff"/><rect x="54" y="46" width="11" height="15" rx="5.5" fill="#6af2ff"/></g></svg></button>
-  <div id="hBubble" role="dialog" aria-label="Assistant Arki"><div class="hHead"><b>Arki</b><span>assistant Arkade</span><button id="hGear" type="button" aria-label="Réglages de l'IA" title="Brancher une vraie IA">⚙</button><button id="hClose" type="button" aria-label="Fermer le chat">×</button></div><div id="hSet" hidden><p id="hSetTxt"></p><input id="hKey" type="password" placeholder="sk-ant-…" aria-label="Clé API Anthropic" autocomplete="off" spellcheck="false"><div class="hrow"><button type="button" id="hSave">Activer l'IA</button><button type="button" id="hDel">Retirer la clé</button></div></div><div id="hLog" role="log" aria-live="polite"></div><div id="hChips"></div><form id="hForm" autocomplete="off"><input id="hInput" type="text" placeholder="Pose ta question…" aria-label="Ta question" maxlength="200"><button type="submit" class="hsend" aria-label="Envoyer">➤</button></form></div>
+  <button id="hBot" type="button" aria-label="Assistant Arkade : afficher ou masquer l'aide" aria-expanded="false"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="hd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d3ff"/></linearGradient><filter id="gl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter></defs><g fill="#e4dfff" stroke="#b3a8ff" stroke-width="1.6"><rect x="35" y="74" width="11" height="14" rx="5"/><rect x="54" y="74" width="11" height="14" rx="5"/><rect x="27" y="85" width="23" height="10" rx="5"/><rect x="50" y="85" width="23" height="10" rx="5"/></g><rect x="16" y="24" width="68" height="55" rx="24" fill="url(#hd2)" stroke="#bdb3ff" stroke-width="1.6"/><path d="M14 46 C14 12 86 12 86 46" fill="none" stroke="#8b7bff" stroke-width="6" stroke-linecap="round"/><rect x="8" y="38" width="12" height="22" rx="6" fill="#8b7bff"/><rect x="80" y="38" width="12" height="22" rx="6" fill="#8b7bff"/><rect x="23" y="33" width="54" height="40" rx="17" fill="#0e0b2e"/><path d="M30 42 C32 37 38 35 45 35" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2.4" stroke-linecap="round"/><g class="eye"><g filter="url(#gl2)" opacity=".85"><rect x="35" y="46" width="11" height="15" rx="5.5" fill="#3be8ff"/><rect x="54" y="46" width="11" height="15" rx="5.5" fill="#3be8ff"/></g><rect x="35" y="46" width="11" height="15" rx="5.5" fill="#6af2ff"/><rect x="54" y="46" width="11" height="15" rx="5.5" fill="#6af2ff"/></g></svg></button>
+  <div id="hBubble" role="dialog" aria-label="Assistant Arki" hidden><div class="hHead"><b>Arki</b><span>assistant Arkade</span><button id="hGear" type="button" aria-label="Réglages de l'IA" title="Brancher une vraie IA">⚙</button><button id="hClose" type="button" aria-label="Fermer le chat">×</button></div><div id="hSet" hidden><p id="hSetTxt"></p><input id="hKey" type="password" placeholder="sk-ant-…" aria-label="Clé API Anthropic" autocomplete="off" spellcheck="false"><div class="hrow"><button type="button" id="hSave">Activer l'IA</button><button type="button" id="hDel">Retirer la clé</button></div></div><div id="hLog" role="log" aria-live="polite"></div><div id="hChips"></div><form id="hForm" autocomplete="off"><input id="hInput" type="text" placeholder="Pose ta question…" aria-label="Ta question" maxlength="200"><button type="submit" class="hsend" aria-label="Envoyer">➤</button></form></div>
 </div>
 
 <script>
@@ -765,19 +779,30 @@ tabs.forEach(b=>b.onclick=()=>{
   helper.tab(b.dataset.t);
 });
 document.body.dataset.g='snake';
+/* liens directs : …/#2048, …/#demineur ouvrent le bon jeu, et l'adresse suit l'onglet choisi */
+(function(){
+  const H={snake:'snake',morpion:'ttt',memory:'mem',poker:'pk','2048':'g48',blocs:'blk','puissance4':'p4',duel:'duel','casse-briques':'brk',demineur:'mine',emulateur:'emu'};
+  const R={};Object.keys(H).forEach(k=>R[H[k]]=k);
+  tabs.forEach(b=>b.addEventListener('click',()=>{try{history.replaceState(null,'','#'+R[b.dataset.t])}catch(e){}}));
+  function fromHash(){const t=H[decodeURIComponent(location.hash.slice(1)).toLowerCase()];const b=t&&document.querySelector('#tabs [data-t="'+t+'"]');if(b&&b.getAttribute('aria-selected')!=='true'){b.click();setTimeout(()=>b.scrollIntoView({block:'start'}),50)}}
+  window.addEventListener('hashchange',fromHash);
+  window.addEventListener('load',fromHash);
+})();
 
 // ASSISTANT
 const helper=(()=>{
   const bot=document.getElementById('hBot'),panel=document.getElementById('hBubble'),log=document.getElementById('hLog'),chips=document.getElementById('hChips'),form=document.getElementById('hForm'),inp=document.getElementById('hInput');
   const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const KB=[
+    {r:/(casse.?briques?|breakout|raquette|arkanoid)/,a:"<b>Casse-briques</b> (onglet 09) : bouge la raquette en glissant le doigt, avec la souris ou les flèches, et touche le plateau (ou Espace) pour lancer la balle. Casse toutes les briques pour passer au niveau suivant. Attrape les bonus qui tombent : <b>raquette large</b>, <b>multi-balle</b>, <b>balle lente</b>, <b>vie en plus</b>. Tu as 3 vies, et ton record est gardé."},
+    {r:/(demineur|mines?\b|drapeau|minesweeper)/,a:"<b>Démineur</b> (onglet 10) : touche une case pour la révéler. Le chiffre indique combien de mines la touchent. Pose un <b>drapeau</b> par appui long, clic droit, ou avec le bouton 🚩. Toucher un chiffre déjà entouré de ses drapeaux révèle les cases voisines. Le premier coup n'est jamais une mine. 3 niveaux, ton meilleur temps est gardé."},
     {r:/(arene|smash|combat|bagarre|course|voiture|duel|bomberman|jeux? d action)/,a:"<b>Duel</b> (onglet 08) : trois jeux d'action. <b>Bombes</b> : pose des bombes, fais sauter les caisses, ramasse des bonus et sois le dernier en vie (contre 3 ordinateurs, à deux ou en ligne ; ◀ ▲ ▼ ▶ pour bouger, 💣 pour poser). <b>Arène</b> : un combat façon plateforme, frappe ton adversaire pour le faire voler et éjecte-le de l'écran (3 vies). <b>Course</b> : 3 tours de piste contre un adversaire. Tu joues contre l'<b>ordinateur</b>, <b>à deux sur le même écran</b>, ou <b>en ligne</b> avec un code de salle (compte requis). Chaque personnage a une attaque spéciale ✦ (Nova : rayon, Brute : séisme, Flash : charge, Mochi : tourbillon), 3 arènes (Île nocturne, Volcan, Ciel d'or), 3 pistes (Classique, Large, Technique) et 3 niveaux d'ordinateur. Commandes tactiles à l'écran, ou clavier (A/D/W/Espace, E pour le spécial ; flèches, Entrée, flèche bas pour le joueur 2)."},
     {r:/(wifi|wi fi|reseau|4g|5g|ecole|bloque|filtre|vpn|certaine connexion|selon la connexion|marche pas chez)/,a:"Si le site ne marche pas sur certains réseaux (école, travail, Wi-Fi public, contrôle parental, VPN), c'est que le réseau <b>bloque</b> certains services (hébergement, comptes, émulateur…). Touche <b>« Problème de connexion ? »</b> tout en bas de la page : le test te dit ce qui est bloqué. Astuce : passe en 4G/5G ou change de Wi-Fi.",act:'net'},
     {r:/(ami|amis|tchat|chat|message|inviter|invitation|demande d ami)/,a:"<b>Amis</b> : touche le bouton 💬 (en bas à droite). Dans « Ajouter », écris le pseudo de ton ami ; il reçoit une demande à accepter dans « Demandes ». Ensuite, ouvre le <b>Chat</b> avec lui pour discuter, et utilise « Inviter : Puissance 4 / Morpion » : il reçoit un bouton « Rejoindre la partie ». Un point vert indique qui est en ligne. Il faut un compte."},
     {r:/(compte|inscri|connexion|connect|mot de passe|pseudo|e-?mail|deconnex|se logger|login)/,a:"<b>Compte</b> : touche « Connexion / Inscription » dans le cadre « Tes records » (en haut de la page). Il faut un pseudo (3 à 16 lettres, chiffres ou _), un e-mail et un mot de passe de 6 caractères minimum. Ton compte sauvegarde tes records et tes succès en ligne, et te suit d'un appareil à l'autre. Mot de passe oublié ? Écris ton e-mail dans la fenêtre puis touche « Mot de passe oublié ? »."},
     {r:/(classement|meilleurs? scores?|top 10|leaderboard)/,a:"Le <b>Classement</b> est dans le cadre « Tes records » : choisis le Snake, le 2048 ou les Blocs pour voir le top 10. Pour y apparaître, connecte-toi à un compte et améliore ton record."},
     {r:/(en ligne|multijoueur|multi|avec un ami|code de salle|salle|jouer a deux|a deux)/,a:"<b>Jeux à deux</b> : le <b>Puissance 4</b> (onglet 07) se joue à deux sur le même écran ou <b>en ligne</b> ; le <b>Morpion</b> (onglet 02) aussi se joue en ligne. En ligne : un joueur touche « Créer une salle » et donne le code à 5 lettres à son ami, qui le tape et touche « Rejoindre ». Un compte est nécessaire. L'émulateur, lui, ne se joue pas en ligne."},
-    {r:/(succes|badge|trophee|achievement|debloquer)/,a:"Il y a <b>14 succès</b> (menu « Succès » dans « Tes records »), par exemple 100 points au Snake, la tuile 2048, 1000 points aux Blocs, gagner au Poker ou au Puissance 4. Un message apparaît quand tu en débloques un."},
+    {r:/(succes|badge|trophee|achievement|debloquer)/,a:"Il y a <b>19 succès</b> (menu « Succès » dans « Tes records »), par exemple 100 points au Snake, la tuile 2048, 1000 points aux Blocs, gagner au Poker ou au Puissance 4. Un message apparaît quand tu en débloques un."},
     {r:/(style|theme|couleur|apparence|skin|personnalis)/,a:"Tu peux changer le <b>style</b> de plusieurs jeux avec les boutons en haut de leur cadre : <b>Blocs</b> (Néon, Classique, Game Boy, Bonbons, Verre), <b>Snake</b> (Terminal, Ambre, Glace, Rose, Noir et blanc), <b>2048</b> (Aurore, Soleil, Violet, Rose, Noir et blanc) et <b>Memory</b> (Bonbon, Menthe, Ciel, Citron, avec des symboles différents). Ton choix est gardé."},
     {r:/(planete|niveau des mains|mercure|jupiter|saturne|uranus|neptune|pluton)/,a:"Au Poker, les <b>planètes</b> (boutique, $3) font monter une combinaison de <b>niveau</b> : plus de points et de multiplicateur. Mercure = paire, Uranus = double paire, Vénus = brelan, Saturne = suite, Jupiter = couleur, Terre = full, Mars = carré, Neptune = quinte flush, Pluton = carte haute. Le menu « Niveaux des mains » montre où tu en es."},
     {r:/(boss|blinde|ante|passer une)/,a:"Au Poker, chaque <b>ante</b> a 3 blindes : petite, grosse et <b>boss</b>. Tu peux <b>passer</b> la petite et la grosse (+$4 et une planète, mais pas de boutique), pas le boss. Le boss a une règle spéciale : une seule main, aucune défausse, les ♣ ou les ♠ ne marquent pas, points de base divisés par 2, obligation de jouer 5 cartes, ou 2 cartes en moins. Réussis les 9 blindes pour gagner."},
@@ -809,19 +834,20 @@ const helper=(()=>{
     {r:/(tetris|\bblocs?\b|briques?|pieces? qui tombent|lignes? (pleines?|effacees?)|lignes?\b.*blocs?)/,a:"<b>Blocs</b> (onglet 06), le jeu de pièces qui tombent : déplace avec ◀ ▶, tourne avec ⟳ (ou touche le plateau), accélère avec ▼ et fais tomber d'un coup avec ⤓. Remplis une <b>ligne entière</b> pour l'effacer ; 4 lignes d'un coup rapportent le plus. Ça accélère tous les 10 lignes. Au clavier : flèches, Espace pour la chute, P pour la pause. Dis « lance les blocs » !"},
     {r:/(poker|balatro|manche|bonus|multiplicateur|jeu de cartes)/,a:"<b>Poker d'Arki</b> (onglet 04) : choisis jusqu'à <b>5 cartes</b> et joue-les, tes points = <b>points × multiplicateur</b>. Atteins l'objectif de la manche avant de manquer de mains (4 par manche, et 3 défausses). Entre deux manches, tu choisis un <b>bonus</b> parmi 3 (5 maximum, ils se combinent). Il y a 3 antes de 3 blindes (petite, grosse, boss) : tu peux passer les deux premières, mais pas le boss, qui a une règle spéciale. En boutique, les <b>planètes</b> font monter une combinaison de niveau. Réussis les <b>9 blindes</b> pour gagner. Astuce : double paire, couleur ou full rapportent gros, et les bonus ×mult sont les plus puissants !"},
     {r:/(memory|paire|cartes?)/,a:"<b>Memory</b> : retourne deux cartes, trouve les paires. Moins de coups = meilleur score. « Mélanger les cartes » relance."},
-    {r:/(comment (ca )?(marche|fonctionne)|mode d.?emploi|aide|help|utiliser|demarrer|commencer|c.?est quoi|arkade|a quoi ca sert)/,a:"<b>Arkade</b>, c'est 6 jeux (Snake, Morpion, Memory, Poker d'Arki, 2048, Blocs) et un <b>émulateur</b> pour tes propres ROMs.<br>Pour l'émulateur : onglet <b>09</b> → « Choisir une ROM » → le jeu se lance. Demande-moi où trouver des ROMs légales, les consoles, la manette ou le son."},
+    {r:/(comment (ca )?(marche|fonctionne)|mode d.?emploi|aide|help|utiliser|demarrer|commencer|c.?est quoi|arkade|a quoi ca sert)/,a:"<b>Arkade</b>, c'est 10 jeux (Snake, Morpion, Memory, Poker d'Arki, 2048, Blocs, Puissance 4, Duel, Casse-briques, Démineur) et un <b>émulateur</b> pour tes propres ROMs.<br>Pour l'émulateur : onglet <b>11</b> → « Choisir une ROM » → le jeu se lance. Demande-moi où trouver des ROMs légales, les consoles, la manette ou le son."},
     {r:/(bonjour|salut|coucou|hello|hey|yo\b)/,a:"Salut ! Que veux-tu savoir ? Je peux t'aider pour les ROMs, les consoles, la manette, le son ou les jeux."},
     {r:/(merci|genial|parfait|\bcool\b|\btop\b)/,a:"Avec plaisir ! 🎮"}
   ];
   const base=['Où trouver des ROMs ?','Que sais-tu faire ?','Quelles consoles ?'];
   if(IOS)base.push("Écran d'accueil ?");
-  const tabChips={p4:['Comment jouer au Puissance 4 ?'],g48:['Comment jouer au 2048 ?'],blk:['Comment jouer aux Blocs ?'],pk:['Comment jouer au Poker ?'],snake:['Comment jouer au Snake ?'],ttt:['Comment jouer au Morpion ?'],mem:['Comment jouer au Memory ?'],emu:['Pas de son','Ça rame','Quels formats ?']};
-  const tabTip={p4:"Puissance 4 : aligne 4 jetons. Joue contre l'ordinateur, à deux, ou en ligne avec un code de salle.",g48:"2048 : glisse pour fusionner les tuiles identiques et atteindre 2048.",blk:"Blocs : ◀ ▶ bouger, ⟳ tourner, ⤓ chute. Efface des lignes pleines !",pk:"Poker d'Arki : joue jusqu'à 5 cartes, points × multiplicateur. Choisis des bonus entre les manches.",snake:"Snake : flèches du clavier ou croix, 10 points par pomme.",ttt:"Morpion : tu es les X. Le centre est un bon départ.",mem:"Memory : retiens la place des symboles pour faire moins de coups.",emu:"Émulateur : « Choisir une ROM », le reste est automatique. Demande-moi où en trouver légalement."};
+  const tabChips={brk:['Comment jouer au Casse-briques ?'],mine:['Comment jouer au Démineur ?'],duel:['Comment jouer au Duel ?'],p4:['Comment jouer au Puissance 4 ?'],g48:['Comment jouer au 2048 ?'],blk:['Comment jouer aux Blocs ?'],pk:['Comment jouer au Poker ?'],snake:['Comment jouer au Snake ?'],ttt:['Comment jouer au Morpion ?'],mem:['Comment jouer au Memory ?'],emu:['Pas de son','Ça rame','Quels formats ?']};
+  const tabTip={p4:"Puissance 4 : aligne 4 jetons. Joue contre l'ordinateur, à deux, ou en ligne avec un code de salle.",g48:"2048 : glisse pour fusionner les tuiles identiques et atteindre 2048.",blk:"Blocs : ◀ ▶ bouger, ⟳ tourner, ⤓ chute. Efface des lignes pleines !",pk:"Poker d'Arki : joue jusqu'à 5 cartes, points × multiplicateur. Choisis des bonus entre les manches.",snake:"Snake : flèches du clavier ou croix, 10 points par pomme.",ttt:"Morpion : tu es les X. Le centre est un bon départ.",mem:"Memory : retiens la place des symboles pour faire moins de coups.",duel:"Duel : trois jeux d'action (Bombes, Arène, Course) contre l'ordinateur, à deux ou en ligne.",brk:"Casse-briques : bouge la raquette au doigt, à la souris ou aux flèches. Attrape les bonus !",mine:"Démineur : touche une case pour la révéler, appui long (ou clic droit) pour poser un drapeau.",emu:"Émulateur : « Choisir une ROM », le reste est automatique. Demande-moi où en trouver légalement."};
   const react={lose:["Aïe ! Relance une partie, tu vas faire mieux."],win:["Bravo, tu as gagné ! 🎉"],ttwin:["Bien joué, tu m'as battu !"],ttlose:["L'ordinateur l'emporte cette fois. Revanche ?"],draw:["Égalité : personne ne perd."]};
   let tab='snake',busy=false;
   const pick=a=>a[Math.random()*a.length|0];
   function isOpen(){return !panel.hidden}
-  function open(f){panel.hidden=false;bot.setAttribute('aria-expanded','true');if(f)inp.focus()}
+  function open(f){panel.hidden=false;bot.classList.remove('unread');bot.setAttribute('aria-expanded','true');if(f)inp.focus()}
+  function ping(){if(!isOpen())bot.classList.add('unread')}
   function close(){panel.hidden=true;bot.setAttribute('aria-expanded','false')}
   function add(who,html,isText){
     const d=document.createElement('div');d.className='hm '+who;
@@ -877,7 +903,7 @@ const helper=(()=>{
     add('bot',"Youpi ! Maintenant je comprends tout ce que tu me dis 💜 Essaie-moi !");mood('happy');
   };
   document.getElementById('hDel').onclick=()=>{apiKey='';LS.del();hist=[];setBox.hidden=true;refreshUI();add('bot',"Clé retirée. Je repasse en mode simple.")};
-  const SYS="Tu es Arki, la petite mascotte-casque mignonne et joyeuse du site Arkade. Tu es l'assistant du site et tu réponds à TOUTES les questions (culture, école, maths, code, jeux, conseils, blagues, idées…) comme un assistant généraliste, en plus de l'aide sur le site. Si tu n'es pas sûr d'un fait, dis-le honnêtement. Réponds dans la langue de l'utilisateur (français par défaut), en général 1 à 4 phrases chaleureuses, avec parfois un emoji, et plus longues si la question le demande (explication, code, devoir, recette, conseil…). Format : texte simple, **gras** possible, pas de titres ni de tableaux.\n\nCe que tu sais d'Arkade : 8 onglets. 01 Snake (flèches ou croix, 10 points par pomme), 02 Morpion (l'utilisateur joue X contre l'ordinateur), 03 Memory (paires, moins de coups = mieux), 04 Poker d'Arki (jeu de cartes solo : jusqu'à 5 cartes par main, points × multiplicateur, 3 antes de 3 blindes (petite, grosse, boss à règle spéciale, on peut passer les deux premières), une boutique avec bonus et planètes (qui font monter une combinaison de niveau) entre les blindes, record retenu), 05 2048 (glisser pour fusionner les tuiles, objectif 2048, record retenu), 06 Blocs (jeu de pièces qui tombent : ◀ ▶ ⟳ ▼ ⤓, lignes pleines effacées, niveaux, record retenu), 07 Puissance 4 (aligne 4 jetons ; contre l'ordinateur en 3 niveaux, à deux sur le même écran, ou en ligne avec un code de salle à 5 lettres, compte requis en ligne), 08 Duel (jeux d'action à deux : Arène = combat façon plateforme où l'on éjecte l'adversaire de l'écran, Course = 3 tours de piste ; contre l'ordinateur, à deux sur le même écran ou en ligne avec un code de salle), 09 Émulateur (EmulatorJS, bouton « Choisir une ROM », .zip accepté, console détectée automatiquement, boutons Plein écran, Activer le son, Manette croix/joystick, Tester ma connexion). Consoles : NES, SNES, PSP, Game Boy/Color/Advance, N64, Nintendo DS (léger ou melonDS), Mega Drive, Master System, Game Gear, Saturn, PlayStation, Atari 2600, PC Engine, Arcade. La PSP (iso, cso) est très lourde et demande SharedArrayBuffer ; la page active toute seule un mode spécial (service worker) puis se recharge, Chrome sur ordinateur recommandé ; la PS2, PS3, Switch, Wii, Xbox et GameCube ne sont pas disponibles. Pour changer de jeu dans l'émulateur il faut recharger la page. Le premier lancement télécharge l'émulateur (jusqu'à 1 minute). Sur iPad et iPhone, tout marche avec Safari sauf la PSP (indisponible) ; on peut ajouter le site à l'écran d'accueil (Partager > Sur l'écran d'accueil). Au Snake, on tourne avec la croix directionnelle sous le jeu. Le site lance déjà tout seul les jeux et règle la console quand on écrit « lance le Snake » ou « mets la Game Boy ».\n\nAmis : bouton 💬 en bas à droite (ajouter un ami par pseudo, demandes, chat privé, invitations à jouer au Puissance 4 ou au Morpion en ligne, point vert pour ceux qui sont en ligne ; compte requis). Autres fonctions : compte gratuit (inscription avec pseudo, e-mail et mot de passe ; bouton « Connexion / Inscription » en haut) qui sauvegarde les records et succès en ligne ; classement du Snake, du 2048 et des Blocs ; 14 succès ; Morpion en ligne avec code de salle ; styles au choix pour les Blocs (Néon, Classique, Game Boy, Bonbons, Verre), le Snake, le 2048 et le Memory ; niveaux du Morpion (facile, normal, difficile) ; bibliothèque des derniers jeux de l'émulateur ; boutons Sauvegarder/Charger de l'émulateur. Au Poker : chaque ante a 3 blindes (petite, grosse, boss) ; on peut passer les deux premières pour $4 et une planète ; les planètes (Mercure=paire, Uranus=double paire, Vénus=brelan, Saturne=suite, Jupiter=couleur, Terre=full, Mars=carré, Neptune=quinte flush, Pluton=carte haute) font monter une combinaison de niveau ; le boss a une règle (une seule main, aucune défausse, ♣ ou ♠ qui ne marquent pas, points de base divisés par 2, obligation de jouer 5 cartes, 2 cartes en moins). Le site garde seulement pseudo, e-mail et records.\n\nRègle importante : Arkade ne fournit aucune ROM. Tu n'indiques jamais de site pour télécharger des jeux commerciaux piratés. Tu peux conseiller : ses propres jeux sauvegardés soi-même (selon la loi de son pays), les jeux homebrew gratuits (par exemple sur itch.io) et les jeux libres de Libretro.";
+  const SYS="Tu es Arki, la petite mascotte-casque mignonne et joyeuse du site Arkade. Tu es l'assistant du site et tu réponds à TOUTES les questions (culture, école, maths, code, jeux, conseils, blagues, idées…) comme un assistant généraliste, en plus de l'aide sur le site. Si tu n'es pas sûr d'un fait, dis-le honnêtement. Réponds dans la langue de l'utilisateur (français par défaut), en général 1 à 4 phrases chaleureuses, avec parfois un emoji, et plus longues si la question le demande (explication, code, devoir, recette, conseil…). Format : texte simple, **gras** possible, pas de titres ni de tableaux.\n\nCe que tu sais d'Arkade : 11 onglets. 01 Snake (flèches ou croix, 10 points par pomme), 02 Morpion (l'utilisateur joue X contre l'ordinateur), 03 Memory (paires, moins de coups = mieux), 04 Poker d'Arki (jeu de cartes solo : jusqu'à 5 cartes par main, points × multiplicateur, 3 antes de 3 blindes (petite, grosse, boss à règle spéciale, on peut passer les deux premières), une boutique avec bonus et planètes (qui font monter une combinaison de niveau) entre les blindes, record retenu), 05 2048 (glisser pour fusionner les tuiles, objectif 2048, record retenu), 06 Blocs (jeu de pièces qui tombent : ◀ ▶ ⟳ ▼ ⤓, lignes pleines effacées, niveaux, record retenu), 07 Puissance 4 (aligne 4 jetons ; contre l'ordinateur en 3 niveaux, à deux sur le même écran, ou en ligne avec un code de salle à 5 lettres, compte requis en ligne), 08 Duel (jeux d'action à deux : Arène = combat façon plateforme où l'on éjecte l'adversaire de l'écran, Course = 3 tours de piste ; contre l'ordinateur, à deux sur le même écran ou en ligne avec un code de salle), 09 Casse-briques (raquette au doigt, à la souris ou aux flèches, casse toutes les briques, bonus : raquette large, multi-balle, balle lente, vie en plus ; 3 vies, niveaux de plus en plus durs, record retenu), 10 Démineur (3 niveaux : Débutant 9×9, Moyen 12×12, Expert 16×16 ; toucher = révéler, appui long ou clic droit = drapeau, ou bouton mode drapeau ; meilleur temps retenu), 11 Émulateur (EmulatorJS, bouton « Choisir une ROM », .zip accepté, console détectée automatiquement, boutons Plein écran, Activer le son, Manette croix/joystick, Tester ma connexion). Consoles : NES, SNES, PSP, Game Boy/Color/Advance, N64, Nintendo DS (léger ou melonDS), Mega Drive, Master System, Game Gear, Saturn, PlayStation, Atari 2600, PC Engine, Arcade. La PSP (iso, cso) est très lourde et demande SharedArrayBuffer ; la page active toute seule un mode spécial (service worker) puis se recharge, Chrome sur ordinateur recommandé ; la PS2, PS3, Switch, Wii, Xbox et GameCube ne sont pas disponibles. Pour changer de jeu dans l'émulateur il faut recharger la page. Le premier lancement télécharge l'émulateur (jusqu'à 1 minute). Sur iPad et iPhone, tout marche avec Safari sauf la PSP (indisponible) ; on peut ajouter le site à l'écran d'accueil (Partager > Sur l'écran d'accueil). Au Snake, on tourne avec la croix directionnelle sous le jeu. Le site lance déjà tout seul les jeux et règle la console quand on écrit « lance le Snake » ou « mets la Game Boy ».\n\nAmis : bouton 💬 en bas à droite (ajouter un ami par pseudo, demandes, chat privé, invitations à jouer au Puissance 4 ou au Morpion en ligne, point vert pour ceux qui sont en ligne ; compte requis). Autres fonctions : compte gratuit (inscription avec pseudo, e-mail et mot de passe ; bouton « Connexion / Inscription » en haut) qui sauvegarde les records et succès en ligne ; classement du Snake, du 2048 et des Blocs ; 14 succès ; Morpion en ligne avec code de salle ; styles au choix pour les Blocs (Néon, Classique, Game Boy, Bonbons, Verre), le Snake, le 2048 et le Memory ; niveaux du Morpion (facile, normal, difficile) ; bibliothèque des derniers jeux de l'émulateur ; boutons Sauvegarder/Charger de l'émulateur. Au Poker : chaque ante a 3 blindes (petite, grosse, boss) ; on peut passer les deux premières pour $4 et une planète ; les planètes (Mercure=paire, Uranus=double paire, Vénus=brelan, Saturne=suite, Jupiter=couleur, Terre=full, Mars=carré, Neptune=quinte flush, Pluton=carte haute) font monter une combinaison de niveau ; le boss a une règle (une seule main, aucune défausse, ♣ ou ♠ qui ne marquent pas, points de base divisés par 2, obligation de jouer 5 cartes, 2 cartes en moins). Le site garde seulement pseudo, e-mail et records.\n\nRègle importante : Arkade ne fournit aucune ROM. Tu n'indiques jamais de site pour télécharger des jeux commerciaux piratés. Tu peux conseiller : ses propres jeux sauvegardés soi-même (selon la loi de son pays), les jeux homebrew gratuits (par exemple sur itch.io) et les jeux libres de Libretro.";
   async function callAI(q){
     hist.push({role:'user',content:q});
     if(hist.length>14)hist=hist.slice(-14);
@@ -896,6 +922,8 @@ const helper=(()=>{
   function go(t){quiet=true;try{document.querySelector('#tabs [data-t="'+t+'"]').click()}finally{quiet=false}}
   function say(h,m){add('bot',h);mood(m||'happy')}
   const GAMES=[
+    {re:/casse.?briques?|breakout|raquette/,tab:'brk',label:'le Casse-briques',run:()=>window.arkiBrk&&arkiBrk.start(),tip:'Bouge la raquette au doigt ou à la souris, et attrape les bonus.'},
+    {re:/demineur|minesweeper/,tab:'mine',label:'le Démineur',run:()=>window.arkiMine&&arkiMine.newGame(),tip:'Touche pour révéler, appui long pour poser un drapeau.'},
     {re:/poker|balatro|jeu de cartes/,tab:'pk',label:"le Poker d'Arki",run:()=>pkOpen(),again:()=>pkNewRun(),tip:'Choisis jusqu\'à 5 cartes et joue-les.'},
     {re:/2048|fusion/,tab:'g48',label:'le 2048',run:()=>g48New(),tip:'Glisse pour fusionner les tuiles identiques.'},
     {re:/tetris|\bblocs?\b|briques?/,tab:'blk',label:'les Blocs',run:()=>bkStart(),tip:'◀ ▶ pour bouger, ⟳ pour tourner, ⤓ pour faire tomber.'},
@@ -1024,12 +1052,12 @@ const helper=(()=>{
   refreshUI();
   if(apiKey)add('bot',"Je suis en mode IA : dis-moi n'importe quoi 💜");
   else add('bot',"Astuce : clique sur le <b>⚙</b> pour me brancher une vraie IA, et je comprendrai tout ce que tu dis !");
-  setTimeout(()=>{open(false);mood(null)},900);
+  setTimeout(()=>{mood(null);ping()},900);
   return{
     tab(t){
       tab=t;setChips(base.concat(tabChips[t]||[]));
       if(quiet)return;
-      if(isOpen()){add('bot',tabTip[t]);mood(null)}
+      if(isOpen()&&tabTip[t]){add('bot',tabTip[t]);mood(null)}
     },
     playing(){close()},
     gameStarted(){
@@ -1038,23 +1066,23 @@ const helper=(()=>{
     },
     event(k,v){
       if(k==='g48'&&v){
-        open(false);
+        ping();
         add('bot',v.win?"2048 atteint ! 🎉 Score : <b>"+v.score+"</b>. Tu peux continuer pour battre ton record !":"Plus de coup ! Score : <b>"+v.score+"</b> (record : <b>"+v.best+"</b>). On refait une partie ?");
         mood(v.win?'happy':'sad');return;
       }
       if(k==='bkend'&&v){
-        open(false);
+        ping();
         add('bot',v.record?"Nouveau record aux Blocs : <b>"+v.score+"</b> points ! 🏆 ("+v.lines+(v.lines>1?" lignes":" ligne")+", niveau "+v.level+")":"Fin de partie : <b>"+v.score+"</b> points, "+v.lines+(v.lines>1?" lignes":" ligne")+" (record : <b>"+v.best+"</b>). Touche le plateau pour rejouer !");
         mood(v.record?'happy':'sad');return;
       }
       if(k==='pkend'&&v){
-        open(false);
+        ping();
         add('bot',v.win?"Victoire au Poker d'Arki ! 🎉 Les "+v.round+" blindes, bravo !":"Éliminé en manche <b>"+v.round+"</b> avec <b>"+v.total+"</b> points au total (record : manche <b>"+v.best+"</b>). Relance une partie !");
         mood(v.win?'happy':'sad');return;
       }
       if(k==='lose'&&typeof v==='number'){
         let best=0;try{best=+localStorage.getItem('arki_snake')||0}catch(e){}
-        open(false);
+        ping();
         if(v>best){
           try{localStorage.setItem('arki_snake',String(v))}catch(e){}
           add('bot',"Nouveau record au Snake : <b>"+v+"</b> points ! 🏆 Touche le jeu pour rejouer.");mood('happy');
@@ -1062,8 +1090,15 @@ const helper=(()=>{
         else{add('bot',"Perdu avec <b>"+v+"</b> points (record : <b>"+best+"</b>). Touche le jeu pour rejouer !");mood('sad')}
         return;
       }
+      if(k==='brkend'&&v){
+        ping();
+        add('bot',v.record?"Nouveau record au Casse-briques : <b>"+v.score+"</b> points (niveau "+v.level+") ! 🏆":"Fin de partie au Casse-briques : <b>"+v.score+"</b> points, niveau "+v.level+" (record : <b>"+v.best+"</b>).");
+        mood(v.record?'happy':'sad');return;
+      }
+      if(k==='mnwin'&&v){ping();add('bot',"Démineur gagné en <b>"+v.time+" s</b> ! "+(v.record?"C'est ton meilleur temps 🏆":"💣"));mood('happy');return}
+      if(k==='mnlose'){ping();add('bot',"Boum ! 💥 Une mine. Relance une partie, le premier coup n'est jamais piégé.");mood('sad');return}
       const l=react[k];if(!l)return;
-      open(false);add('bot',pick(l));
+      ping();add('bot',pick(l));
       mood((k==='lose'||k==='ttlose')?'sad':(k==='win'||k==='ttwin')?'happy':null);
     }
   };
@@ -1173,11 +1208,11 @@ function sDraw(t){
     cx.fillStyle='rgba(2,18,7,.5)';cx.fillRect(0,0,360,360);
     cx.fillStyle='#7dffa8';cx.shadowColor='#3dff8b';cx.shadowBlur=18;cx.font="88px VT323,ui-monospace,monospace";cx.fillText(String(n),180,205);cx.shadowBlur=0;
   }
-  const msg=sk.over?['GAME OVER','SCORE '+sk.score+' — TOUCHE POUR REJOUER']:sk.paused?['PAUSE','TOUCHE POUR REPRENDRE']:!sk.run?['SNAKE','TOUCHE POUR JOUER · GLISSE POUR TOURNER']:null;
+  const msg=sk.over?['GAME OVER','SCORE '+sk.score+' — TOUCHE POUR REJOUER']:sk.paused?['PAUSE','TOUCHE POUR REPRENDRE']:!sk.run?['SNAKE','TOUCHE POUR JOUER']:null;
   if(msg){
     cx.fillStyle='rgba(2,18,7,.86)';cx.fillRect(0,130,360,100);cx.fillStyle='#7dffa8';
     cx.font="36px VT323,ui-monospace,monospace";cx.fillText(msg[0],180,172);
-    cx.font="20px VT323,ui-monospace,monospace";cx.fillText(msg[1],180,204);
+    cx.font="20px VT323,ui-monospace,monospace";cx.fillText(msg[1],180,204,336);
   }
 }
 const dirs={u:{x:0,y:-1},d:{x:0,y:1},l:{x:-1,y:0},r:{x:1,y:0}};
@@ -2298,7 +2333,7 @@ document.getElementById('fs').onclick=()=>{const g=document.getElementById('stag
 /* Arkade : accueil, succès, bibliothèque de ROMs, sauvegardes */
 (function(){
   var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-  var NAMES={snake:'le Snake',ttt:'le Morpion',mem:'le Memory',pk:'le Poker',g48:'le 2048',blk:'les Blocs',emu:"l'Émulateur"};
+  var NAMES={snake:'le Snake',ttt:'le Morpion',mem:'le Memory',pk:'le Poker',g48:'le 2048',blk:'les Blocs',p4:'le Puissance 4',duel:'le Duel',brk:'le Casse-briques',mine:'le Démineur',emu:"l'Émulateur"};
   var ACH=[
     ['snk100','🐍','Serpent affamé','Snake : 100 points'],['snk300','🐲','Dragon','Snake : 300 points'],
     ['g48win','🏆','Fusion totale','Atteindre la tuile 2048'],['g482k','🧩','Bonne fusion','2048 : 2000 points'],
@@ -2306,7 +2341,9 @@ document.getElementById('fs').onclick=()=>{const g=document.getElementById('stag
     ['pk4','🃏','Joueur de cartes','Poker : atteindre la manche 4'],['pkwin','👑','Roi du poker','Gagner au Poker'],
     ['ttwin','❌','Plus malin','Battre l\'ordinateur au Morpion'],['memwin','🍓','Bonne mémoire','Finir un Memory'],
     ['mem12','🐘','Mémoire de fer','Memory en 12 coups ou moins'],['rom','🎮','Premier jeu','Lancer une ROM'],
-    ['p4win','🔴','Quatre à la suite','Gagner au Puissance 4'],['all6','🌟','Touche-à-tout','Ouvrir les 6 jeux']
+    ['p4win','🔴','Quatre à la suite','Gagner au Puissance 4'],['all6','🌟','Touche-à-tout','Ouvrir les 10 jeux'],
+    ['brk5k','🧱','Démolisseur','Casse-briques : 5000 points'],['brklv3','🚀','Inarrêtable','Casse-briques : atteindre le niveau 3'],
+    ['mnwin','💣','Démineur','Gagner une partie de Démineur'],['mnexp','🎖️','Expert du déminage','Gagner en Expert'],['mnfast','⚡','Éclair','Débutant en moins de 60 secondes']
   ];
   var got=LS.get('arki_ach',{}),seen=LS.get('arki_seen',{}),toastT;
   function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove('on')},3200)}
@@ -2321,7 +2358,8 @@ document.getElementById('fs').onclick=()=>{const g=document.getElementById('stag
     document.getElementById('hmStats').innerHTML=
       stat('Snake',LS.get('arki_snake',0))+stat('2048',LS.get('arki_2048_best',0))+stat('Blocs',LS.get('arki_blocs_best',0))+
       stat('Poker',pkb.round?'manche '+pkb.round:'—')+stat('Morpion',LS.get('arki_tt_wins',0)+' vict.')+
-      stat('Memory',LS.get('arki_mem_best',0)?LS.get('arki_mem_best',0)+' coups':'—');
+      stat('Memory',LS.get('arki_mem_best',0)?LS.get('arki_mem_best',0)+' coups':'—')+
+      stat('Casse-briques',LS.get('arki_brk_best',0))+stat('Démineur',(function(b){return b?b+' s':'—'})(LS.get('arki_mine_best',{})[0]));
     var n=ACH.filter(function(a){return got[a[0]]}).length;
     document.getElementById('hmCount').textContent='('+n+'/'+ACH.length+')';
     document.getElementById('hmGrid').innerHTML=ACH.map(function(a){return '<div class="hm-b'+(got[a[0]]?' on':'')+'"><i>'+(got[a[0]]?a[1]:'🔒')+'</i><div><b>'+a[2]+'</b>'+a[3]+'</div></div>'}).join('');
@@ -2331,7 +2369,7 @@ document.getElementById('fs').onclick=()=>{const g=document.getElementById('stag
   document.getElementById('hmResume').onclick=function(){var l=LS.get('arki_last',null);var b=l&&document.querySelector('#tabs [data-t="'+l+'"]');if(b){b.click();b.scrollIntoView({block:'center'})}};
   document.querySelectorAll('#tabs button').forEach(function(b){b.addEventListener('click',function(){
     var t=b.dataset.t;LS.set('arki_last',t);
-    if(t!=='emu'){seen[t]=1;LS.set('arki_seen',seen);if(['snake','ttt','mem','pk','g48','blk'].every(function(k){return seen[k]}))unlock('all6')}
+    if(t!=='emu'){seen[t]=1;LS.set('arki_seen',seen);if(['snake','ttt','mem','pk','g48','blk','p4','duel','brk','mine'].every(function(k){return seen[k]}))unlock('all6')}
     render();
   })});
   var ev0=helper.event;
@@ -2342,6 +2380,8 @@ document.getElementById('fs').onclick=()=>{const g=document.getElementById('stag
       else if(k==='bkend'&&v){if(v.score>=1000)unlock('bk1000');if(v.lines>=10)unlock('bk10')}
       else if(k==='pkend'&&v){if(v.round>=4)unlock('pk4');if(v.win)unlock('pkwin')}
       else if(k==='p4win')unlock('p4win');
+      else if(k==='brkend'&&v){if(v.score>=5000)unlock('brk5k');if(v.level>=3)unlock('brklv3')}
+      else if(k==='mnwin'&&v){unlock('mnwin');if(v.lvl===2)unlock('mnexp');if(v.lvl===0&&v.time<60)unlock('mnfast')}
       else if(k==='ttwin'){LS.set('arki_tt_wins',LS.get('arki_tt_wins',0)+1);unlock('ttwin')}
       else if(k==='win'){
         unlock('memwin');var m=parseInt(document.getElementById('mMoves').textContent,10);
@@ -2467,12 +2507,22 @@ document.getElementById('fs').onclick=()=>{const g=document.getElementById('stag
     if(!user)return;o=o||local();var n=user.displayName||'joueur',u=user.uid,up={};
     up['users/'+u+'/data']=o;
     [['snake',o.snake],['g48',o.g48],['blk',o.blk]].forEach(function(g){if(g[1]>0)up['leaderboard/'+g[0]+'/'+u]={n:n,s:g[1]}});
-    return db.ref().update(up).catch(function(){});
+    var xb=J.get('arki_brk_best',0),xm=J.get('arki_mine_best',{}),x={brk:xb,mine:xm};
+    return db.ref().update(up).catch(function(){}).then(function(){
+      /* nouveaux jeux : envoi séparé, pour ne jamais bloquer la synchro principale */
+      db.ref('users/'+u+'/extra').once('value').then(function(s){
+        var r=s.val()||{},b=Math.max(+r.brk||0,xb),m=Object.assign({},r.mine||{});
+        Object.keys(xm).forEach(function(k){if(+xm[k]&&(!+m[k]||xm[k]<m[k]))m[k]=xm[k]});
+        J.set('arki_brk_best',b);J.set('arki_mine_best',m);
+        var u2={};u2['users/'+u+'/extra']={brk:b,mine:m};if(b>0)u2['leaderboard/brk/'+u]={n:n,s:b};
+        return db.ref().update(u2);
+      }).catch(function(){});
+    });
   }
   if(typeof helper!=='undefined'){var e0=helper.event;helper.event=function(){var r=e0.apply(helper,arguments);clearTimeout(tPush);tPush=setTimeout(function(){if(user)push()},1500);return r}}
   /* classement */
   var lb=document.createElement('details');lb.className='hm-ach lb';
-  lb.innerHTML='<summary>Classement</summary><select id="lbG" aria-label="Jeu"><option value="snake">Snake</option><option value="g48">2048</option><option value="blk">Blocs</option></select><ol id="lbList"><li>Ouvre pour charger…</li></ol>';
+  lb.innerHTML='<summary>Classement</summary><select id="lbG" aria-label="Jeu"><option value="snake">Snake</option><option value="g48">2048</option><option value="blk">Blocs</option><option value="brk">Casse-briques</option></select><ol id="lbList"><li>Ouvre pour charger…</li></ol>';
   home.appendChild(lb);
   function top(){
     var l=$('lbList');l.innerHTML='<li>Chargement…</li>';
@@ -3291,5 +3341,7 @@ var duel=(function(){
   };
 })();
 </script>
+<script src="js/casse-briques.js"></script>
+<script src="js/demineur.js"></script>
 </body>
 </html>
