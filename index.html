@@ -886,7 +886,7 @@ const helper=(()=>{
   const base=['Où trouver des ROMs ?','Que sais-tu faire ?','Quelles consoles ?'];
   if(IOS)base.push("Écran d'accueil ?");
   const tabChips={claw:['Comment jouer à l\'Attrape-peluches ?'],brk:['Comment jouer au Casse-briques ?'],mine:['Comment jouer au Démineur ?'],duel:['Comment jouer au Duel ?'],p4:['Comment jouer au Puissance 4 ?'],g48:['Comment jouer au 2048 ?'],blk:['Comment jouer aux Blocs ?'],pk:['Comment jouer au Poker ?'],snake:['Comment jouer au Snake ?'],ttt:['Comment jouer au Morpion ?'],mem:['Comment jouer au Memory ?'],emu:['Pas de son','Ça rame','Quels formats ?']};
-  const tabTip={p4:"Puissance 4 : aligne 4 jetons. Joue contre l'ordinateur, à deux, ou en ligne avec un code de salle.",g48:"2048 : glisse pour fusionner les tuiles identiques et atteindre 2048.",blk:"Blocs : ◀ ▶ bouger, ⟳ tourner, ⤓ chute. Efface des lignes pleines !",pk:"Poker d'Arki : joue jusqu'à 5 cartes, points × multiplicateur. Choisis des bonus entre les manches.",snake:"Snake : flèches du clavier ou croix, 10 points par pomme.",ttt:"Morpion : tu es les X. Le centre est un bon départ.",mem:"Memory : retiens la place des symboles pour faire moins de coups.",duel:"Duel : trois jeux d'action (Bombes, Arène, Course) contre l'ordinateur, à deux ou en ligne.",brk:"Casse-briques : bouge la raquette au doigt, à la souris ou aux flèches. Attrape les bonus !",claw:"Attrape-peluches : vise le centre d'une peluche, collectionne les 24 et monte de niveau !",mine:"Démineur : touche une case pour la révéler, appui long (ou clic droit) pour poser un drapeau.",emu:"Émulateur : « Choisir une ROM », le reste est automatique. Demande-moi où en trouver légalement."};
+  const tabTip={p4:"Puissance 4 : aligne 4 jetons. Joue contre l'ordinateur, à deux, ou en ligne avec un code de salle.",g48:"2048 : glisse pour fusionner les tuiles identiques et atteindre 2048.",blk:"Blocs : ◀ ▶ bouger, ⟳ tourner, ⤓ chute. Efface des lignes pleines !",pk:"Poker d'Arki : joue jusqu'à 5 cartes, points × multiplicateur. Choisis des bonus entre les manches.",snake:"Snake : flèches du clavier ou croix, 10 points par pomme.",ttt:"Morpion : tu es les X. Le centre est un bon départ.",mem:"Memory : retiens la place des symboles pour faire moins de coups.",duel:"Duel : trois jeux d'action (Bombes, Arène, Course) contre l'ordinateur, à deux ou en ligne.",brk:"Casse-briques : bouge la raquette au doigt, à la souris ou aux flèches. Attrape les bonus !",claw:"Attrape-peluches : vise le centre d'une peluche, collectionne les 24 et monte de niveau !",mine:"Démineur : touche une case pour la révéler, appui long (ou clic droit) pour poser un drapeau.",emu:"Émulateur : « Choisir une ROM », le reste est automatique. Pour jouer à plusieurs à distance, crée une salle dans « Jouer en ligne ». Demande-moi où en trouver légalement."};
   const react={lose:["Aïe ! Relance une partie, tu vas faire mieux."],win:["Bravo, tu as gagné ! 🎉"],ttwin:["Bien joué, tu m'as battu !"],ttlose:["L'ordinateur l'emporte cette fois. Revanche ?"],draw:["Égalité : personne ne perd."]};
   let tab='snake',busy=false;
   const pick=a=>a[Math.random()*a.length|0];
@@ -2275,6 +2275,7 @@ function launch(f,core){
   unlockAudio();
   bindTouch();
   helper.gameStarted();
+  if(window.arkEmuNet)arkEmuNet.onLaunch(core);
   const url=URL.createObjectURL(f);
   const g=document.getElementById('game');g.style.display='block';
   window.EJS_player='#game';window.EJS_core=core;window.EJS_gameUrl=url;
@@ -3618,5 +3619,6 @@ var duel=(function(){
 <script src="js/casse-briques.js"></script>
 <script src="js/demineur.js"></script>
 <script src="js/peluches.js"></script>
+<script src="js/emu-online.js"></script>
 </body>
 </html>

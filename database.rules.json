@@ -103,6 +103,19 @@
       }
     },
 
+    "erooms": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && newData.child('h').val() === auth.uid) || (data.exists() && data.child('h').val() === auth.uid))",
+        ".validate": "$code.matches(/^[A-Z2-9]{5}$/)",
+        "g": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('erooms/' + $code + '/h').exists()"
+          }
+        }
+      }
+    },
+
     "arooms": {
       "$code": {
         ".read": "auth != null",

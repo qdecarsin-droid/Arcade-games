@@ -24,6 +24,7 @@ Aucune compilation : ce sont des fichiers statiques, à ouvrir ou à héberger t
 
 - `index.html` : la page, les styles et les jeux d'origine, avec l'assistant Arki, les comptes (Firebase), les succès et le multijoueur.
 - `js/casse-briques.js`, `js/demineur.js`, `js/peluches.js` : les nouveaux jeux. Chacun est autonome (styles compris) et se branche sur une section vide de `index.html`.
+- `js/emu-online.js` : le jeu en ligne de l'émulateur (voir plus bas).
 - `blocs-styles.js` : les thèmes des Blocs.
 - `sw.js` : service worker. Il garde le site en cache pour jouer hors ligne ou sur une connexion lente, et il active le mode PSP (`sw.js?coi=1`) à la demande.
 - `emulatorjs/` : EmulatorJS 4.2.3 hébergé avec le site, avec les moteurs des consoles proposées. L'émulateur marche donc même sur un réseau qui bloque les CDN.
@@ -57,3 +58,17 @@ Les records sont gardés dans le `localStorage` du navigateur (clés `arki_*`). 
 - Chat : bloquer un joueur, anti-spam, filtre de gros mots, conseils de prudence.
 - Le SDK Firebase est hébergé dans `vendor/firebase/` (gstatic en secours) : aucun script de connexion n'est chargé depuis un autre serveur.
 - La clé IA d'Arki est oubliée à la fermeture du navigateur, sauf si on choisit de la mémoriser.
+
+## Jouer en ligne à l'émulateur
+
+Dans l'onglet Émulateur, encadré « Jouer en ligne » (compte Arkade obligatoire) :
+
+- **Hôte** : lance un jeu, puis « Créer une salle ». Il obtient un code à 5 caractères.
+- **Invités** (3 au maximum) : écrivent le code, sans lancer de jeu. Ils deviennent les joueurs 2, 3 et 4.
+
+L'hôte fait tourner le jeu et diffuse l'image et le son aux invités (WebRTC, de navigateur à navigateur). Les invités renvoient leurs touches (clavier, manette ou manette tactile), que l'hôte applique comme les manettes 2 à 4. Les invités n'ont besoin ni de la ROM ni d'une sauvegarde, et la partie ne peut pas se désynchroniser. La mise en relation passe par Firebase (nœud `erooms`).
+
+À savoir :
+- il faut publier `database.rules.json` dans la console Firebase (Realtime Database → Règles) pour que les salles marchent ;
+- la liaison est directe (serveurs STUN publics, pas de relais TURN) : elle peut échouer si les deux joueurs sont en 4G/5G ou sur un réseau très fermé ;
+- ça sert aux jeux à plusieurs manettes sur une console (Mario Party 1 à 3 sur N64, SNES, NES, Mega Drive, PlayStation). Les jeux DS n'ont qu'un joueur par console.
