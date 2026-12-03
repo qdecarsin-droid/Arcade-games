@@ -19,11 +19,13 @@ Aucune compilation : ce sont des fichiers statiques, à ouvrir ou à héberger t
 | 10 | Démineur | `#demineur` |
 | 11 | Attrape-peluches (machine à pince, 24 peluches à collectionner) | `#peluches` |
 | 12 | Émulateur (EmulatorJS) | `#emulateur` |
+| 13 | Party (2 à 4 joueurs sur le même écran, un bouton chacun) | `#party` |
 
 ## Fichiers
 
 - `index.html` : la page, les styles et les jeux d'origine, avec l'assistant Arki, les comptes (Firebase), les succès et le multijoueur.
-- `js/casse-briques.js`, `js/demineur.js`, `js/peluches.js` : les nouveaux jeux. Chacun est autonome (styles compris) et se branche sur une section vide de `index.html`.
+- `js/casse-briques.js`, `js/demineur.js`, `js/peluches.js`, `js/party.js` : les nouveaux jeux. Chacun est autonome (styles compris) et se branche sur une section vide de `index.html`.
+- `js/party.js` : la Party (voir plus bas). Les persos viennent de `js/arene.js` (`window.ArkiChars`).
 - `js/emu-online.js` : le jeu en ligne de l'émulateur (voir plus bas).
 - `blocs-styles.js` : les thèmes des Blocs.
 - `sw.js` : service worker. Il garde le site en cache pour jouer hors ligne ou sur une connexion lente, et il active le mode PSP (`sw.js?coi=1`) à la demande.
@@ -72,3 +74,20 @@ L'hôte fait tourner le jeu et diffuse l'image et le son aux invités (WebRTC, d
 - il faut publier `database.rules.json` dans la console Firebase (Realtime Database → Règles) pour que les salles marchent ;
 - la liaison est directe (serveurs STUN publics, pas de relais TURN) : elle peut échouer si les deux joueurs sont en 4G/5G ou sur un réseau très fermé ;
 - ça sert aux jeux à plusieurs manettes sur une console (Mario Party 1 à 3 sur N64, SNES, NES, Mega Drive, PlayStation). Les jeux DS n'ont qu'un joueur par console.
+
+## Party
+
+Party game local, inspiré des jeux à un bouton : **2 à 4 joueurs sur le même écran**, les places libres sont jouées par l'ordinateur (Facile, Moyen, Difficile).
+
+- **Un seul bouton par joueur** : en tactile, son coin de l'écran (multi-touch) ; au clavier, **Q**, **P**, **Z** (ou W) et **M**. Échap met en pause.
+- **Persos** : les 6 du Duel (Nova, Brute, Flash, Mochi, Spectre, Rocco), dessinés en stickmen. Chaque joueur choisit le sien.
+- **Soirée** : 5 ou 10 manches. Les mini-jeux sont tirés au hasard (jamais deux fois le même de suite) ; la dernière manche est toujours **Infection**, qui compte double. Avant chaque manche : titre, règle et 3-2-1. Après : classement, points gagnés, couronne 👑 sur le leader. À la fin : podium, « Rejouer » ou « Changer les joueurs ».
+- **Points** d'une manche : 3, 2, 1, 0 selon le classement (ex aequo à égalité). Infection : 3 points par survivant, 1 point par contamination, +3 au patient zéro s'il a contaminé tout le monde, puis ×2.
+- **Mini-jeux** :
+  - *Infection* (vue de dessus) : un joueur tiré au hasard est infecté et démarre 2 s après les autres ; il contamine ceux qu'il touche. Les infectés vont un peu plus vite, un bouclier rare protège d'une contamination, et l'arène rétrécit dans les 10 dernières secondes (45 s en tout).
+  - *Sol fragile* (vue de dessus) : les dalles se fissurent puis tombent ~1 s après le passage d'un joueur. Deux étages : on tombe du premier sur le second, puis dans le vide. Dalles glacées (on glisse), on peut pousser les autres, et les bords s'effondrent après 30 s. Le dernier debout gagne.
+  - *Réflexe* : rouge, puis vert après un délai au hasard ; le premier qui appuie gagne, appuyer trop tôt fait rater l'essai. 3 essais.
+  - *Tanks* : le tank tourne sur lui-même ; maintenir = avancer, relâcher = tirer (avec un temps de recharge). Les obus rebondissent une fois. 3 vies, le dernier tank en vie gagne.
+- Dans Infection et Sol fragile, le perso avance tout seul et tourne en continu ; un appui inverse le sens de rotation.
+- Les records sont gardés dans `localStorage` (clé `arki_party` : soirées jouées, meilleur score, champions), les réglages dans `arki_party_cfg`.
+- Événements envoyés à Arki : `partyround`, `partyinfect`, `partytank`, `partyfall` et `partyend` (`{winner, human, score, rounds, players}`). Succès : Première soirée, Champion de la Party, Patient zéro, Dernier debout.

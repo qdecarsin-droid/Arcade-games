@@ -33,6 +33,9 @@ var CH=[
    sB:{k:'dash',spd:10,dmg:11,kb:5.5,kg:.13,ang:35},uB:{k:'rise',p:15.5,dmg:8,kb:5,kg:.09,ang:85},dB:{k:'pound',dmg:13,kb:6,kg:.14}}
 ];
 
+/* noms, couleurs et accessoires partagés avec la Party (js/party.js) */
+window.ArkiChars=CH;
+
 /* ---------- Coups normaux ----------
    h : [début, fin, x0, x1, y0, y1, dégâts, éjection de base, croissance, angle, options]
    x vers l'avant (inversé si on regarde à gauche), y par rapport aux pieds (négatif = en haut).

@@ -670,6 +670,7 @@ section#duel.on{background:radial-gradient(1.5px 1.5px at 15% 20%,#fff8,transpar
   <button role="tab" data-t="mine" aria-selected="false">10 Démineur</button>
   <button role="tab" data-t="claw" aria-selected="false">11 Attrape-peluches</button>
   <button role="tab" data-t="emu" aria-selected="false">12 Émulateur</button>
+  <button role="tab" data-t="party" aria-selected="false">13 Party</button>
 </nav>
 <main>
 
@@ -742,6 +743,7 @@ section#duel.on{background:radial-gradient(1.5px 1.5px at 15% 20%,#fff8,transpar
 <section id="brk"><div id="brkRoot"></div></section>
 
 <section id="mine"><div id="mnRoot"></div></section>
+<section id="party"><div id="ptRoot"></div></section>
 
 <section id="claw"><div id="clRoot"></div></section>
 
@@ -825,7 +827,7 @@ tabs.forEach(b=>b.onclick=()=>{
 document.body.dataset.g='snake';
 /* liens directs : …/#2048, …/#demineur ouvrent le bon jeu, et l'adresse suit l'onglet choisi */
 (function(){
-  const H={snake:'snake',morpion:'ttt',memory:'mem',poker:'pk','2048':'g48',blocs:'blk','puissance4':'p4',duel:'duel','casse-briques':'brk',demineur:'mine',peluches:'claw',emulateur:'emu'};
+  const H={snake:'snake',morpion:'ttt',memory:'mem',poker:'pk','2048':'g48',blocs:'blk','puissance4':'p4',duel:'duel','casse-briques':'brk',demineur:'mine',peluches:'claw',emulateur:'emu',party:'party'};
   const R={};Object.keys(H).forEach(k=>R[H[k]]=k);
   tabs.forEach(b=>b.addEventListener('click',()=>{try{history.replaceState(null,'','#'+R[b.dataset.t])}catch(e){}}));
   function fromHash(){const t=H[decodeURIComponent(location.hash.slice(1)).toLowerCase()];const b=t&&document.querySelector('#tabs [data-t="'+t+'"]');if(b&&b.getAttribute('aria-selected')!=='true'){b.click();setTimeout(()=>b.scrollIntoView({block:'start'}),50)}}
@@ -838,6 +840,7 @@ const helper=(()=>{
   const bot=document.getElementById('hBot'),panel=document.getElementById('hBubble'),log=document.getElementById('hLog'),chips=document.getElementById('hChips'),form=document.getElementById('hForm'),inp=document.getElementById('hInput');
   const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const KB=[
+    {r:/(\bparty\b|soiree|stickman|infection|sol fragile|reflexe|\btanks?\b|patient zero)/,a:"<b>Party</b> (onglet 13) : un party game de <b>2 à 4 joueurs sur le même écran</b>, les places libres sont jouées par l'ordinateur (Facile, Moyen, Difficile). Chacun n'a qu'<b>un seul bouton</b> : son coin de l'écran en tactile, ou <b>Q</b>, <b>P</b>, <b>Z</b> (ou W) et <b>M</b> au clavier. Une soirée, c'est 5 ou 10 manches de mini-jeux tirés au hasard : <b>Sol fragile</b> (les dalles tombent derrière toi, sois le dernier debout), <b>Réflexe</b> (appuie dès que l'écran passe au vert) et <b>Tanks</b> (maintiens pour avancer, relâche pour tirer). La finale est toujours <b>Infection</b>, qui compte double : l'infecté contamine ceux qu'il touche. Dans Infection et Sol fragile, ton perso avance tout seul et tourne : appuie pour changer de sens. Dis « lance la party » !"},
     {r:/(peluche|pince|attrape|gacha|claw|jeton)/,a:"<b>Attrape-peluches</b> (onglet 11) : touche « Jouer » (1 jeton), déplace la pince avec ◀ ▶ (ou en glissant sur la vitre), puis lâche-la. Vise bien le <b>centre</b> d'une peluche, puis elle est ramenée à la sortie… si elle ne glisse pas ! Il y a <b>24 peluches</b> à collectionner (Commune, Rare, Épique, Légendaire) dans ton album. Les points te font monter de <b>niveau</b> : la pince devient plus forte et les peluches rares plus fréquentes. Les jetons reviennent tout seuls (1 toutes les 90 s, 15 max), +10 chaque jour, et un doublon rend 1 jeton. Après plusieurs ratés, la <b>pince dorée</b> attrape à coup sûr ✨"},
     {r:/(casse.?briques?|breakout|raquette|arkanoid)/,a:"<b>Casse-briques</b> (onglet 09) : bouge la raquette en glissant le doigt, avec la souris ou les flèches, et touche le plateau (ou Espace) pour lancer la balle. Casse toutes les briques pour passer au niveau suivant. Attrape les bonus qui tombent : <b>raquette large</b>, <b>multi-balle</b>, <b>balle lente</b>, <b>vie en plus</b>. Tu as 3 vies, et ton record est gardé."},
     {r:/(demineur|mines?\b|drapeau|minesweeper)/,a:"<b>Démineur</b> (onglet 10) : touche une case pour la révéler. Le chiffre indique combien de mines la touchent. Pose un <b>drapeau</b> par appui long, clic droit, ou avec le bouton 🚩. Toucher un chiffre déjà entouré de ses drapeaux révèle les cases voisines. Le premier coup n'est jamais une mine. 3 niveaux, ton meilleur temps est gardé."},
@@ -846,8 +849,8 @@ const helper=(()=>{
     {r:/(ami|amis|tchat|chat|message|inviter|invitation|demande d ami)/,a:"<b>Amis</b> : touche le bouton 💬 (en bas à droite). Dans « Ajouter », écris le pseudo de ton ami ; il reçoit une demande à accepter dans « Demandes ». Ensuite, ouvre le <b>Chat</b> avec lui pour discuter, et utilise « Inviter : Puissance 4 / Morpion » : il reçoit un bouton « Rejoindre la partie ». Un point vert indique qui est en ligne. Il faut un compte."},
     {r:/(compte|inscri|connexion|connect|mot de passe|pseudo|e-?mail|deconnex|se logger|login)/,a:"<b>Compte</b> : touche « Connexion / Inscription » dans le cadre « Tes records » (en haut de la page). Il faut un pseudo (3 à 16 lettres, chiffres ou _), un e-mail et un mot de passe de 6 caractères minimum. Ton compte sauvegarde tes records et tes succès en ligne, et te suit d'un appareil à l'autre. Mot de passe oublié ? Écris ton e-mail dans la fenêtre puis touche « Mot de passe oublié ? »."},
     {r:/(classement|meilleurs? scores?|top 10|leaderboard)/,a:"Le <b>Classement</b> est dans le cadre « Tes records » : choisis le Snake, le 2048 ou les Blocs pour voir le top 10. Pour y apparaître, connecte-toi à un compte et améliore ton record."},
-    {r:/(en ligne|multijoueur|multi|avec un ami|code de salle|salle|jouer a deux|a deux)/,a:"<b>Jeux à deux</b> : le <b>Puissance 4</b> (onglet 07) se joue à deux sur le même écran ou <b>en ligne</b> ; le <b>Morpion</b> (onglet 02) aussi se joue en ligne. En ligne : un joueur touche « Créer une salle » et donne le code à 5 lettres à son ami, qui le tape et touche « Rejoindre ». Un compte est nécessaire. L'émulateur, lui, ne se joue pas en ligne."},
-    {r:/(succes|badge|trophee|achievement|debloquer)/,a:"Il y a <b>23 succès</b> (menu « Succès » dans « Tes records »), par exemple 100 points au Snake, la tuile 2048, 1000 points aux Blocs, gagner au Poker ou au Puissance 4. Un message apparaît quand tu en débloques un."},
+    {r:/(en ligne|multijoueur|multi|avec un ami|code de salle|salle|jouer a deux|a deux)/,a:"<b>Jeux à deux</b> : le <b>Puissance 4</b> (onglet 07) se joue à deux sur le même écran ou <b>en ligne</b> ; le <b>Morpion</b> (onglet 02) aussi se joue en ligne. En ligne : un joueur touche « Créer une salle » et donne le code à 5 lettres à son ami, qui le tape et touche « Rejoindre ». Un compte est nécessaire. L'<b>émulateur</b> aussi : lance ton jeu puis « Créer une salle » (encadré « Jouer en ligne »). La <b>Party</b> (onglet 13), elle, se joue à 4 sur le même écran."},
+    {r:/(succes|badge|trophee|achievement|debloquer)/,a:"Il y a <b>27 succès</b> (menu « Succès » dans « Tes records »), par exemple 100 points au Snake, la tuile 2048, 1000 points aux Blocs, gagner au Poker ou au Puissance 4. Un message apparaît quand tu en débloques un."},
     {r:/(style|theme|couleur|apparence|skin|personnalis)/,a:"Tu peux changer le <b>style</b> de plusieurs jeux avec les boutons en haut de leur cadre : <b>Blocs</b> (Néon, Classique, Game Boy, Bonbons, Verre), <b>Snake</b> (Terminal, Ambre, Glace, Rose, Noir et blanc), <b>2048</b> (Aurore, Soleil, Violet, Rose, Noir et blanc) et <b>Memory</b> (Bonbon, Menthe, Ciel, Citron, avec des symboles différents). Ton choix est gardé."},
     {r:/(planete|niveau des mains|mercure|jupiter|saturne|uranus|neptune|pluton)/,a:"Au Poker, les <b>planètes</b> (boutique, $3) font monter une combinaison de <b>niveau</b> : plus de points et de multiplicateur. Mercure = paire, Uranus = double paire, Vénus = brelan, Saturne = suite, Jupiter = couleur, Terre = full, Mars = carré, Neptune = quinte flush, Pluton = carte haute. Le menu « Niveaux des mains » montre où tu en es."},
     {r:/(boss|blinde|ante|passer une)/,a:"Au Poker, chaque <b>ante</b> a 3 blindes : petite, grosse et <b>boss</b>. Tu peux <b>passer</b> la petite et la grosse (+$4 et une planète, mais pas de boutique), pas le boss. Le boss a une règle spéciale : une seule main, aucune défausse, les ♣ ou les ♠ ne marquent pas, points de base divisés par 2, obligation de jouer 5 cartes, ou 2 cartes en moins. Réussis les 9 blindes pour gagner."},
@@ -879,14 +882,14 @@ const helper=(()=>{
     {r:/(tetris|\bblocs?\b|briques?|pieces? qui tombent|lignes? (pleines?|effacees?)|lignes?\b.*blocs?)/,a:"<b>Blocs</b> (onglet 06), le jeu de pièces qui tombent : déplace avec ◀ ▶ (ou en glissant sur le plateau), tourne avec ⟳ (ou en touchant le plateau), fais tomber avec ⤓ (ou en balayant vers le bas). <b>⇄</b> met une pièce en <b>réserve</b> pour plus tard. Une pièce posée peut encore glisser une demi-seconde. Remplis des lignes entières : 4 d\'un coup = <b>TETRIS</b>, les lignes enchaînées font des <b>combos</b>, et vider tout le plateau rapporte un bonus <b>PARFAIT</b>. Ça accélère tous les 10 lignes, et ton record est gardé."},
     {r:/(poker|balatro|manche|bonus|multiplicateur|jeu de cartes)/,a:"<b>Poker d'Arki</b> (onglet 04) : choisis jusqu'à <b>5 cartes</b> et joue-les, tes points = <b>points × multiplicateur</b>. Atteins l'objectif de la manche avant de manquer de mains (4 par manche, et 3 défausses). Entre deux manches, tu choisis un <b>bonus</b> parmi 3 (5 maximum, ils se combinent). Il y a 3 antes de 3 blindes (petite, grosse, boss) : tu peux passer les deux premières, mais pas le boss, qui a une règle spéciale. En boutique, les <b>planètes</b> font monter une combinaison de niveau. Réussis les <b>9 blindes</b> pour gagner. Astuce : double paire, couleur ou full rapportent gros, et les bonus ×mult sont les plus puissants !"},
     {r:/(memory|paire|cartes?)/,a:"<b>Memory</b> : retourne deux cartes, trouve les paires. Moins de coups = meilleur score. « Mélanger les cartes » relance."},
-    {r:/(comment (ca )?(marche|fonctionne)|mode d.?emploi|aide|help|utiliser|demarrer|commencer|c.?est quoi|arkade|a quoi ca sert)/,a:"<b>Arkade</b>, c'est 10 jeux (Snake, Morpion, Memory, Poker d'Arki, 2048, Blocs, Puissance 4, Duel, Casse-briques, Démineur) et un <b>émulateur</b> pour tes propres ROMs.<br>Pour l'émulateur : onglet <b>12</b> → « Choisir une ROM » → le jeu se lance. Demande-moi où trouver des ROMs légales, les consoles, la manette ou le son."},
+    {r:/(comment (ca )?(marche|fonctionne)|mode d.?emploi|aide|help|utiliser|demarrer|commencer|c.?est quoi|arkade|a quoi ca sert)/,a:"<b>Arkade</b>, c'est 12 jeux (Snake, Morpion, Memory, Poker d'Arki, 2048, Blocs, Puissance 4, Duel, Casse-briques, Démineur, Attrape-peluches, Party) et un <b>émulateur</b> pour tes propres ROMs.<br>Pour l'émulateur : onglet <b>12</b> → « Choisir une ROM » → le jeu se lance. Demande-moi où trouver des ROMs légales, les consoles, la manette ou le son."},
     {r:/(bonjour|salut|coucou|hello|hey|yo\b)/,a:"Salut ! Que veux-tu savoir ? Je peux t'aider pour les ROMs, les consoles, la manette, le son ou les jeux."},
     {r:/(merci|genial|parfait|\bcool\b|\btop\b)/,a:"Avec plaisir ! 🎮"}
   ];
   const base=['Où trouver des ROMs ?','Que sais-tu faire ?','Quelles consoles ?'];
   if(IOS)base.push("Écran d'accueil ?");
-  const tabChips={claw:['Comment jouer à l\'Attrape-peluches ?'],brk:['Comment jouer au Casse-briques ?'],mine:['Comment jouer au Démineur ?'],duel:['Comment jouer au Duel ?'],p4:['Comment jouer au Puissance 4 ?'],g48:['Comment jouer au 2048 ?'],blk:['Comment jouer aux Blocs ?'],pk:['Comment jouer au Poker ?'],snake:['Comment jouer au Snake ?'],ttt:['Comment jouer au Morpion ?'],mem:['Comment jouer au Memory ?'],emu:['Pas de son','Ça rame','Quels formats ?']};
-  const tabTip={p4:"Puissance 4 : aligne 4 jetons. Joue contre l'ordinateur, à deux, ou en ligne avec un code de salle.",g48:"2048 : glisse pour fusionner les tuiles identiques et atteindre 2048.",blk:"Blocs : ◀ ▶ bouger, ⟳ tourner, ⤓ chute. Efface des lignes pleines !",pk:"Poker d'Arki : joue jusqu'à 5 cartes, points × multiplicateur. Choisis des bonus entre les manches.",snake:"Snake : flèches du clavier ou croix, 10 points par pomme.",ttt:"Morpion : tu es les X. Le centre est un bon départ.",mem:"Memory : retiens la place des symboles pour faire moins de coups.",duel:"Duel : trois jeux d'action (Bombes, Arène, Course) contre l'ordinateur, à deux ou en ligne.",brk:"Casse-briques : bouge la raquette au doigt, à la souris ou aux flèches. Attrape les bonus !",claw:"Attrape-peluches : vise le centre d'une peluche, collectionne les 24 et monte de niveau !",mine:"Démineur : touche une case pour la révéler, appui long (ou clic droit) pour poser un drapeau.",emu:"Émulateur : « Choisir une ROM », le reste est automatique. Pour jouer à plusieurs à distance, crée une salle dans « Jouer en ligne ». Demande-moi où en trouver légalement."};
+  const tabChips={party:['Comment jouer au Party ?'],claw:['Comment jouer à l\'Attrape-peluches ?'],brk:['Comment jouer au Casse-briques ?'],mine:['Comment jouer au Démineur ?'],duel:['Comment jouer au Duel ?'],p4:['Comment jouer au Puissance 4 ?'],g48:['Comment jouer au 2048 ?'],blk:['Comment jouer aux Blocs ?'],pk:['Comment jouer au Poker ?'],snake:['Comment jouer au Snake ?'],ttt:['Comment jouer au Morpion ?'],mem:['Comment jouer au Memory ?'],emu:['Pas de son','Ça rame','Quels formats ?']};
+  const tabTip={party:"Party : 2 à 4 joueurs sur le même écran, un seul bouton chacun (ton coin de l'écran, ou Q, P, Z, M). 5 ou 10 manches, finale Infection !",p4:"Puissance 4 : aligne 4 jetons. Joue contre l'ordinateur, à deux, ou en ligne avec un code de salle.",g48:"2048 : glisse pour fusionner les tuiles identiques et atteindre 2048.",blk:"Blocs : ◀ ▶ bouger, ⟳ tourner, ⤓ chute. Efface des lignes pleines !",pk:"Poker d'Arki : joue jusqu'à 5 cartes, points × multiplicateur. Choisis des bonus entre les manches.",snake:"Snake : flèches du clavier ou croix, 10 points par pomme.",ttt:"Morpion : tu es les X. Le centre est un bon départ.",mem:"Memory : retiens la place des symboles pour faire moins de coups.",duel:"Duel : trois jeux d'action (Bombes, Arène, Course) contre l'ordinateur, à deux ou en ligne.",brk:"Casse-briques : bouge la raquette au doigt, à la souris ou aux flèches. Attrape les bonus !",claw:"Attrape-peluches : vise le centre d'une peluche, collectionne les 24 et monte de niveau !",mine:"Démineur : touche une case pour la révéler, appui long (ou clic droit) pour poser un drapeau.",emu:"Émulateur : « Choisir une ROM », le reste est automatique. Pour jouer à plusieurs à distance, crée une salle dans « Jouer en ligne ». Demande-moi où en trouver légalement."};
   const react={lose:["Aïe ! Relance une partie, tu vas faire mieux."],win:["Bravo, tu as gagné ! 🎉"],ttwin:["Bien joué, tu m'as battu !"],ttlose:["L'ordinateur l'emporte cette fois. Revanche ?"],draw:["Égalité : personne ne perd."]};
   let tab='snake',busy=false;
   const pick=a=>a[Math.random()*a.length|0];
@@ -971,6 +974,7 @@ const helper=(()=>{
   function go(t){quiet=true;try{document.querySelector('#tabs [data-t="'+t+'"]').click()}finally{quiet=false}}
   function say(h,m){add('bot',h);mood(m||'happy')}
   const GAMES=[
+    {re:/\bparty\b|soiree|stickman/,tab:'party',label:'la Party',run:()=>window.arkiParty&&arkiParty.open(),tip:'Choisis les joueurs et les persos, puis « Lancer la soirée ».'},
     {re:/casse.?briques?|breakout|raquette/,tab:'brk',label:'le Casse-briques',run:()=>window.arkiBrk&&arkiBrk.start(),tip:'Bouge la raquette au doigt ou à la souris, et attrape les bonus.'},
     {re:/peluche|pince|attrape|gacha/,tab:'claw',label:"l'Attrape-peluches",run:()=>{},tip:'Touche « Jouer », place la pince, puis lâche-la au-dessus d\'une peluche.'},
     {re:/demineur|minesweeper/,tab:'mine',label:'le Démineur',run:()=>window.arkiMine&&arkiMine.newGame(),tip:'Touche pour révéler, appui long pour poser un drapeau.'},
@@ -1147,6 +1151,11 @@ const helper=(()=>{
       }
       if(k==='mnwin'&&v){ping();add('bot',"Démineur gagné en <b>"+v.time+" s</b> ! "+(v.record?"C'est ton meilleur temps 🏆":"💣"));mood('happy');return}
       if(k==='clawwin'&&v){ping();add('bot',(v.rar>=2?'Waouh ! ':'')+'Tu as attrapé <b>'+v.name+'</b> ('+v.rarName+')'+(v.isNew?', une nouvelle !':'.')+' Collection : <b>'+v.owned+'/'+v.total+'</b> 🧸');mood('happy');return}
+      if(k==='partyinfect'&&v){ping();add('bot',"🦠 <b>"+v.by+"</b> vient d'infecter <b>"+v.victim+"</b> !");mood(null);return}
+      if(k==='partytank'&&v){ping();add('bot',v.self?"😅 <b>"+v.victim+"</b> s'est détruit avec son propre obus !":"💥 <b>"+v.by+"</b> a détruit le tank de <b>"+v.victim+"</b> !");mood(null);return}
+      if(k==='partyfall'&&v){ping();add('bot',"🧊 <b>"+v.n+"</b> est tombé dans le vide !");mood(null);return}
+      if(k==='partyround'&&v){ping();add('bot',"Manche "+v.round+"/"+v.rounds+", <b>"+v.name+"</b> : "+(v.winner?"<b>"+v.winner+"</b> "+(v.winner.indexOf(' et ')>0?"l'emportent":"l'emporte")+" ! 🏆":"personne ne gagne !")+(v.zeroWin?" Le patient zéro a contaminé tout le monde 🦠":""));mood(v.human?'happy':null);return}
+      if(k==='partyend'&&v){ping();add('bot',"Fin de la soirée ! 👑 <b>"+v.winner+"</b> est champion de la Party avec <b>"+v.score+"</b> points"+(v.human?" 🎉":" (c'était un ordinateur… revanche ?)"));mood(v.human?'happy':'sad');return}
       if(k==='mnlose'){ping();add('bot',"Boum ! 💥 Une mine. Relance une partie, le premier coup n'est jamais piégé.");mood('sad');return}
       const l=react[k];if(!l)return;
       ping();add('bot',pick(l));
@@ -2558,7 +2567,7 @@ document.getElementById('fs').onclick=()=>{const g=document.getElementById('stag
 /* Arkade : accueil, succès, bibliothèque de ROMs, sauvegardes */
 (function(){
   var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-  var NAMES={snake:'le Snake',ttt:'le Morpion',mem:'le Memory',pk:'le Poker',g48:'le 2048',blk:'les Blocs',p4:'le Puissance 4',duel:'le Duel',brk:'le Casse-briques',mine:'le Démineur',claw:"l'Attrape-peluches",emu:"l'Émulateur"};
+  var NAMES={snake:'le Snake',ttt:'le Morpion',mem:'le Memory',pk:'le Poker',g48:'le 2048',blk:'les Blocs',p4:'le Puissance 4',duel:'le Duel',brk:'le Casse-briques',mine:'le Démineur',claw:"l'Attrape-peluches",party:'la Party',emu:"l'Émulateur"};
   var ACH=[
     ['snk100','🐍','Serpent affamé','Snake : 100 points'],['snk300','🐲','Dragon','Snake : 300 points'],
     ['g48win','🏆','Fusion totale','Atteindre la tuile 2048'],['g482k','🧩','Bonne fusion','2048 : 2000 points'],
@@ -2566,10 +2575,11 @@ document.getElementById('fs').onclick=()=>{const g=document.getElementById('stag
     ['pk4','🃏','Joueur de cartes','Poker : atteindre la manche 4'],['pkwin','👑','Roi du poker','Gagner au Poker'],
     ['ttwin','❌','Plus malin','Battre l\'ordinateur au Morpion'],['memwin','🍓','Bonne mémoire','Finir un Memory'],
     ['mem12','🐘','Mémoire de fer','Memory Normal en 12 coups ou moins'],['rom','🎮','Premier jeu','Lancer une ROM'],
-    ['p4win','🔴','Quatre à la suite','Gagner au Puissance 4'],['all6','🌟','Touche-à-tout','Ouvrir les 11 jeux'],
+    ['p4win','🔴','Quatre à la suite','Gagner au Puissance 4'],['all6','🌟','Touche-à-tout','Ouvrir les 12 jeux'],
     ['brk5k','🧱','Démolisseur','Casse-briques : 5000 points'],['brklv3','🚀','Inarrêtable','Casse-briques : atteindre le niveau 3'],
     ['clw1','🧸','Première peluche','Attraper une peluche'],['clwleg','🌈','Coup de chance','Attraper une peluche légendaire'],['clwlv5','🎰','As de la pince','Attrape-peluches : niveau 5'],['clwall','📖','Album complet','Avoir les 24 peluches'],
-    ['mnwin','💣','Démineur','Gagner une partie de Démineur'],['mnexp','🎖️','Expert du déminage','Gagner en Expert'],['mnfast','⚡','Éclair','Débutant en moins de 60 secondes']
+    ['mnwin','💣','Démineur','Gagner une partie de Démineur'],['mnexp','🎖️','Expert du déminage','Gagner en Expert'],['mnfast','⚡','Éclair','Débutant en moins de 60 secondes'],
+    ['pt1','🎉','Première soirée','Finir une soirée Party'],['ptwin','🥇','Champion de la Party','Gagner une soirée Party'],['ptzero','🦠','Patient zéro','Gagner Infection en étant le premier infecté'],['ptlast','🧊','Dernier debout','Gagner Sol fragile']
   ];
   var got=LS.get('arki_ach',{}),seen=LS.get('arki_seen',{}),toastT;
   function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove('on')},3200)}
@@ -2586,7 +2596,8 @@ document.getElementById('fs').onclick=()=>{const g=document.getElementById('stag
       stat('Poker',pkb.round?'manche '+pkb.round:'—')+stat('Morpion',LS.get('arki_tt_wins',0)+' vict.')+
       stat('Memory',LS.get('arki_mem_best',0)?LS.get('arki_mem_best',0)+' coups':'—')+
       stat('Casse-briques',LS.get('arki_brk_best',0))+stat('Démineur',(function(b){return b?b+' s':'—'})(LS.get('arki_mine_best',{})[0]))+
-      stat('Peluches',(function(c){var n=Object.keys(c.col||{}).length;return n?n+'/24':'—'})(LS.get('arki_claw',{})));
+      stat('Peluches',(function(c){var n=Object.keys(c.col||{}).length;return n?n+'/24':'—'})(LS.get('arki_claw',{})))+
+      stat('Party',(function(r){return r.played?(r.best||0)+' pts':'—'})(LS.get('arki_party',{})));
     var n=ACH.filter(function(a){return got[a[0]]}).length;
     document.getElementById('hmCount').textContent='('+n+'/'+ACH.length+')';
     document.getElementById('hmGrid').innerHTML=ACH.map(function(a){return '<div class="hm-b'+(got[a[0]]?' on':'')+'"><i>'+(got[a[0]]?a[1]:'🔒')+'</i><div><b>'+a[2]+'</b>'+a[3]+'</div></div>'}).join('');
@@ -2596,7 +2607,7 @@ document.getElementById('fs').onclick=()=>{const g=document.getElementById('stag
   document.getElementById('hmResume').onclick=function(){var l=LS.get('arki_last',null);var b=l&&document.querySelector('#tabs [data-t="'+l+'"]');if(b){b.click();b.scrollIntoView({block:'center'})}};
   document.querySelectorAll('#tabs button').forEach(function(b){b.addEventListener('click',function(){
     var t=b.dataset.t;LS.set('arki_last',t);
-    if(t!=='emu'){seen[t]=1;LS.set('arki_seen',seen);if(['snake','ttt','mem','pk','g48','blk','p4','duel','brk','mine','claw'].every(function(k){return seen[k]}))unlock('all6')}
+    if(t!=='emu'){seen[t]=1;LS.set('arki_seen',seen);if(['snake','ttt','mem','pk','g48','blk','p4','duel','brk','mine','claw','party'].every(function(k){return seen[k]}))unlock('all6')}
     render();
   })});
   var ev0=helper.event;
@@ -2610,6 +2621,8 @@ document.getElementById('fs').onclick=()=>{const g=document.getElementById('stag
       else if(k==='brkend'&&v){if(v.score>=5000)unlock('brk5k');if(v.level>=3)unlock('brklv3')}
       else if(k==='clawwin'&&v){unlock('clw1');if(v.rar===3)unlock('clwleg');if(v.level>=5)unlock('clwlv5');if(v.owned>=v.total)unlock('clwall')}
       else if(k==='mnwin'&&v){unlock('mnwin');if(v.lvl===2)unlock('mnexp');if(v.lvl===0&&v.time<60)unlock('mnfast')}
+      else if(k==='partyend'&&v){unlock('pt1');if(v.human)unlock('ptwin')}
+      else if(k==='partyround'&&v){if(v.game==='inf'&&v.zeroHuman)unlock('ptzero');if(v.game==='sol'&&v.human)unlock('ptlast')}
       else if(k==='ttwin'){LS.set('arki_tt_wins',LS.get('arki_tt_wins',0)+1);unlock('ttwin')}
       else if(k==='win'){
         unlock('memwin');var m=parseInt(document.getElementById('mMoves').textContent,10);
@@ -3619,6 +3632,7 @@ var duel=(function(){
 <script src="js/casse-briques.js"></script>
 <script src="js/demineur.js"></script>
 <script src="js/peluches.js"></script>
+<script src="js/party.js"></script>
 <script src="js/emu-online.js"></script>
 </body>
 </html>
