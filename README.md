@@ -80,14 +80,17 @@ L'hôte fait tourner le jeu et diffuse l'image et le son aux invités (WebRTC, d
 Party game local, inspiré des jeux à un bouton : **2 à 4 joueurs sur le même écran**, les places libres sont jouées par l'ordinateur (Facile, Moyen, Difficile).
 
 - **Un seul bouton par joueur** : en tactile, son coin de l'écran (multi-touch) ; au clavier, **Q**, **P**, **Z** (ou W) et **M**. Échap met en pause.
-- **Persos** : les 6 du Duel (Nova, Brute, Flash, Mochi, Spectre, Rocco), dessinés en stickmen. Chaque joueur choisit le sien.
+- **Persos** : les 6 du Duel (Nova, Brute, Flash, Mochi, Spectre, Rocco), dessinés en stickmen animés (visages qui clignent et changent d'humeur, accessoires qui bougent) avec chacun son style : jetpack de Nova, Brute plus costaud, traînées de vitesse de Flash, joues de Mochi, traîne fantôme de Spectre, casquette étoilée de Rocco. Chaque perso a sa phrase de victoire (résultats et podium). Chaque joueur choisit le sien.
 - **Soirée** : 5 ou 10 manches. Les mini-jeux sont tirés au hasard (jamais deux fois le même de suite) ; la dernière manche est toujours **Infection**, qui compte double. Avant chaque manche : titre, règle et 3-2-1. Après : classement, points gagnés, couronne 👑 sur le leader. À la fin : podium, « Rejouer » ou « Changer les joueurs ».
 - **Points** d'une manche : 3, 2, 1, 0 selon le classement (ex aequo à égalité). Infection : 3 points par survivant, 1 point par contamination, +3 au patient zéro s'il a contaminé tout le monde, puis ×2.
 - **Mini-jeux** :
   - *Infection* (vue de dessus) : un joueur tiré au hasard est infecté et démarre 2 s après les autres ; il contamine ceux qu'il touche. Les infectés vont un peu plus vite, un bouclier rare protège d'une contamination, et l'arène rétrécit dans les 10 dernières secondes (45 s en tout).
   - *Sol fragile* (vue de dessus) : les dalles se fissurent puis tombent ~1 s après le passage d'un joueur. Deux étages : on tombe du premier sur le second, puis dans le vide. Dalles glacées (on glisse), on peut pousser les autres, et les bords s'effondrent après 30 s. Le dernier debout gagne.
-  - *Réflexe* : rouge, puis vert après un délai au hasard ; le premier qui appuie gagne, appuyer trop tôt fait rater l'essai. 3 essais.
-  - *Tanks* : le tank tourne sur lui-même ; maintenir = avancer, relâcher = tirer (avec un temps de recharge). Les obus rebondissent une fois. 3 vies, le dernier tank en vie gagne.
+  - *Réflexe* : rouge, puis vert après un délai au hasard ; le premier qui appuie gagne, appuyer trop tôt fait rater l'essai. À partir du 2e essai, un piège orange peut s'afficher avant le vert. 3 essais.
+  - *Tanks* : le tank tourne sur lui-même ; maintenir = avancer, relâcher = tirer (avec un temps de recharge). Les obus rebondissent une fois. Une caisse ⭐ apparaît de temps en temps : 3 tirs triples. 3 vies, le dernier tank en vie gagne.
+  - *Sprint* (vue de côté) : on martèle son bouton pour courir le 100 m ; la vitesse retombe si on arrête. 22 s maximum, classement à l'arrivée puis à la distance.
+  - *Tourniquet* (vue de dessus) : une barre tourne au ras du sol, appuyer = sauter. Elle accélère, change parfois de sens (elle clignote avant), et une deuxième barre arrive après 22 s. Le dernier debout gagne.
+- Effets : secousses d'écran, textes « INFECTÉ ! », « DÉTRUIT ! », « FAUCHÉ ! », dalles qui s'effondrent, chenilles et traînées d'obus.
 - Dans Infection et Sol fragile, le perso avance tout seul et tourne en continu ; un appui inverse le sens de rotation.
 - Les records sont gardés dans `localStorage` (clé `arki_party` : soirées jouées, meilleur score, champions), les réglages dans `arki_party_cfg`.
 - Événements envoyés à Arki : `partyround`, `partyinfect`, `partytank`, `partyfall` et `partyend` (`{winner, human, score, rounds, players}`). Succès : Première soirée, Champion de la Party, Patient zéro, Dernier debout.
